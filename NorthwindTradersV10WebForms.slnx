@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="NorthwindTradersV10BLL/NorthwindTradersV10BLL.csproj" Id="8f167037-ec11-44cb-91fd-6da9c8a96003" />
+  <Project Path="NorthwindTradersV10Common/NorthwindTradersV10Common.csproj" Id="c08ac50d-eb04-4b32-ab5f-2e512c855db7" />
+  <Project Path="NorthwindTradersV10DAL/NorthwindTradersV10DAL.csproj" Id="f6211165-2da4-42e2-80d7-01e818a4a9fb" />
+  <Project Path="NorthwindTradersV10Entities/NorthwindTradersV10Entities.csproj" Id="3c164ed5-03e3-4f1e-b847-ec325d0d5ed7" />
+  <Project Path="NorthwindTradersV10WebForms/NorthwindTradersV10WebForms.csproj" Id="dff1454c-f91e-4e71-9b50-7fb562843178" />
+</Solution>

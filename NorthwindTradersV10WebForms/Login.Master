@@ -1,0 +1,37 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Login.master.cs" Inherits="NorthwindTradersV10WebForms.Login" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Northwind Traders V10 Web Forms</title>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="<%: ResolveUrl("~/Content/login.css") %>" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body class="login-body">
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server"></asp:ScriptManager>
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom shadow-sm">
+                <div class="container">
+                    <a class="navbar-brand" runat="server" href="~/">
+                        Northwind Traders V10 Web Forms
+                    </a>
+                </div>
+            </nav>
+        </header>
+        <main role="main">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; <%: DateTime.Now.Year %> - NorthwindTradersV10WebForms - Privacidad
+            </div>
+        </footer>
+    </form>
+    <script src="<%: ResolveUrl("~/Scripts/bootstrap.js") %>"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NorthwindTradersV10WebForms.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Northwind Traders V10 Web Forms</title>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+        
+        <input type="hidden"
+           id="tokenCSRF"
+           value="<%: TokenCSRF %>"
+           data-url="<%: ResolveUrl("~/CambiarPassword.ashx") %>"
+           data-expiracion="<%: ExpiracionSesion %>" 
+           data-url-mantener-sesion="<%: ResolveUrl("~/MantenerSesion.ashx") %>" 
+           data-url-login="<%: ResolveUrl("~/Default.aspx") %>" />
+
+        <nav class="navbar navbar-expand-xxl navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" runat="server" href="~/">
+                    Northwind Traders V10 Web Forms
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarPrincipal"
+                        aria-controls="navbarPrincipal"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between"
+                     id="navbarPrincipal">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Empleados
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Clientes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Proveedores
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Categorías
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Productos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Ventas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Gráficas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Tableros
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="#">
+                                Administración
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-primary"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                                <%: Usuario %>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <button type="button"
+                                            id="btnCambiarContrasena"
+                                            runat="server"
+                                            class="dropdown-item"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalCambiarContrasena">
+                                        <i class="bi bi-key"></i>
+                                        Cambiar contraseña
+                                    </button>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <asp:LinkButton ID="btnCerrarSesion"
+                                        runat="server"
+                                        CssClass="dropdown-item"
+                                        OnClick="btnCerrarSesion_Click">
+                                        <i class="bi bi-box-arrow-right"></i>
+                                        Cerrar sesión
+                                    </asp:LinkButton>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - Northwind Traders V10 Web Forms</p>
+            </footer>
+        </div>
+        
+        <!-- ========================================================= -->
+        <!-- Modal Cambiar contraseña                                  -->
+        <!-- ========================================================= -->
+        <div class="modal fade"
+             id="modalCambiarContrasena"
+             tabindex="-1"
+             aria-labelledby="modalCambiarContrasenaLabel"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <!-- Encabezado -->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalCambiarContrasenaLabel">
+                            <i class="bi bi-key"></i>
+                            Cambiar contraseña
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Cerrar">
+                        </button>
+                    </div>
+
+                    <!-- Cuerpo -->
+                    <div class="modal-body">
+
+                        <!-- Usuario -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                Usuario
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="<%: Usuario %>"
+                                   readonly />
+                        </div>
+
+                        <!-- Contraseña actual -->
+                        <div class="mb-3">
+                            <label for="txtContrasenaActual"
+                                   class="form-label fw-bold">
+                                Contraseña actual
+                            </label>
+
+                            <div class="input-group">
+                                <input type="password"
+                                       id="txtContrasenaActual"
+                                       class="form-control"
+                                       autocomplete="off"
+                                       value="" />
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnMostrarContrasenaActual"
+                                        title="Mostrar contraseña">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nueva contraseña -->
+                        <div class="mb-3">
+                            <label for="txtNuevaContrasena"
+                                   class="form-label fw-bold">
+                                Nueva contraseña
+                            </label>
+
+                            <div class="input-group">
+                                <input type="password"
+                                       id="txtNuevaContrasena"
+                                       class="form-control"
+                                       autocomplete="new-password" />
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnMostrarNuevaContrasena"
+                                        title="Mostrar contraseña">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Confirmar contraseña -->
+                        <div class="mb-3">
+                            <label for="txtConfirmarContrasena"
+                                   class="form-label fw-bold">
+                                Confirmar contraseña
+                            </label>
+
+                            <div class="input-group">
+                                <input type="password"
+                                       id="txtConfirmarContrasena"
+                                       class="form-control"
+                                       autocomplete="new-password" />
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="btnMostrarConfirmarContrasena"
+                                        title="Mostrar contraseña">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Área de mensajes -->
+                        <div id="mensajeCambiarContrasena"
+                             class="alert d-none"
+                             role="alert">
+                        </div>
+
+                    </div>
+
+                    <!-- Pie -->
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnConfirmarCambioContrasena">
+                            <i class="bi bi-key"></i>
+                            Cambiar contraseña
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Modal de expiración de sesión                             -->
+        <!-- ========================================================= -->
+        <div class="modal fade"
+             id="modalExpiracionSesion"
+             tabindex="-1"
+             aria-labelledby="tituloExpiracionSesion"
+             aria-hidden="true"
+             data-bs-backdrop="static"
+             data-bs-keyboard="false">
+
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header bg-warning">
+                        <h5 class="modal-title"
+                            id="tituloExpiracionSesion"
+                            aria-live="assertive">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Sesión próxima a expirar
+                        </h5>
+                    </div>
+
+                    <div class="modal-body">
+                        <p id="mensajeExpiracionSesion">
+                            Tu sesión está próxima a expirar por inactividad.
+                        </p>
+
+                        <p id="avisoDatosNoGuardados" class="text-danger mb-0" hidden>
+                            Tu sesión ha terminado. Es posible que los datos que no hayas
+                            guardado se hayan perdido.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnContinuarTrabajando">
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Continuar trabajando
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnIniciarSesion"
+                                hidden>
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Iniciar sesión
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.bundle.js") %>
+    </asp:PlaceHolder>
+    <script src="<%: ResolveUrl("~/Scripts/cambiar-contrasena.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Scripts/control-sesion.js") %>"></script>
+</body>
+</html>
