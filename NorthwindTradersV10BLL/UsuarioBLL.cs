@@ -1,5 +1,7 @@
-﻿using NorthwindTradersV10DAL;
-using NorthwindTradersV10Common;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10DAL;
+using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 
 namespace NorthwindTradersV10BLL
 {
@@ -30,5 +32,37 @@ namespace NorthwindTradersV10BLL
             string passwordHash = PasswordHelper.GenerarHash(nuevaContrasena);
             return _usuarioDAL.ActualizarContraseña(usuario, passwordHash);
         }
+        public UsuarioPaginadoDto BuscarConPaginacion(
+            int idIni,
+            int idFin,
+            string paterno,
+            string materno,
+            string nombres,
+            string nombreUsuario,
+            int pageIndex,
+            int pageSize)
+        {
+            return _usuarioDAL.BuscarConPaginacion(
+                idIni,
+                idFin,
+                paterno,
+                materno,
+                nombres,
+                nombreUsuario,
+                pageIndex,
+                pageSize);
+        }
+        public Usuario ObtenerPorId(int id)
+        {
+            return _usuarioDAL.ObtenerPorId(id);
+        }
+        public bool ExisteNombreUsuario(string nombreUsuario, int? idExcluir = null)
+        {
+            return _usuarioDAL.ExisteNombreUsuario(nombreUsuario, idExcluir);
+        }
+        public int Insertar(Usuario usuario) => _usuarioDAL.Insertar(usuario);
+        public int Actualizar(Usuario usuario) => _usuarioDAL.Actualizar(usuario);
+        public int Eliminar(Usuario usuario) => _usuarioDAL.Eliminar(usuario);
+
     }
 }

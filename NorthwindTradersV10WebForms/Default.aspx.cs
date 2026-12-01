@@ -1,5 +1,6 @@
 ﻿using NorthwindTradersV10BLL;
 using System;
+using System.Collections.Generic;
 using System.Web;
 using System.Web.Security;
 using Unity;
@@ -37,6 +38,12 @@ namespace NorthwindTradersV10WebForms
                 lblMensaje.Visible = true;
                 return;
             }
+
+            IPermisoBLL permisoBLL = container.Resolve<IPermisoBLL>();
+            HashSet<int> permisosUsuario =
+                permisoBLL.ObtenerPermisosPorUsuarioId(usuarioId);
+            string permisosTexto = string.Join(",", permisosUsuario);
+
             DateTime fechaEmision = DateTime.Now;
             DateTime fechaExpiracion = fechaEmision.Add(FormsAuthentication.Timeout);
             FormsAuthenticationTicket ticket = new FormsAuthenticationTicket(
@@ -45,7 +52,7 @@ namespace NorthwindTradersV10WebForms
                 fechaEmision,
                 fechaExpiracion,
                 chkRecordarme.Checked,
-                usuarioId + "|" + nombreUsuarioAutenticado,
+                usuarioId + "|" + nombreUsuarioAutenticado + "|" + permisosTexto,
                 FormsAuthentication.FormsCookiePath
             );
             string ticketEncriptado = FormsAuthentication.Encrypt(ticket);
@@ -59,8 +66,8 @@ namespace NorthwindTradersV10WebForms
             }
             cookie.HttpOnly = true;
             Response.Cookies.Add(cookie);
-            Session["UsuarioId"] = usuarioId;
-            Session["NombreUsuario"] = nombreUsuarioAutenticado;
+            //Session["UsuarioId"] = usuarioId;
+            //Session["NombreUsuario"] = nombreUsuarioAutenticado;
             Response.Redirect("~/Inicio.aspx");
         }
     }

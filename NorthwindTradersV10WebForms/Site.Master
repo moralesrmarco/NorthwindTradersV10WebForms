@@ -1,4 +1,5 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NorthwindTradersV10WebForms.SiteMaster" %>
+<%@ Import Namespace="NorthwindTradersV10Entities" %>
 
 <!DOCTYPE html>
 
@@ -64,50 +65,152 @@
                      id="navbarPrincipal">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Empleados
-                            </a>
+                            <% if (TienePermiso(Permisos.Empleados))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Empleados
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Empleados
+                                </span>
+                            <% } %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Clientes
-                            </a>
+                            <% if (TienePermiso(Permisos.Clientes))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Clientes
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Clientes
+                                </span>
+                            <% } %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Proveedores
-                            </a>
+                            <% if (TienePermiso(Permisos.Proveedores))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Proveedores
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Proveedores
+                                </span>
+                            <% } %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Categorías
-                            </a>
+                            <% if (TienePermiso(Permisos.Categorias))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Categorías
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Categorías
+                                </span>
+                            <% } %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Productos
-                            </a>
+                            <% if (TienePermiso(Permisos.Productos))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Productos
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Productos
+                                </span>
+                            <% } %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Ventas
-                            </a>
+                            <% if (TienePermiso(Permisos.Ventas))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Ventas
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Ventas
+                                </span>
+                            <% } %>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Gráficas
-                            </a>
+                            <% if (TienePermiso(Permisos.Graficas))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Gráficas
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Gráficas
+                                </span>
+                            <% } %>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Tableros
-                            </a>
+                            <% if (TienePermiso(Permisos.TableroAltaDireccion) || TienePermiso(Permisos.TableroVendedores))
+                               { %>
+                                <a class="nav-link text-dark" href="#">
+                                    Tableros
+                                </a>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Tableros
+                                </span>
+                            <% } %>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="#">
-                                Administración
-                            </a>
+
+                        <li class="nav-item dropdown">
+                            <% if (TienePermiso(Permisos.Administracion))
+                               { %>
+                                <a class="nav-link text-dark dropdown-toggle"
+                                   href="#"
+                                   id="menuAdministracion"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    Administración
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="menuAdministracion">
+                                    <li>
+                                        <a class="dropdown-item" href="<%= ResolveUrl("~/Administracion/AdministracionUsuarios.aspx") %>">
+                                            Gestión de usuarios
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="<%= ResolveUrl("~/Administracion/AdministracionPermisos.aspx") %>">
+                                            Gestión de permisos
+                                        </a>
+                                    </li>
+                                </ul>
+                            <% }
+                               else
+                               { %>
+                                <span class="nav-link text-dark menu-deshabilitado">
+                                    Administración
+                                </span>
+                            <% } %>
                         </li>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-primary"
                                href="#"

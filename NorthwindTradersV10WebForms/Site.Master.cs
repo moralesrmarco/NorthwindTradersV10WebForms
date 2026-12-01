@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Web.Security;
 using System.Web.UI;
@@ -7,7 +8,7 @@ namespace NorthwindTradersV10WebForms
 {
     public partial class SiteMaster : MasterPage
     {
-        protected string NombreUsuario
+        public string NombreUsuario
         {
             get
             {
@@ -21,7 +22,7 @@ namespace NorthwindTradersV10WebForms
                 return string.Empty;
             }
         }
-        protected int UsuarioId
+        public int UsuarioId
         {
             get
             {
@@ -36,7 +37,7 @@ namespace NorthwindTradersV10WebForms
                 return 0;
             }
         }
-        protected string Usuario
+        public string Usuario
         {
             get
             {
@@ -80,11 +81,42 @@ namespace NorthwindTradersV10WebForms
             get
             {
                 DateTime ultimaActividad = (DateTime)Session["UltimaActividad"];
-
                 DateTime expiracion = ultimaActividad.AddMinutes(Session.Timeout);
-
                 return new DateTimeOffset(expiracion).ToUnixTimeMilliseconds();
             }
+        }
+        public HashSet<int> PermisosUsuario
+        {
+            get
+            {
+                HashSet<int> permisos = new HashSet<int>();
+
+                FormsIdentity identidad = Context.User.Identity as FormsIdentity;
+
+                if (identidad == null)
+                    return permisos;
+
+                string[] datos = identidad.Ticket.UserData.Split('|');
+
+                if (datos.Length < 3 || string.IsNullOrWhiteSpace(datos[2]))
+                    return permisos;
+
+                string[] permisosTexto = datos[2].Split(',');
+
+                foreach (string permiso in permisosTexto)
+                {
+                    if (int.TryParse(permiso, out int permisoId))
+                    {
+                        permisos.Add(permisoId);
+                    }
+                }
+
+                return permisos;
+            }
+        }
+        public bool TienePermiso(int permisoId)
+        {
+            return PermisosUsuario.Contains(permisoId);
         }
         protected void Page_Load(object sender, EventArgs e)
         {
