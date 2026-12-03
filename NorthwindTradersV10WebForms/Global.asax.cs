@@ -65,6 +65,15 @@ namespace NorthwindTradersV10WebForms
 
             // Registrar la actividad de la sesión actual
             context.Session["UltimaActividad"] = DateTime.Now;
+            DateTime expiracion =
+                DateTime.Now.AddMinutes(context.Session.Timeout);
+
+            long expiracionUnix =
+                new DateTimeOffset(expiracion).ToUnixTimeMilliseconds();
+
+            context.Response.Headers["X-Session-Expires"] =
+                expiracionUnix.ToString();
+
         }
         void Application_PreSendRequestHeaders(object sender, EventArgs e)
         {

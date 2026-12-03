@@ -15,6 +15,15 @@ namespace NorthwindTradersV10WebForms.Administracion
     {
 
         /// <summary>
+        /// Control upGestionUsuarios.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel upGestionUsuarios;
+
+        /// <summary>
         /// Control txtIdIni.
         /// </summary>
         /// <remarks>
@@ -123,6 +132,24 @@ namespace NorthwindTradersV10WebForms.Administracion
         protected global::System.Web.UI.WebControls.Label lblTituloFormulario;
 
         /// <summary>
+        /// Control divMensajeFormulario.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMensajeFormulario;
+
+        /// <summary>
+        /// Control lblMensajeFormulario.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMensajeFormulario;
+
+        /// <summary>
         /// Control pnlEdicionUsuario.
         /// </summary>
         /// <remarks>
@@ -211,24 +238,6 @@ namespace NorthwindTradersV10WebForms.Administracion
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hfIdEdicion;
-
-        /// <summary>
-        /// Control divMensajeFormulario.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMensajeFormulario;
-
-        /// <summary>
-        /// Control lblMensajeFormulario.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMensajeFormulario;
 
         /// <summary>
         /// Control pnlEliminarUsuario.

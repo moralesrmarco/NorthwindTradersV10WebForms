@@ -56,8 +56,6 @@ namespace NorthwindTradersV10WebForms
 
                 return;
             }
-            DateTime ultimaActividad =
-                (DateTime)context.Session["UltimaActividad"];
 
             if (context.Session["UltimaActividad"] == null)
             {
@@ -71,6 +69,9 @@ namespace NorthwindTradersV10WebForms
 
                 return;
             }
+
+            DateTime ultimaActividad =
+                (DateTime)context.Session["UltimaActividad"];
 
             DateTime expiracion =
                 ultimaActividad.AddMinutes(context.Session.Timeout);

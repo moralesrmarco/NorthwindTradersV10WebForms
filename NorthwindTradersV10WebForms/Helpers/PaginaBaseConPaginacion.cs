@@ -1,6 +1,6 @@
 ﻿namespace NorthwindTradersV10WebForms.Helpers
 {
-    public class PaginaBaseConPaginacion : System.Web.UI.Page
+    public class PaginaBaseConPaginacion : PaginaBase
     {
         protected int PageSize => ConfiguracionPaginacion.RowsPerPage;
     }

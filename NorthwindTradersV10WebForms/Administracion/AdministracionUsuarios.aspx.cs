@@ -1,4 +1,5 @@
 ﻿using NorthwindTradersV10BLL;
+using NorthwindTradersV10Common;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10WebForms.Helpers;
 using System;
@@ -8,6 +9,7 @@ namespace NorthwindTradersV10WebForms.Administracion
 {
     public partial class AdministracionUsuarios : PaginaBaseConPaginacion
     {
+        protected override int PermisoRequerido => Permisos.Administracion;
         private IUsuarioBLL _usuarioBLL;
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -22,6 +24,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             if (!IsPostBack)
             {
                 paginacionSuperior.PageIndex = 1;
+                ConfigurarPlaceholdersContrasena(false);
                 CargarUsuarios();
             }
         }
@@ -162,6 +165,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             txtConfirmarPasswordEdicion.Text = string.Empty;
 
             lblTituloFormulario.Text = "Modificar usuario";
+            ConfigurarPlaceholdersContrasena(true);
 
             pnlBotonCrear.Visible = false;
             pnlBotonModificar.Visible = true;
@@ -172,8 +176,15 @@ namespace NorthwindTradersV10WebForms.Administracion
         }
         private void MostrarErrorFormulario(string mensaje)
         {
+            LimpiarFormularioEdicion();
+
             lblMensajeFormulario.Text = mensaje;
             divMensajeFormulario.Visible = true;
+
+            pnlBotonCrear.Visible = false;
+            pnlBotonModificar.Visible = true;
+            pnlBotonEliminar.Visible = false;
+
             btnGuardarUsuario.Enabled = false;
         }
         private void LimpiarMensajeFormulario()
@@ -195,6 +206,287 @@ namespace NorthwindTradersV10WebForms.Administracion
 
             hfIdEdicion.Value = string.Empty;
             hfRowVersion.Value = string.Empty;
+        }
+        protected void btnCancelarUsuario_Click(object sender, EventArgs e)
+        {
+            LimpiarFormularioEdicion();
+            LimpiarMensajeFormulario();
+
+            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarPlaceholdersContrasena(false);
+
+            pnlBotonCrear.Visible = true;
+            pnlBotonModificar.Visible = false;
+            pnlBotonEliminar.Visible = false;
+            
+            btnGuardarUsuario.Enabled = true;
+        }
+        private void ConfigurarPlaceholdersContrasena(bool esEdicion)
+        {
+            if (esEdicion)
+            {
+                txtPasswordEdicion.Attributes["placeholder"] =
+                    "Dejar en blanco para conservar la contraseña actual";
+
+                txtConfirmarPasswordEdicion.Attributes["placeholder"] =
+                    "Dejar en blanco para conservar la contraseña actual";
+            }
+            else
+            {
+                txtPasswordEdicion.Attributes["placeholder"] =
+                    "Proporcione la contraseña";
+
+                txtConfirmarPasswordEdicion.Attributes["placeholder"] =
+                    "Proporcione la confirmación de la contraseña";
+            }
+        }
+        private bool ValidarFormularioEdicion()
+        {
+            LimpiarMensajeFormulario();
+
+            if (string.IsNullOrWhiteSpace(txtNombresEdicion.Text))
+            {
+                MostrarMensajeValidacion("El nombre es obligatorio.");
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtNombreUsuarioEdicion.Text))
+            {
+                MostrarMensajeValidacion("El usuario es obligatorio.");
+                return false;
+            }
+
+            string password = txtPasswordEdicion.Text.Trim();
+            string confirmarPassword = txtConfirmarPasswordEdicion.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(password) &&
+                !string.IsNullOrWhiteSpace(confirmarPassword))
+            {
+                MostrarMensajeValidacion(
+                    "Debe proporcionar la nueva contraseña.");
+
+                return false;
+            }
+
+            if (!string.IsNullOrWhiteSpace(password) &&
+                string.IsNullOrWhiteSpace(confirmarPassword))
+            {
+                MostrarMensajeValidacion(
+                    "Debe confirmar la nueva contraseña.");
+
+                return false;
+            }
+
+            if (password != confirmarPassword)
+            {
+                MostrarMensajeValidacion(
+                    "Las contraseñas no coinciden.");
+
+                return false;
+            }
+
+            return true;
+        }
+        private void MostrarMensajeValidacion(string mensaje)
+        {
+            lblMensajeFormulario.Text = mensaje;
+            divMensajeFormulario.Visible = true;
+
+            btnGuardarUsuario.Enabled = true;
+        }
+        private bool ValidarNombreUsuarioDuplicado(int id)
+        {
+            bool existe;
+
+            try
+            {
+                existe = _usuarioBLL.ExisteNombreUsuario(
+                    txtNombreUsuarioEdicion.Text.Trim(),
+                    id);
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al verificar el nombre de usuario.");
+                btnGuardarUsuario.Enabled = false;
+                return false;
+            }
+
+            if (existe)
+            {
+                MostrarMensajeValidacion(
+                    "El nombre de usuario ya existe.");
+
+                return false;
+            }
+
+            return true;
+        }
+        private bool ValidarIdentificadorEdicion(out int id)
+        {
+            id = 0;
+
+            if (!int.TryParse(hfIdEdicion.Value, out id) || id <= 0)
+            {
+                MostrarErrorFormulario(
+                    "El identificador del usuario no es válido.");
+
+                return false;
+            }
+
+            if (id == 1 || id == 90)
+            {
+                MostrarErrorFormulario(
+                    "No está permitido modificar este usuario.");
+
+                return false;
+            }
+
+            if (!long.TryParse(hfRowVersion.Value, out _))
+            {
+                MostrarErrorFormulario("La versión original del registro no es válida. Seleccione nuevamente el usuario.");
+                return false;
+            }
+
+            return true;
+        }
+        private bool ObtenerPasswordActual(int id, out string password)
+        {
+            password = string.Empty;
+
+            Usuario usuarioActual;
+
+            try
+            {
+                usuarioActual = _usuarioBLL.ObtenerPorId(id);
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al consultar la contraseña actual.");
+                btnGuardarUsuario.Enabled = false;
+                return false;
+            }
+
+            if (usuarioActual == null)
+            {
+                MostrarErrorFormulario(
+                    "El usuario ya no existe. Seleccione nuevamente el registro.");
+                return false;
+            }
+
+            password = usuarioActual.Password;
+
+            return true;
+        }
+        private Usuario CrearUsuarioParaActualizar(
+            int id,
+            string password,
+            string rowVersionStr)
+        {
+            return new Usuario
+            {
+                Id = id,
+                Paterno = txtPaternoEdicion.Text.Trim(),
+                Materno = txtMaternoEdicion.Text.Trim(),
+                Nombres = txtNombresEdicion.Text.Trim(),
+                NombreUsuario = txtNombreUsuarioEdicion.Text.Trim(),
+                Password = password,
+                Estatus = chkEstatusEdicion.Checked,
+                RowVersionStr = rowVersionStr
+            };
+        }
+        protected void btnGuardarUsuario_Click(object sender, EventArgs e)
+        {
+            // 1. Validar los campos del formulario.
+            if (!ValidarFormularioEdicion())
+                return;
+
+            // 2. Validar el identificador y el RowVersion.
+            if (!ValidarIdentificadorEdicion(out int id))
+                return;
+
+            // 3. Verificar que el nombre de usuario no esté duplicado.
+            if (!ValidarNombreUsuarioDuplicado(id))
+                return;
+
+            // 4. Determinar la contraseña que se guardará.
+            string password = txtPasswordEdicion.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                // Si no se proporcionó una contraseña nueva,
+                // recuperar el hash de la contraseña actual.
+                if (!ObtenerPasswordActual(id, out password))
+                    return;
+            }
+            else
+            {
+                // Si se proporcionó una contraseña nueva,
+                // generar su hash.
+                password = PasswordHelper.GenerarHash(password);
+            }
+            // 5. Construir la entidad con los datos del formulario.
+            Usuario usuario = CrearUsuarioParaActualizar(
+                id,
+                password,
+                hfRowVersion.Value
+            );
+            // 6. Ejecutar la actualización.
+            int resultado;
+
+            try
+            {
+                resultado = _usuarioBLL.Actualizar(usuario);
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al intentar actualizar el usuario.");
+
+                btnGuardarUsuario.Enabled = false;
+                return;
+            }
+            // 7. Interpretar el resultado de la actualización.
+
+            // El usuario ya no existe.
+            if (resultado == -1)
+            {
+                MostrarErrorFormulario(
+                    "El usuario " + StringsCommons.Nfmfe);
+                return;
+            }
+
+            // El registro fue modificado por otro usuario.
+            if (resultado == -2)
+            {
+                MostrarErrorFormulario(
+                    "El usuario " + StringsCommons.Nfmfm);
+                return;
+            }
+
+            // Resultado inesperado.
+            if (resultado != 1)
+            {
+                MostrarMensajeValidacion(
+                    "El usuario " + StringsCommons.Nfmmd);
+                btnGuardarUsuario.Enabled = false;
+                return;
+            }
+            // 8. Actualización exitosa.
+            CargarUsuarios();
+
+            LimpiarFormularioEdicion();
+            LimpiarMensajeFormulario();
+
+            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarPlaceholdersContrasena(false);
+
+            pnlBotonCrear.Visible = true;
+            pnlBotonModificar.Visible = false;
+            pnlBotonEliminar.Visible = false;
+
+            btnGuardarUsuario.Enabled = true;
         }
     }
 }
