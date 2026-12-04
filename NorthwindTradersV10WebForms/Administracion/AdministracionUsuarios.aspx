@@ -300,7 +300,7 @@
                                         Al eliminar este usuario también se eliminarán los permisos que tiene asignados.
                                     </div>
 
-                                    <div class="row g-2">
+                                    <div class="row g-2 mb-3">
                                         <div class="col-md-6">
                                             <label class="form-label">Apellido paterno</label>
                                             <asp:TextBox ID="txtPaternoEliminar" runat="server"
@@ -341,8 +341,10 @@
                                 <div class="mt-3 d-flex align-items-center gap-2">
 
                                     <asp:Panel ID="pnlBotonCrear" runat="server" CssClass="d-inline">
-                                        <asp:LinkButton ID="btnCrearUsuario" runat="server"
+                                        
+                                            <asp:LinkButton ID="btnCrearUsuario" runat="server"
                                             CssClass="btn btn-sm btn-primary"
+                                            OnClick="btnCrearUsuario_Click"
                                             CausesValidation="false">
                                             <i class="bi bi-person-plus"></i>
                                             Registrar usuario
@@ -363,6 +365,7 @@
                                     <asp:Panel ID="pnlBotonEliminar" runat="server" CssClass="d-inline" Visible="false">
                                         <asp:LinkButton ID="btnEliminarUsuario" runat="server"
                                             CssClass="btn btn-sm btn-danger"
+                                            OnClick="btnEliminarUsuario_Click"
                                             CausesValidation="false">
                                             <i class="bi bi-trash"></i>
                                             Eliminar

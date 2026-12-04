@@ -28,14 +28,120 @@ namespace NorthwindTradersV10WebForms.Administracion
                 CargarUsuarios();
             }
         }
+        protected void btnCrearUsuario_Click(object sender, EventArgs e)
+        {
+            // 1. Validar los campos del formulario.
+            if (!ValidarFormularioEdicion())
+                return;
+
+            // 3. Verificar que el nombre de usuario no esté duplicado.
+            bool existe;
+            try
+            {
+                existe = _usuarioBLL.ExisteNombreUsuario(
+                    txtNombreUsuarioEdicion.Text.Trim());
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al verificar el usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+
+            if (existe)
+            {
+                MostrarMensajeValidacion(
+                    "El usuario ya existe.");
+
+                return;
+            }
+            // 2. La contraseña es obligatoria al registrar.
+            if (string.IsNullOrWhiteSpace(txtPasswordEdicion.Text))
+            {
+                MostrarMensajeValidacion("La contraseña es obligatoria.");
+                return;
+            }
+            // La confirmación de contraseña es obligatoria.
+            if (string.IsNullOrWhiteSpace(txtConfirmarPasswordEdicion.Text))
+            {
+                MostrarMensajeValidacion(
+                    "Debe confirmar la contraseña.");
+
+                return;
+            }
+
+            // Ambas contraseñas deben coincidir.
+            if (txtPasswordEdicion.Text.Trim() !=
+                txtConfirmarPasswordEdicion.Text.Trim())
+            {
+                MostrarMensajeValidacion(
+                    "Las contraseñas no coinciden.");
+
+                return;
+            }
+
+            // 4. Generar el hash de la contraseña.
+            string passwordHash = PasswordHelper.GenerarHash(
+                txtPasswordEdicion.Text.Trim());
+
+            // 5. Construir la entidad del nuevo usuario.
+            Usuario usuario = new Usuario
+            {
+                Paterno = txtPaternoEdicion.Text.Trim(),
+                Materno = txtMaternoEdicion.Text.Trim(),
+                Nombres = txtNombresEdicion.Text.Trim(),
+                NombreUsuario = txtNombreUsuarioEdicion.Text.Trim(),
+                Password = passwordHash,
+                Estatus = chkEstatusEdicion.Checked
+            };
+            // 6. Ejecutar la inserción.
+            int resultado;
+            try
+            {
+                resultado = _usuarioBLL.Insertar(usuario);
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al intentar registrar el usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+
+            if (resultado != 1)
+            {
+                MostrarMensajeValidacion(
+                    "No fue posible registrar el usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+            // 7. Actualizar el listado y regresar el formulario
+            //    al estado inicial de registro.
+            CargarUsuarios();
+
+            LimpiarFormularioEdicion();
+            LimpiarMensajeFormulario();
+
+            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarPlaceholdersContrasena(false);
+
+            pnlBotonCrear.Visible = true;
+            pnlBotonModificar.Visible = false;
+            pnlBotonEliminar.Visible = false;
+
+            HabilitarBotonesFormulario();
+        }
         protected void paginacionSuperior_PageChanged(object sender, EventArgs e)
         {
             paginacionInferior.PageIndex = paginacionSuperior.PageIndex;
+            LimpiarMensajeFormulario();
             CargarUsuarios();
         }
         protected void paginacionInferior_PageChanged(object sender, EventArgs e)
         {
             paginacionSuperior.PageIndex = paginacionInferior.PageIndex;
+            LimpiarMensajeFormulario();
             CargarUsuarios();
         }
         private void CargarUsuarios()
@@ -121,8 +227,28 @@ namespace NorthwindTradersV10WebForms.Administracion
         }
         protected void gvUsuarios_RowCommand(object sender, System.Web.UI.WebControls.GridViewCommandEventArgs e)
         {
-            if (e.CommandName != "Modificar")
+            if (e.CommandName != "Modificar" &&
+                e.CommandName != "Eliminar")
                 return;
+            bool esEliminacion = e.CommandName == "Eliminar";
+            HabilitarBotonesFormulario();
+            LimpiarFormularioEdicion();
+
+            txtPaternoEliminar.Text = string.Empty;
+            txtMaternoEliminar.Text = string.Empty;
+            txtNombresEliminar.Text = string.Empty;
+            txtNombreUsuarioEliminar.Text = string.Empty;
+            chkEstatusEliminar.Checked = false;
+
+            hfIdEliminar.Value = string.Empty;
+            hfRowVersionEliminar.Value = string.Empty;
+
+            pnlEdicionUsuario.Visible = !esEliminacion;
+            pnlEliminarUsuario.Visible = esEliminacion;
+
+            pnlBotonCrear.Visible = false;
+            pnlBotonModificar.Visible = !esEliminacion;
+            pnlBotonEliminar.Visible = esEliminacion;
 
             if (!int.TryParse(e.CommandArgument?.ToString(), out int id) || id <= 0)
             {
@@ -131,10 +257,12 @@ namespace NorthwindTradersV10WebForms.Administracion
             }
             if (id == 1 || id == 90)
             {
-                MostrarErrorFormulario("No está permitido modificar este usuario.");
+                MostrarErrorFormulario(
+                    esEliminacion
+                        ? "No está permitido eliminar este usuario."
+                        : "No está permitido modificar este usuario.");
                 return;
             }
-
             Usuario usuario;
 
             try
@@ -148,44 +276,70 @@ namespace NorthwindTradersV10WebForms.Administracion
             }
             if (usuario == null)
             {
-                MostrarErrorFormulario("El usuario que intenta modificar ya no existe.");
+                MostrarErrorFormulario(StringsCommons.Nefep);
+                CargarUsuarios();
                 return;
             }
-            txtPaternoEdicion.Text = usuario.Paterno;
-            txtMaternoEdicion.Text = usuario.Materno;
-            txtNombresEdicion.Text = usuario.Nombres;
-            txtNombreUsuarioEdicion.Text = usuario.NombreUsuario;
 
-            chkEstatusEdicion.Checked = usuario.Estatus;
+            if (esEliminacion)
+            {
+                txtPaternoEliminar.Text = usuario.Paterno;
+                txtMaternoEliminar.Text = usuario.Materno;
+                txtNombresEliminar.Text = usuario.Nombres;
+                txtNombreUsuarioEliminar.Text = usuario.NombreUsuario;
+                chkEstatusEliminar.Checked = usuario.Estatus;
 
-            hfIdEdicion.Value = usuario.Id.ToString();
-            hfRowVersion.Value = usuario.RowVersionStr;
+                hfIdEliminar.Value = usuario.Id.ToString();
+                hfRowVersionEliminar.Value = usuario.RowVersionStr;
+            }
+            else
+            {
+                txtPaternoEdicion.Text = usuario.Paterno;
+                txtMaternoEdicion.Text = usuario.Materno;
+                txtNombresEdicion.Text = usuario.Nombres;
+                txtNombreUsuarioEdicion.Text = usuario.NombreUsuario;
+                chkEstatusEdicion.Checked = usuario.Estatus;
 
-            txtPasswordEdicion.Text = string.Empty;
-            txtConfirmarPasswordEdicion.Text = string.Empty;
+                hfIdEdicion.Value = usuario.Id.ToString();
+                hfRowVersion.Value = usuario.RowVersionStr;
 
-            lblTituloFormulario.Text = "Modificar usuario";
-            ConfigurarPlaceholdersContrasena(true);
+                txtPasswordEdicion.Text = string.Empty;
+                txtConfirmarPasswordEdicion.Text = string.Empty;
+            }
+
+            lblTituloFormulario.Text = esEliminacion
+                ? "Eliminar usuario"
+                : "Modificar usuario";
+
+            pnlEdicionUsuario.Visible = !esEliminacion;
+            pnlEliminarUsuario.Visible = esEliminacion;
 
             pnlBotonCrear.Visible = false;
-            pnlBotonModificar.Visible = true;
-            pnlBotonEliminar.Visible = false;
+            pnlBotonModificar.Visible = !esEliminacion;
+            pnlBotonEliminar.Visible = esEliminacion;
+
+            if (!esEliminacion)
+            {
+                ConfigurarPlaceholdersContrasena(true);
+                btnGuardarUsuario.Enabled = true;
+            }
 
             LimpiarMensajeFormulario();
-            btnGuardarUsuario.Enabled = true;
         }
         private void MostrarErrorFormulario(string mensaje)
         {
+            bool esEliminacion = pnlEliminarUsuario.Visible;
+
             LimpiarFormularioEdicion();
 
             lblMensajeFormulario.Text = mensaje;
             divMensajeFormulario.Visible = true;
 
             pnlBotonCrear.Visible = false;
-            pnlBotonModificar.Visible = true;
-            pnlBotonEliminar.Visible = false;
+            pnlBotonModificar.Visible = !esEliminacion;
+            pnlBotonEliminar.Visible = esEliminacion;
 
-            btnGuardarUsuario.Enabled = false;
+            BloquearBotonesFormulario();
         }
         private void LimpiarMensajeFormulario()
         {
@@ -212,14 +366,26 @@ namespace NorthwindTradersV10WebForms.Administracion
             LimpiarFormularioEdicion();
             LimpiarMensajeFormulario();
 
+            txtPaternoEliminar.Text = string.Empty;
+            txtMaternoEliminar.Text = string.Empty;
+            txtNombresEliminar.Text = string.Empty;
+            txtNombreUsuarioEliminar.Text = string.Empty;
+            chkEstatusEliminar.Checked = false;
+
+            hfIdEliminar.Value = string.Empty;
+            hfRowVersionEliminar.Value = string.Empty;
+
+            pnlEdicionUsuario.Visible = true;
+            pnlEliminarUsuario.Visible = false;
+
             lblTituloFormulario.Text = "Registrar usuario";
             ConfigurarPlaceholdersContrasena(false);
 
             pnlBotonCrear.Visible = true;
             pnlBotonModificar.Visible = false;
             pnlBotonEliminar.Visible = false;
-            
-            btnGuardarUsuario.Enabled = true;
+
+            HabilitarBotonesFormulario();
         }
         private void ConfigurarPlaceholdersContrasena(bool esEdicion)
         {
@@ -291,8 +457,6 @@ namespace NorthwindTradersV10WebForms.Administracion
         {
             lblMensajeFormulario.Text = mensaje;
             divMensajeFormulario.Visible = true;
-
-            btnGuardarUsuario.Enabled = true;
         }
         private bool ValidarNombreUsuarioDuplicado(int id)
         {
@@ -307,15 +471,15 @@ namespace NorthwindTradersV10WebForms.Administracion
             catch (Exception)
             {
                 MostrarMensajeValidacion(
-                    "Ocurrió un error al verificar el nombre de usuario.");
-                btnGuardarUsuario.Enabled = false;
+                    "Ocurrió un error al verificar el usuario.");
+                BloquearBotonesFormulario();
                 return false;
             }
 
             if (existe)
             {
                 MostrarMensajeValidacion(
-                    "El nombre de usuario ya existe.");
+                    "El usuario ya existe.");
 
                 return false;
             }
@@ -328,26 +492,29 @@ namespace NorthwindTradersV10WebForms.Administracion
 
             if (!int.TryParse(hfIdEdicion.Value, out id) || id <= 0)
             {
-                MostrarErrorFormulario(
+                MostrarMensajeValidacion(
                     "El identificador del usuario no es válido.");
-
+                BloquearBotonesFormulario();
                 return false;
             }
 
             if (id == 1 || id == 90)
             {
-                MostrarErrorFormulario(
+                MostrarMensajeValidacion(
                     "No está permitido modificar este usuario.");
 
+                BloquearBotonesFormulario();
                 return false;
             }
 
             if (!long.TryParse(hfRowVersion.Value, out _))
             {
-                MostrarErrorFormulario("La versión original del registro no es válida. Seleccione nuevamente el usuario.");
+                MostrarMensajeValidacion(
+                    "La versión original del registro no es válida. Seleccione nuevamente el usuario.");
+
+                BloquearBotonesFormulario();
                 return false;
             }
-
             return true;
         }
         private bool ObtenerPasswordActual(int id, out string password)
@@ -364,14 +531,15 @@ namespace NorthwindTradersV10WebForms.Administracion
             {
                 MostrarMensajeValidacion(
                     "Ocurrió un error al consultar la contraseña actual.");
-                btnGuardarUsuario.Enabled = false;
+                BloquearBotonesFormulario();
                 return false;
             }
 
             if (usuarioActual == null)
             {
-                MostrarErrorFormulario(
-                    "El usuario ya no existe. Seleccione nuevamente el registro.");
+                MostrarMensajeValidacion(
+                    StringsCommons.Nefep);
+                BloquearBotonesFormulario();
                 return false;
             }
 
@@ -443,8 +611,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             {
                 MostrarMensajeValidacion(
                     "Ocurrió un error al intentar actualizar el usuario.");
-
-                btnGuardarUsuario.Enabled = false;
+                BloquearBotonesFormulario();
                 return;
             }
             // 7. Interpretar el resultado de la actualización.
@@ -452,16 +619,18 @@ namespace NorthwindTradersV10WebForms.Administracion
             // El usuario ya no existe.
             if (resultado == -1)
             {
-                MostrarErrorFormulario(
+                MostrarMensajeValidacion(
                     "El usuario " + StringsCommons.Nfmfe);
+                BloquearBotonesFormulario();
                 return;
             }
 
             // El registro fue modificado por otro usuario.
             if (resultado == -2)
             {
-                MostrarErrorFormulario(
+                MostrarMensajeValidacion(
                     "El usuario " + StringsCommons.Nfmfm);
+                BloquearBotonesFormulario();
                 return;
             }
 
@@ -470,7 +639,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             {
                 MostrarMensajeValidacion(
                     "El usuario " + StringsCommons.Nfmmd);
-                btnGuardarUsuario.Enabled = false;
+                BloquearBotonesFormulario();
                 return;
             }
             // 8. Actualización exitosa.
@@ -486,7 +655,124 @@ namespace NorthwindTradersV10WebForms.Administracion
             pnlBotonModificar.Visible = false;
             pnlBotonEliminar.Visible = false;
 
+            HabilitarBotonesFormulario();
+        }
+        protected void btnEliminarUsuario_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(hfIdEliminar.Value, out int id) || id <= 0)
+            {
+                MostrarMensajeValidacion("El identificador del usuario no es válido.");
+                BloquearBotonesFormulario();
+                return;
+            }
+
+            if (id == 1 || id == 90)
+            {
+                MostrarMensajeValidacion("No está permitido eliminar este usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+            if (!long.TryParse(hfRowVersionEliminar.Value, out long rowVersion))
+            {
+                MostrarMensajeValidacion("La versión del usuario no es válida.");
+                BloquearBotonesFormulario();
+                return;
+            }
+            Usuario usuario = new Usuario
+            {
+                Id = id,
+                RowVersion = BitConverter.GetBytes(rowVersion)
+            };
+            int resultado;
+
+            try
+            {
+                resultado = _usuarioBLL.Eliminar(usuario);
+            }
+            catch (Exception)
+            {
+                MostrarMensajeValidacion(
+                    "Ocurrió un error al intentar eliminar el usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+            if (resultado == -1)
+            {
+                MostrarMensajeValidacion("El usuario " + StringsCommons.Nfefe);
+                BloquearBotonesFormulario();
+                CargarUsuarios();
+                return;
+            }
+
+            if (resultado == -2)
+            {
+                MostrarMensajeValidacion(
+                    "El usuario " + StringsCommons.Nfefm);
+                BloquearBotonesFormulario();
+                CargarUsuarios();
+                return;
+            }
+
+            if (resultado == -99)
+            {
+                MostrarMensajeValidacion(
+                    "El usuario " + StringsCommons.Nfemd);
+                BloquearBotonesFormulario();
+                return;
+            }
+            // Resultado inesperado.
+            if (resultado != 1)
+            {
+                MostrarMensajeValidacion(
+                    "No fue posible eliminar el usuario.");
+                BloquearBotonesFormulario();
+                return;
+            }
+            CargarUsuarios();
+
+            LimpiarFormularioEdicion();
+            LimpiarMensajeFormulario();
+
+            txtPaternoEliminar.Text = string.Empty;
+            txtMaternoEliminar.Text = string.Empty;
+            txtNombresEliminar.Text = string.Empty;
+            txtNombreUsuarioEliminar.Text = string.Empty;
+            chkEstatusEliminar.Checked = false;
+
+            hfIdEliminar.Value = string.Empty;
+            hfRowVersionEliminar.Value = string.Empty;
+
+            lblTituloFormulario.Text = "Registrar usuario";
+
+            pnlEdicionUsuario.Visible = true;
+            pnlEliminarUsuario.Visible = false;
+
+            pnlBotonCrear.Visible = true;
+            pnlBotonModificar.Visible = false;
+            pnlBotonEliminar.Visible = false;
+
+            ConfigurarPlaceholdersContrasena(false);
+            HabilitarBotonesFormulario();
+        }
+        private void BloquearBotonesFormulario()
+        {
+            btnCrearUsuario.Enabled = false;
+            btnGuardarUsuario.Enabled = false;
+            btnEliminarUsuario.Enabled = false;
+
+            btnCrearUsuario.CssClass = "btn btn-sm btn-primary disabled";
+            btnGuardarUsuario.CssClass = "btn btn-sm btn-primary disabled";
+            btnEliminarUsuario.CssClass = "btn btn-sm btn-danger disabled";
+        }
+        private void HabilitarBotonesFormulario()
+        {
+            btnCrearUsuario.Enabled = true;
             btnGuardarUsuario.Enabled = true;
+            btnEliminarUsuario.Enabled = true;
+
+            btnCrearUsuario.CssClass = "btn btn-sm btn-primary";
+            btnGuardarUsuario.CssClass = "btn btn-sm btn-primary";
+            btnEliminarUsuario.CssClass = "btn btn-sm btn-danger";
         }
     }
 }
