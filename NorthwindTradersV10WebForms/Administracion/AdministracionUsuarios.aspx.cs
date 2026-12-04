@@ -665,7 +665,6 @@ namespace NorthwindTradersV10WebForms.Administracion
                 BloquearBotonesFormulario();
                 return;
             }
-
             if (id == 1 || id == 90)
             {
                 MostrarMensajeValidacion("No está permitido eliminar este usuario.");
