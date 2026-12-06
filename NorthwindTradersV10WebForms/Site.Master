@@ -481,6 +481,7 @@
     </asp:PlaceHolder>
     <script src="<%: ResolveUrl("~/Scripts/cambiar-contrasena.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-sesion.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
     <script>
         (function() {
 
@@ -503,7 +504,7 @@
             pageRequestManager.add_endRequest(function() {
                 setTimeout(function() {
                     overlay.style.display = "none";
-                }, 5000);
+                }, 1000);
             });
 
         })();

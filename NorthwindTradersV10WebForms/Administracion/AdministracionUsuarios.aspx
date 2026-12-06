@@ -37,7 +37,7 @@
                                 ID="txtIdIni"
                                 runat="server"
                                 TextMode="Number"
-                                CssClass="form-control" />
+                                CssClass="form-control js-id-inicial" />
                         </div>
 
                         <div class="col-md-1">
@@ -46,7 +46,7 @@
                                 ID="txtIdFin"
                                 runat="server"
                                 TextMode="Number"
-                                CssClass="form-control" />
+                                CssClass="form-control js-id-final" />
                         </div>
 
                         <div class="col-md-2">
@@ -86,7 +86,8 @@
                                 ID="btnBuscar"
                                 runat="server"
                                 CssClass="btn btn-sm btn-buscar"
-                                OnClick="btnBuscar_Click">
+                                OnClick="btnBuscar_Click"
+                                OnClientClick="return ajustarRangoIdsDesdeBusqueda(this);">
                                 <i class="bi bi-search"></i>
                                 Buscar
                             </asp:LinkButton>
