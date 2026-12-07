@@ -533,6 +533,15 @@
             });
 
         })();
+
+        // Ocultar el overlay cuando el navegador muestra o restaura la página.
+        window.addEventListener("pageshow", function () {
+            var overlay = document.getElementById("loadingOverlay");
+
+            if (overlay) {
+                overlay.style.display = "none";
+            }
+        });
     </script>
 </body>
 </html>

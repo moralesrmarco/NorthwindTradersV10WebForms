@@ -1,5 +1,7 @@
 ﻿using NorthwindTradersV10DAL;
+using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -40,5 +42,10 @@ namespace NorthwindTradersV10BLL
                 country,
                 phone);
         }
+        public Empleado ObtenerEmpleadoPorId(int id)
+        {
+            return _empleadoDAL.ObtenerEmpleadoPorId(id);
+        }
+
     }
 }

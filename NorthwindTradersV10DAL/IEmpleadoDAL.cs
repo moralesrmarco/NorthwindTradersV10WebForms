@@ -1,4 +1,5 @@
-﻿using NorthwindTradersV10Entities.DTOs;
+﻿using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 
 namespace NorthwindTradersV10DAL
 {
@@ -18,5 +19,6 @@ namespace NorthwindTradersV10DAL
             string postalCode,
             string country,
             string phone);
+        Empleado ObtenerEmpleadoPorId(int id);
     }
 }

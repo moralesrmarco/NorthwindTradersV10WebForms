@@ -306,6 +306,7 @@
       <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ConfiguracionPaginacion.cs" />
+    <Compile Include="Helpers\ImagenHelper.cs" />
     <Compile Include="Helpers\PaginaBase.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>

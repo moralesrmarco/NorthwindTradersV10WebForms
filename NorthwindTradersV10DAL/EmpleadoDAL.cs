@@ -128,5 +128,53 @@ namespace NorthwindTradersV10DAL
 
             return resultado;
         }
+        public Empleado ObtenerEmpleadoPorId(int id)
+        {
+            try
+            {
+                using (SqlConnection cn = _connectionFactory.CreateConnection())
+                {
+                    cn.Open();
+                    using (SqlCommand cmd = new SqlCommand("SpEmpleadoObtenerPorIdV2", cn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@Id", id);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                return new Empleado
+                                {
+                                    EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
+                                    FirstName = reader["FirstName"].ToString(),
+                                    LastName = reader["LastName"].ToString(),
+                                    Title = reader["Title"].ToString(),
+                                    TitleOfCourtesy = reader["TitleOfCourtesy"].ToString(),
+                                    BirthDate = reader["BirthDate"] as DateTime?,
+                                    HireDate = reader["HireDate"] as DateTime?,
+                                    Address = reader["Address"].ToString(),
+                                    City = reader["City"].ToString(),
+                                    Region = reader["Region"].ToString(),
+                                    PostalCode = reader["PostalCode"].ToString(),
+                                    Country = reader["Country"].ToString(),
+                                    HomePhone = reader["HomePhone"].ToString(),
+                                    Extension = reader["Extension"].ToString(),
+                                    Notes = reader["Notes"].ToString(),
+                                    ReportsTo = reader["ReportsTo"] as int?,
+                                    RowVersion = reader["RowVersion"] as byte[],
+                                    ReportsToName = reader["ReportsToName"].ToString(),
+                                    Photo = reader["Photo"] as byte[]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al obtener empleado por ID: " + ex.Message);
+            }
+            return null;
+        }
     }
 }
