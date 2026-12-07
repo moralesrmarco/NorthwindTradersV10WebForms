@@ -506,7 +506,7 @@
     <script src="<%= ResolveUrl("~/Scripts/menu-dropdown.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/cambiar-contrasena.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-sesion.js") %>"></script>
-    <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
+    <%--<script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>--%>
     <script>
         (function() {
 

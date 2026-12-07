@@ -32,7 +32,10 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             if (!IsPostBack)
             {
-                ReturnUrl = ObtenerReturnUrl();
+                ReturnUrl = NavegacionHelper.ObtenerReturnUrl(
+                    Request,
+                    ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
+
                 lnkRegresar.NavigateUrl = ReturnUrl;
                 int empleadoId;
 
@@ -101,23 +104,6 @@ namespace NorthwindTradersV10WebForms.Empleados
                 lnkJefeInmediato.Visible = false;
             }
             txtNotas.Text = EmpleadoActual.Notes;
-        }
-        private string ObtenerReturnUrl()
-        {
-            string returnUrl = Request.QueryString["returnUrl"];
-
-            if (string.IsNullOrWhiteSpace(returnUrl))
-                return ResolveUrl("~/Empleados/GestionDeEmpleados.aspx");
-
-            if (returnUrl.StartsWith("~/", StringComparison.Ordinal))
-                return ResolveUrl(returnUrl);
-
-            if (returnUrl.StartsWith("/", StringComparison.Ordinal) &&
-                !returnUrl.StartsWith("//", StringComparison.Ordinal) &&
-                !returnUrl.StartsWith("/\\", StringComparison.Ordinal))
-                return returnUrl;
-
-            return ResolveUrl("~/Empleados/GestionDeEmpleados.aspx");
         }
     }
 }

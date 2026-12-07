@@ -19,6 +19,16 @@
                 <asp:HiddenField ID="hfBusquedaRealizada" runat="server"
                     Value="false" />
 
+                <div id="configuracionControlBusqueda"
+                    hidden
+                    data-panel-busqueda="panelBusqueda"
+                    data-panel-mensaje="panelMensajeBusqueda"
+                    data-hf-panel-abierto="<%= hfPanelBusquedaAbierto.ClientID %>"
+                    data-hf-busqueda-realizada="<%= hfBusquedaRealizada.ClientID %>"
+                    data-btn-buscar="<%= btnBuscar.ClientID %>"
+                    data-btn-limpiar="<%= btnLimpiar.ClientID %>">
+                </div>
+
                 <div id="divMensajeBusqueda" runat="server" visible="false" class="alert alert-danger alert-dismissible fade show" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     <asp:Literal ID="litMensajeBusqueda" runat="server" />
@@ -272,117 +282,9 @@
             </Triggers>
 
         </asp:UpdatePanel>
-
+        
     </div>
-
-    <script>
-
-
-document.addEventListener('DOMContentLoaded', function () {
-    let hfPanelBusquedaAbierto =
-        document.getElementById('<%= hfPanelBusquedaAbierto.ClientID %>');
-    let hfBusquedaRealizada =
-        document.getElementById('<%= hfBusquedaRealizada.ClientID %>');
-    let busquedaRealizada = hfBusquedaRealizada.value === 'true';
-    let panelEstabaAbierto = hfPanelBusquedaAbierto.value === 'true';
-
-    const pageRequestManager =
-        Sys.WebForms.PageRequestManager.getInstance();
-
-    function configurarPanelBusqueda() {
-        const panelBusqueda = document.getElementById('panelBusqueda');
-        const panelMensaje = document.getElementById('panelMensajeBusqueda');
-
-        if (!panelBusqueda || !panelMensaje) return;
-
-        panelBusqueda.addEventListener('show.bs.collapse', function () {
-            panelEstabaAbierto = true;
-            hfPanelBusquedaAbierto.value = 'true';
-            panelMensaje.style.display = 'none';
-        });
-
-        panelBusqueda.addEventListener('hide.bs.collapse', function (e) {
-            if (busquedaRealizada) {
-                e.preventDefault();
-                return;
-            }
-
-            panelEstabaAbierto = false;
-            hfPanelBusquedaAbierto.value = 'false';
-        });
-
-        panelBusqueda.addEventListener('hidden.bs.collapse', function () {
-            panelMensaje.style.display = 'block';
-        });
-    }
-
-    configurarPanelBusqueda();
-
-    const panelBusquedaInicial =
-        document.getElementById('panelBusqueda');
-
-    const panelMensajeInicial =
-        document.getElementById('panelMensajeBusqueda');
-
-    if (busquedaRealizada || panelEstabaAbierto) {
-        panelBusquedaInicial.classList.add('show');
-        panelMensajeInicial.style.display = 'none';
-    } else {
-        panelBusquedaInicial.classList.remove('show');
-        panelMensajeInicial.style.display = 'block';
-    }
-
-    pageRequestManager.add_beginRequest(function (sender, args) {
-        const elemento = args.get_postBackElement();
-
-        const panelBusqueda = document.getElementById('panelBusqueda');
-
-        if (panelBusqueda) {
-            panelEstabaAbierto = panelBusqueda.classList.contains('show');
-            hfPanelBusquedaAbierto.value = panelEstabaAbierto.toString();
-        }
-
-        if (elemento &&
-            (elemento.id === '<%= btnBuscar.ClientID %>' ||
-            elemento.id === '<%= btnLimpiar.ClientID %>')) {
-
-            busquedaRealizada = true;
-            panelEstabaAbierto = true;
-
-            hfBusquedaRealizada.value = 'true';
-            hfPanelBusquedaAbierto.value = 'true';
-        }
-    });
-
-    pageRequestManager.add_endRequest(function () {
-        hfPanelBusquedaAbierto =
-            document.getElementById('<%= hfPanelBusquedaAbierto.ClientID %>');
-        hfBusquedaRealizada =
-            document.getElementById('<%= hfBusquedaRealizada.ClientID %>');
-        configurarPanelBusqueda();
-        hfPanelBusquedaAbierto.value = panelEstabaAbierto.toString();
-        hfBusquedaRealizada.value = busquedaRealizada.toString();
-        const panelBusqueda = document.getElementById('panelBusqueda');
-        const panelMensaje = document.getElementById('panelMensajeBusqueda');
-
-        if (!panelBusqueda || !panelMensaje) return;
-
-        if (busquedaRealizada || panelEstabaAbierto) {
-            panelBusqueda.classList.add('show');
-            panelBusqueda.classList.remove('collapsing');
-            panelBusqueda.style.height = '';
-            panelMensaje.style.display = 'none';
-        } else {
-            panelBusqueda.classList.remove('show');
-            panelBusqueda.classList.remove('collapsing');
-            panelBusqueda.style.height = '';
-            panelMensaje.style.display = 'block';
-        }
-    });
-});
-
-
-
-    </script>
+    <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Scripts/control-busqueda.js") %>"></script>
 
 </asp:Content>

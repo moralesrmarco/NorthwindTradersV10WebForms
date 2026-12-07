@@ -16,9 +16,13 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             IUnityContainer container =
                 (IUnityContainer)Application["UnityContainer"];
+
             empleadoBLL = container.Resolve<IEmpleadoBLL>();
-            paginacionSuperior.PageChanged += Paginacion_PageChanged;
-            paginacionInferior.PageChanged += Paginacion_PageChanged;
+
+            ConfigurarPaginacion(
+                paginacionSuperior,
+                paginacionInferior,
+                Paginacion_PageChanged);
         }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -38,8 +42,7 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             int pageIndex = ((Paginacion)sender).PageIndex;
 
-            paginacionSuperior.PageIndex = pageIndex;
-            paginacionInferior.PageIndex = pageIndex;
+            SincronizarPaginacion(pageIndex);
 
             CargarEmpleados(pageIndex);
         }
@@ -109,19 +112,9 @@ namespace NorthwindTradersV10WebForms.Empleados
             gvEmpleados.DataSource = resultado.Empleados;
             gvEmpleados.DataBind();
 
-            int totalPages = resultado.TotalRegistros == 0
-                ? 1
-                : (int)Math.Ceiling((double)resultado.TotalRegistros / PageSize);
-
-            paginacionSuperior.PageIndex = resultado.PageIndex;
-            paginacionSuperior.TotalPages = totalPages;
-            paginacionSuperior.TotalRegistros = resultado.TotalRegistros;
-            paginacionSuperior.ActualizarPaginacion();
-
-            paginacionInferior.PageIndex = resultado.PageIndex;
-            paginacionInferior.TotalPages = totalPages;
-            paginacionInferior.TotalRegistros = resultado.TotalRegistros;
-            paginacionInferior.ActualizarPaginacion();
+            ActualizarPaginacion(
+                resultado.PageIndex,
+                resultado.TotalRegistros);
         }
         protected void btnBuscar_Click(object sender, EventArgs e)
         {
@@ -180,11 +173,10 @@ namespace NorthwindTradersV10WebForms.Empleados
         }
         private string ConstruirUrlRetorno()
         {
-            var parametros = System.Web.HttpUtility.ParseQueryString(string.Empty);
-
-            parametros["pagina"] = paginacionSuperior.PageIndex.ToString();
-            parametros["panelAbierto"] = hfPanelBusquedaAbierto.Value;
-            parametros["busquedaRealizada"] = hfBusquedaRealizada.Value;
+            var parametros = EstadoBusquedaHelper.ConstruirParametros(
+                paginacionSuperior.PageIndex,
+                hfPanelBusquedaAbierto.Value == "true",
+                hfBusquedaRealizada.Value == "true");
 
             parametros["idIni"] = txtIdIni.Text;
             parametros["idFin"] = txtIdFin.Text;
@@ -203,15 +195,14 @@ namespace NorthwindTradersV10WebForms.Empleados
         }
         private void RestaurarEstadoBusqueda()
         {
-            int pagina = 1;
-
-            int.TryParse(Request.QueryString["pagina"], out pagina);
+            EstadoBusqueda estado =
+                    EstadoBusquedaHelper.ObtenerEstado(Request.QueryString);
 
             hfPanelBusquedaAbierto.Value =
-                Request.QueryString["panelAbierto"] ?? "false";
+                estado.PanelAbierto.ToString().ToLowerInvariant();
 
             hfBusquedaRealizada.Value =
-                Request.QueryString["busquedaRealizada"] ?? "false";
+                estado.BusquedaRealizada.ToString().ToLowerInvariant();
 
             txtIdIni.Text = Request.QueryString["idIni"] ?? string.Empty;
             txtIdFin.Text = Request.QueryString["idFin"] ?? string.Empty;
@@ -225,7 +216,7 @@ namespace NorthwindTradersV10WebForms.Empleados
             txtCountry.Text = Request.QueryString["country"] ?? string.Empty;
             txtPhone.Text = Request.QueryString["phone"] ?? string.Empty;
 
-            CargarEmpleados(pagina);
+            CargarEmpleados(estado.Pagina);
         }
     }
 }

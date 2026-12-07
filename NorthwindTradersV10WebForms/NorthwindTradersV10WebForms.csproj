@@ -180,6 +180,7 @@
     <Content Include="MantenerSesion.ashx" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\cambiar-contrasena.js" />
+    <Content Include="Scripts\control-busqueda.js" />
     <Content Include="Scripts\control-sesion.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -306,7 +307,9 @@
       <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ConfiguracionPaginacion.cs" />
+    <Compile Include="Helpers\EstadoBusquedaHelper.cs" />
     <Compile Include="Helpers\ImagenHelper.cs" />
+    <Compile Include="Helpers\NavegacionHelper.cs" />
     <Compile Include="Helpers\PaginaBase.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
