@@ -24,7 +24,14 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             if (!IsPostBack)
             {
-                CargarEmpleados(1);
+                if (Request.QueryString["pagina"] != null)
+                {
+                    RestaurarEstadoBusqueda();
+                }
+                else
+                {
+                    CargarEmpleados(1);
+                }
             }
         }
         protected void Paginacion_PageChanged(object sender, EventArgs e)
@@ -146,53 +153,6 @@ namespace NorthwindTradersV10WebForms.Empleados
             litMensajeBusqueda.Text = string.Empty;
             divMensajeBusqueda.Visible = false;
         }
-        protected string ObtenerImagenEmpleado(object valor)
-        {
-            if (valor == null || valor == DBNull.Value)
-                return string.Empty;
-
-            byte[] foto = valor as byte[];
-
-            if (foto == null || foto.Length == 0)
-                return string.Empty;
-
-            string tipoMime;
-
-            // BMP
-            if (foto.Length >= 2 &&
-                foto[0] == 0x42 && foto[1] == 0x4D)
-            {
-                tipoMime = "image/bmp";
-            }
-            // JPG / JPEG
-            else if (foto.Length >= 3 &&
-                     foto[0] == 0xFF &&
-                     foto[1] == 0xD8 &&
-                     foto[2] == 0xFF)
-            {
-                tipoMime = "image/jpeg";
-            }
-            // PNG
-            else if (foto.Length >= 8 &&
-                     foto[0] == 0x89 &&
-                     foto[1] == 0x50 &&
-                     foto[2] == 0x4E &&
-                     foto[3] == 0x47 &&
-                     foto[4] == 0x0D &&
-                     foto[5] == 0x0A &&
-                     foto[6] == 0x1A &&
-                     foto[7] == 0x0A)
-            {
-                tipoMime = "image/png";
-            }
-            else
-            {
-                return string.Empty;
-            }
-
-            return "data:" + tipoMime + ";base64," +
-                   Convert.ToBase64String(foto);
-        }
         protected void gvEmpleados_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             int empleadoId = Convert.ToInt32(e.CommandArgument);
@@ -200,7 +160,9 @@ namespace NorthwindTradersV10WebForms.Empleados
             switch (e.CommandName)
             {
                 case "Consultar":
-                    Response.Redirect("~/Empleados/Consultar.aspx?id=" + empleadoId);
+                    string returnUrl = ConstruirUrlRetorno();
+                    Response.Redirect("~/Empleados/Consultar.aspx?id=" + empleadoId +
+                        "&returnUrl=" + Server.UrlEncode(returnUrl));
                     break;
 
                 case "Editar":
@@ -215,6 +177,55 @@ namespace NorthwindTradersV10WebForms.Empleados
         protected void btnNuevoEmpleado_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Empleados/Insertar.aspx");
+        }
+        private string ConstruirUrlRetorno()
+        {
+            var parametros = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+            parametros["pagina"] = paginacionSuperior.PageIndex.ToString();
+            parametros["panelAbierto"] = hfPanelBusquedaAbierto.Value;
+            parametros["busquedaRealizada"] = hfBusquedaRealizada.Value;
+
+            parametros["idIni"] = txtIdIni.Text;
+            parametros["idFin"] = txtIdFin.Text;
+            parametros["firstName"] = txtFirstName.Text;
+            parametros["lastName"] = txtLastName.Text;
+            parametros["title"] = txtTitle.Text;
+            parametros["address"] = txtAddress.Text;
+            parametros["city"] = txtCity.Text;
+            parametros["region"] = txtRegion.Text;
+            parametros["postalCode"] = txtPostalCode.Text;
+            parametros["country"] = txtCountry.Text;
+            parametros["phone"] = txtPhone.Text;
+
+            return ResolveUrl("~/Empleados/GestionDeEmpleados.aspx")
+                + "?" + parametros.ToString();
+        }
+        private void RestaurarEstadoBusqueda()
+        {
+            int pagina = 1;
+
+            int.TryParse(Request.QueryString["pagina"], out pagina);
+
+            hfPanelBusquedaAbierto.Value =
+                Request.QueryString["panelAbierto"] ?? "false";
+
+            hfBusquedaRealizada.Value =
+                Request.QueryString["busquedaRealizada"] ?? "false";
+
+            txtIdIni.Text = Request.QueryString["idIni"] ?? string.Empty;
+            txtIdFin.Text = Request.QueryString["idFin"] ?? string.Empty;
+            txtFirstName.Text = Request.QueryString["firstName"] ?? string.Empty;
+            txtLastName.Text = Request.QueryString["lastName"] ?? string.Empty;
+            txtTitle.Text = Request.QueryString["title"] ?? string.Empty;
+            txtAddress.Text = Request.QueryString["address"] ?? string.Empty;
+            txtCity.Text = Request.QueryString["city"] ?? string.Empty;
+            txtRegion.Text = Request.QueryString["region"] ?? string.Empty;
+            txtPostalCode.Text = Request.QueryString["postalCode"] ?? string.Empty;
+            txtCountry.Text = Request.QueryString["country"] ?? string.Empty;
+            txtPhone.Text = Request.QueryString["phone"] ?? string.Empty;
+
+            CargarEmpleados(pagina);
         }
     }
 }

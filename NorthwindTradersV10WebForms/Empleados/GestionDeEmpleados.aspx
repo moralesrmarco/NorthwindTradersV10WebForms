@@ -14,6 +14,10 @@
             UpdateMode="Conditional">
 
             <ContentTemplate>
+                <asp:HiddenField ID="hfPanelBusquedaAbierto" runat="server"
+                    Value="false" />
+                <asp:HiddenField ID="hfBusquedaRealizada" runat="server"
+                    Value="false" />
 
                 <div id="divMensajeBusqueda" runat="server" visible="false" class="alert alert-danger alert-dismissible fade show" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
@@ -174,7 +178,7 @@
                                     <asp:Image
                                         ID="imgEmpleado"
                                         runat="server"
-                                        ImageUrl='<%# ObtenerImagenEmpleado(Eval("Photo")) %>'
+                                        ImageUrl='<%# NorthwindTradersV10Common.ImagenHelper.ObtenerImagenEmpleado((byte[])Eval("Photo")) %>'
                                         Width="60px"
                                         Height="60px"
                                         CssClass="rounded"
@@ -274,10 +278,13 @@
     <script>
 
 
-
 document.addEventListener('DOMContentLoaded', function () {
-    let busquedaRealizada = false;
-    let panelEstabaAbierto = false;
+    let hfPanelBusquedaAbierto =
+        document.getElementById('<%= hfPanelBusquedaAbierto.ClientID %>');
+    let hfBusquedaRealizada =
+        document.getElementById('<%= hfBusquedaRealizada.ClientID %>');
+    let busquedaRealizada = hfBusquedaRealizada.value === 'true';
+    let panelEstabaAbierto = hfPanelBusquedaAbierto.value === 'true';
 
     const pageRequestManager =
         Sys.WebForms.PageRequestManager.getInstance();
@@ -289,13 +296,19 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!panelBusqueda || !panelMensaje) return;
 
         panelBusqueda.addEventListener('show.bs.collapse', function () {
+            panelEstabaAbierto = true;
+            hfPanelBusquedaAbierto.value = 'true';
             panelMensaje.style.display = 'none';
         });
 
         panelBusqueda.addEventListener('hide.bs.collapse', function (e) {
             if (busquedaRealizada) {
                 e.preventDefault();
+                return;
             }
+
+            panelEstabaAbierto = false;
+            hfPanelBusquedaAbierto.value = 'false';
         });
 
         panelBusqueda.addEventListener('hidden.bs.collapse', function () {
@@ -305,6 +318,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     configurarPanelBusqueda();
 
+    const panelBusquedaInicial =
+        document.getElementById('panelBusqueda');
+
+    const panelMensajeInicial =
+        document.getElementById('panelMensajeBusqueda');
+
+    if (busquedaRealizada || panelEstabaAbierto) {
+        panelBusquedaInicial.classList.add('show');
+        panelMensajeInicial.style.display = 'none';
+    } else {
+        panelBusquedaInicial.classList.remove('show');
+        panelMensajeInicial.style.display = 'block';
+    }
+
     pageRequestManager.add_beginRequest(function (sender, args) {
         const elemento = args.get_postBackElement();
 
@@ -312,20 +339,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (panelBusqueda) {
             panelEstabaAbierto = panelBusqueda.classList.contains('show');
+            hfPanelBusquedaAbierto.value = panelEstabaAbierto.toString();
         }
 
         if (elemento &&
             (elemento.id === '<%= btnBuscar.ClientID %>' ||
             elemento.id === '<%= btnLimpiar.ClientID %>')) {
 
-        busquedaRealizada = true;
-        panelEstabaAbierto = true;
-    }
+            busquedaRealizada = true;
+            panelEstabaAbierto = true;
+
+            hfBusquedaRealizada.value = 'true';
+            hfPanelBusquedaAbierto.value = 'true';
+        }
     });
 
     pageRequestManager.add_endRequest(function () {
+        hfPanelBusquedaAbierto =
+            document.getElementById('<%= hfPanelBusquedaAbierto.ClientID %>');
+        hfBusquedaRealizada =
+            document.getElementById('<%= hfBusquedaRealizada.ClientID %>');
         configurarPanelBusqueda();
-
+        hfPanelBusquedaAbierto.value = panelEstabaAbierto.toString();
+        hfBusquedaRealizada.value = busquedaRealizada.toString();
         const panelBusqueda = document.getElementById('panelBusqueda');
         const panelMensaje = document.getElementById('panelMensajeBusqueda');
 

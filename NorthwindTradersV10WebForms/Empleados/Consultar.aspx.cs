@@ -58,7 +58,10 @@ namespace NorthwindTradersV10WebForms.Empleados
         private void MostrarErrorEmpleado()
         {
             EmpleadoActual = null;
-            lblMensajeError.Text = "Empleado no encontrado " +StringsCommons.Nefep;
+            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
+            btnImprimir.Enabled = false;
+            btnImprimir.CssClass = "btn btn-primary btn-sm me-1 disabled";
+            lblMensajeError.Text = "<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep;
             pnlMensajeError.Visible = true;
         }
         private void CargarDatosEmpleado()
