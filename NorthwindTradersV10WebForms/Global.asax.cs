@@ -25,6 +25,9 @@ namespace NorthwindTradersV10WebForms
             container.RegisterType<IPermisoDAL, PermisoDAL>();
             container.RegisterType<IPermisoBLL, PermisoBLL>();
 
+            container.RegisterType<IEmpleadoDAL, EmpleadoDAL>();
+            container.RegisterType<IEmpleadoBLL, EmpleadoBLL>();
+
             Application["UnityContainer"] = container;
         }
         void Application_AcquireRequestState(object sender, EventArgs e)

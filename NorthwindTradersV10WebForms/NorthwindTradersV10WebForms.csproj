@@ -133,6 +133,11 @@
     <Content Include="Content\Site.css" />
     <Content Include="Controles\Paginacion.ascx" />
     <Content Include="Default.aspx" />
+    <Content Include="Empleados\Consultar.aspx" />
+    <Content Include="Empleados\Editar.aspx" />
+    <Content Include="Empleados\Eliminar.aspx" />
+    <Content Include="Empleados\GestionDeEmpleados.aspx" />
+    <Content Include="Empleados\Insertar.aspx" />
     <Content Include="images\Categorias.png" />
     <Content Include="images\FotoPerfil.png" />
     <Content Include="images\LogoNorthwind.png" />
@@ -180,6 +185,7 @@
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\menu-dropdown.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\validacion-rango-ids.js" />
     <Content Include="Scripts\WebForms\DetailsView.js" />
@@ -263,6 +269,41 @@
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\Consultar.aspx.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\Consultar.aspx.designer.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\Editar.aspx.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\Editar.aspx.designer.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\Eliminar.aspx.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\Eliminar.aspx.designer.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\GestionDeEmpleados.aspx.cs">
+      <DependentUpon>GestionDeEmpleados.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\GestionDeEmpleados.aspx.designer.cs">
+      <DependentUpon>GestionDeEmpleados.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\Insertar.aspx.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\Insertar.aspx.designer.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ConfiguracionPaginacion.cs" />
     <Compile Include="Helpers\PaginaBase.cs">

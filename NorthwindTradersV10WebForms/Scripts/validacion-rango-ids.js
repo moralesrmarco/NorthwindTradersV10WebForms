@@ -132,8 +132,8 @@ function ajustarRangoIdsDesdeBusqueda(boton) {
     if (Number.isNaN(numIni) || Number.isNaN(numFin))
         return true;
 
-    if (numIni < 0 || numFin < 0) {
-        alert("Los IDs no pueden ser negativos");
+    if (numIni <= 0 || numFin <= 0) {
+        alert("Los IDs deben ser números enteros mayores que cero");
         return false;
     }
 

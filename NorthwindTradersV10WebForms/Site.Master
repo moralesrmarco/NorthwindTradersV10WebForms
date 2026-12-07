@@ -86,12 +86,35 @@
                 <div class="collapse navbar-collapse justify-content-between"
                      id="navbarPrincipal">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Empleados))
                                { %>
-                                <a class="nav-link text-dark" href="#">
-                                    Empleados
-                                </a>
+                                <a class="nav-link dropdown-toggle text-dark"
+                                            href="#"
+                                            id="empleadosDropdown"
+                                            role="button"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            Empleados
+                                        </a>
+                                <ul class="dropdown-menu" aria-labelledby="empleadosDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="<%= ResolveUrl("~/Empleados/GestionDeEmpleados.aspx") %>">
+                                            Gestión de Empleados
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">
+                                            Reportes
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Reporte de empleados</a></li>
+                                            <li><a class="dropdown-item" href="#">Reporte de empleados con foto</a></li>
+                                            <li><a class="dropdown-item" href="#">Reporte de empleados con foto 2</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             <% }
                                else
                                { %>
@@ -479,6 +502,8 @@
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.bundle.js") %>
     </asp:PlaceHolder>
+    
+    <script src="<%= ResolveUrl("~/Scripts/menu-dropdown.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/cambiar-contrasena.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-sesion.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
