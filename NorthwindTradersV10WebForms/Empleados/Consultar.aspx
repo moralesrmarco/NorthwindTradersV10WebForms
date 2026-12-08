@@ -118,14 +118,16 @@
     </div>
     <div class="d-flex justify-content-start gap-2">
         <asp:HyperLink ID="lnkRegresar" runat="server"
-            CssClass="btn btn-success btn-sm me-1">
+            CssClass="btn btn-success btn-sm me-1"
+            ToolTip="Regresar">
             <i class="bi bi-arrow-left"></i> 
             <span class="d-none d-md-inline"> Regresar</span>
         </asp:HyperLink>
 
         <asp:LinkButton ID="btnImprimir" runat="server"
             Text="Imprimir"
-            CssClass="btn btn-primary btn-sm me-1">
+            CssClass="btn btn-primary btn-sm me-1"
+            ToolTip="Imprimir">
             <i class="bi bi-printer"></i>
             <span class="d-none d-md-inline"> Imprimir</span>
         </asp:LinkButton>

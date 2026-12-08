@@ -12,7 +12,7 @@ namespace NorthwindTradersV10WebForms.Empleados
     public partial class Consultar : PaginaBase
     {
         protected override int PermisoRequerido => Permisos.Empleados;
-        private IEmpleadoBLL empleadoBLL;
+        private IEmpleadoBLL _empleadoBLL;
 
         protected Empleado EmpleadoActual { get; set; }
         protected string ReturnUrl
@@ -26,7 +26,7 @@ namespace NorthwindTradersV10WebForms.Empleados
             IUnityContainer container =
                 (IUnityContainer)Application["UnityContainer"];
 
-            empleadoBLL = container.Resolve<IEmpleadoBLL>();
+            _empleadoBLL = container.Resolve<IEmpleadoBLL>();
         }
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -46,7 +46,7 @@ namespace NorthwindTradersV10WebForms.Empleados
                     return;
                 }
 
-                EmpleadoActual = empleadoBLL.ObtenerEmpleadoPorId(empleadoId);
+                EmpleadoActual = _empleadoBLL.ObtenerEmpleadoPorId(empleadoId);
 
                 if (EmpleadoActual == null)
                 {

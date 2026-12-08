@@ -1,4 +1,5 @@
-﻿using NorthwindTradersV10Entities;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 
 namespace NorthwindTradersV10BLL
@@ -20,5 +21,6 @@ namespace NorthwindTradersV10BLL
             string country,
             string phone);
         Empleado ObtenerEmpleadoPorId(int id);
+        ResultadoOperacion Eliminar(Empleado empleado);
     }
 }

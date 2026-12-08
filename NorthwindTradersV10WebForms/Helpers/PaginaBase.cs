@@ -10,17 +10,20 @@ namespace NorthwindTradersV10WebForms.Helpers
 
         protected override void OnInit(EventArgs e)
         {
-            // 1. Comprobar que el usuario haya iniciado sesión.
+            // 1. Vincular el ViewState con la sesión del usuario.
+            ViewStateUserKey = Session.SessionID;
+
+            // 2. Comprobar que el usuario haya iniciado sesión.
             if (!Context.User.Identity.IsAuthenticated)
             {
                 FormsAuthentication.RedirectToLoginPage();
                 return;
             }
 
-            // 2. Obtener la página maestra.
+            // 3. Obtener la página maestra.
             SiteMaster master = Master as SiteMaster;
 
-            // 3. Comprobar que la página tenga un permiso definido
+            // 4. Comprobar que la página tenga un permiso definido
             //    y que el usuario cuente con ese permiso.
             if (PermisoRequerido <= 0 ||
                 master == null ||

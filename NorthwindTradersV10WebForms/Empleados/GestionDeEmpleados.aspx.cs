@@ -11,13 +11,13 @@ namespace NorthwindTradersV10WebForms.Empleados
     public partial class GestionDeEmpleados : PaginaBaseConPaginacion
     {
         protected override int PermisoRequerido => Permisos.Empleados;
-        private IEmpleadoBLL empleadoBLL;
+        private IEmpleadoBLL _empleadoBLL;
         protected void Page_Init(object sender, EventArgs e)
         {
             IUnityContainer container =
                 (IUnityContainer)Application["UnityContainer"];
 
-            empleadoBLL = container.Resolve<IEmpleadoBLL>();
+            _empleadoBLL = container.Resolve<IEmpleadoBLL>();
 
             ConfigurarPaginacion(
                 paginacionSuperior,
@@ -93,7 +93,7 @@ namespace NorthwindTradersV10WebForms.Empleados
                 MostrarMensajeBusqueda("El ID inicial no puede ser mayor que el ID final.");
                 return;
             }
-            var resultado = empleadoBLL.ObtenerEmpleadosPaginadosConBusqueda(
+            var resultado = _empleadoBLL.ObtenerEmpleadosPaginadosConBusqueda(
                 pageIndex,
                 PageSize,
                 idIni,
@@ -159,11 +159,15 @@ namespace NorthwindTradersV10WebForms.Empleados
                     break;
 
                 case "Editar":
-                    Response.Redirect("~/Empleados/Editar.aspx?id=" + empleadoId);
+                    string returnUrlEditar = ConstruirUrlRetorno();
+                    Response.Redirect("~/Empleados/Editar.aspx?id=" + empleadoId +
+                        "&returnUrl=" + Server.UrlEncode(returnUrlEditar));
                     break;
 
                 case "Eliminar":
-                    Response.Redirect("~/Empleados/Eliminar.aspx?id=" + empleadoId);
+                    string returnUrlEliminar = ConstruirUrlRetorno();
+                    Response.Redirect("~/Empleados/Eliminar.aspx?id=" + empleadoId +
+                        "&returnUrl=" + Server.UrlEncode(returnUrlEliminar));
                     break;
             }
         }

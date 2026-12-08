@@ -1,7 +1,7 @@
-﻿using NorthwindTradersV10DAL;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10DAL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
-using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -45,6 +45,27 @@ namespace NorthwindTradersV10BLL
         public Empleado ObtenerEmpleadoPorId(int id)
         {
             return _empleadoDAL.ObtenerEmpleadoPorId(id);
+        }
+        public ResultadoOperacion Eliminar(Empleado empleado)
+        {
+            var resultado = new ResultadoOperacion();
+
+            int numRegs = _empleadoDAL.Eliminar(empleado);
+
+            resultado.Codigo = numRegs;
+
+            if (numRegs > 0)
+                resultado.Exito = true;
+            else if (numRegs == -1)
+                resultado.Mensaje = StringsCommons.Nfefe;
+            else if (numRegs == -2)
+                resultado.Mensaje = StringsCommons.Nfefm;
+            else if (numRegs == -3)
+                resultado.Mensaje = StringsCommons.Nferr;
+            else
+                resultado.Mensaje = StringsCommons.Nfemd;
+
+            return resultado;
         }
 
     }

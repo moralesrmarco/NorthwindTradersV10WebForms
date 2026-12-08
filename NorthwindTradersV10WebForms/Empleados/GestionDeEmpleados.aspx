@@ -126,7 +126,8 @@
                                         CssClass="btn btn-primary btn-sm"
                                         CausesValidation="false"
                                         OnClick="btnBuscar_Click"
-                                        OnClientClick="return ajustarRangoIdsDesdeBusqueda(this);" >
+                                        OnClientClick="return ajustarRangoIdsDesdeBusqueda(this);" 
+                                        ToolTip="Buscar">
                                         <i class="bi bi-search"></i>
                                         <span class="d-none d-md-inline"> Buscar</span>
                                     </asp:LinkButton>
@@ -136,7 +137,8 @@
                                         runat="server"
                                         CssClass="btn btn-outline-secondary btn-sm"
                                         CausesValidation="false"
-                                        OnClick="btnLimpiar_Click">
+                                        OnClick="btnLimpiar_Click"
+                                        ToolTip="Limpiar">
                                         <i class="bi bi-eraser"></i>
                                         <span class="d-none d-md-inline"> Limpiar</span>
                                     </asp:LinkButton>
@@ -155,7 +157,8 @@
                         runat="server"
                         CssClass="btn btn-primary btn-sm"
                         CausesValidation="false"
-                        OnClick="btnNuevoEmpleado_Click">
+                        OnClick="btnNuevoEmpleado_Click"
+                        ToolTip="Nuevo empleado">
                         <i class="bi bi-plus-circle"></i> 
                         <span class="d-none d-md-inline"> Nuevo empleado</span>
                     </asp:LinkButton>
