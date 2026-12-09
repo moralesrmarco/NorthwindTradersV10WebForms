@@ -1,6 +1,7 @@
 ﻿using NorthwindTradersV10Common;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
 {
@@ -22,5 +23,8 @@ namespace NorthwindTradersV10BLL
             string phone);
         Empleado ObtenerEmpleadoPorId(int id);
         ResultadoOperacion Eliminar(Empleado empleado);
+        ResultadoOperacion Insertar(Empleado empleado);
+        List<ComboItemDto> ObtenerEmpleadoEmpleadosCbo();
+        List<ComboItemDto> ObtenerEmpleadosPaisesCbo();
     }
 }

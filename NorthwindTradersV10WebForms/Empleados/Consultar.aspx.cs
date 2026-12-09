@@ -32,11 +32,11 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             if (!IsPostBack)
             {
-                ReturnUrl = NavegacionHelper.ObtenerReturnUrl(
-                    Request,
-                    ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
+                lnkRegresar.NavigateUrl =
+                    NavegacionHelper.ObtenerReturnUrl(
+                        Request,
+                        ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
 
-                lnkRegresar.NavigateUrl = ReturnUrl;
                 int empleadoId;
 
                 if (!int.TryParse(Request.QueryString["id"], out empleadoId) ||

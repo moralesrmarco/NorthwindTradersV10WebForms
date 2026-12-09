@@ -191,7 +191,7 @@
                                     <asp:Image
                                         ID="imgEmpleado"
                                         runat="server"
-                                        ImageUrl='<%# NorthwindTradersV10Common.ImagenHelper.ObtenerImagenEmpleado((byte[])Eval("Photo")) %>'
+                                        ImageUrl='<%# NorthwindTradersV10WebForms.Helpers.ImagenHelper.ObtenerImagenEmpleado((byte[])Eval("Photo")) %>'
                                         Width="60px"
                                         Height="60px"
                                         CssClass="rounded"

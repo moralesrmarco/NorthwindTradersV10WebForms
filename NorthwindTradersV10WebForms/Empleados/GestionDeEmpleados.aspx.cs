@@ -173,7 +173,10 @@ namespace NorthwindTradersV10WebForms.Empleados
         }
         protected void btnNuevoEmpleado_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/Empleados/Insertar.aspx");
+            string returnUrl = ConstruirUrlRetorno();
+
+            Response.Redirect("~/Empleados/Insertar.aspx?returnUrl="
+                + Server.UrlEncode(returnUrl));
         }
         private string ConstruirUrlRetorno()
         {

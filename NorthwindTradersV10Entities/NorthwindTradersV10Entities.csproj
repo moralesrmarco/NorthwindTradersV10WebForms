@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOs\ComboItemDto.cs" />
     <Compile Include="DTOs\EmpleadoPaginadoDto.cs" />
     <Compile Include="DTOs\UsuarioPaginadoDto.cs" />
     <Compile Include="Empleado.cs" />

@@ -1,6 +1,7 @@
 ﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10DAL;
 using NorthwindTradersV10DAL.Infrastructure;
+using NorthwindTradersV10DAL.Helpers;
 using System;
 using System.Web;
 using System.Web.Optimization;
@@ -27,6 +28,8 @@ namespace NorthwindTradersV10WebForms
 
             container.RegisterType<IEmpleadoDAL, EmpleadoDAL>();
             container.RegisterType<IEmpleadoBLL, EmpleadoBLL>();
+
+            container.RegisterType<ComboDataHelper>();
 
             Application["UnityContainer"] = container;
         }

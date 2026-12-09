@@ -21,5 +21,6 @@ namespace NorthwindTradersV10DAL
             string phone);
         Empleado ObtenerEmpleadoPorId(int id);
         int Eliminar(Empleado empleado);
+        int Insertar(Empleado empleado);
     }
 }

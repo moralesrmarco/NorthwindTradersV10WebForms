@@ -31,7 +31,7 @@
                         ReadOnly="true" />
         </div>
         <div class="col-md-5 mb-3">
-            <label class="form-label small">Apellido</label>
+            <label class="form-label small">Apellidos</label>
             <asp:TextBox ID="txtApellido" runat="server" CssClass="form-control form-control-sm" ReadOnly="true" />
         </div>
         <div class="col-md-4 mb-3">

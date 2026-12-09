@@ -1,39 +1,158 @@
 ﻿using System;
+using System.IO;
 
-namespace NorthwindTradersV10Common
+namespace NorthwindTradersV10WebForms.Helpers
 {
     public static class ImagenHelper
     {
+        private const int TamanoMaximo = 2 * 1024 * 1024;
+
         public static string ObtenerImagenEmpleado(byte[] fotografia)
         {
             if (fotografia == null || fotografia.Length == 0)
                 return "~/images/FotoPerfil.png";
 
-            string tipoImagen;
+            string tipoImagen = ObtenerTipoImagen(fotografia);
 
-            if (fotografia.Length >= 2 &&
-                fotografia[0] == 0x42 && fotografia[1] == 0x4D)
-                tipoImagen = "image/bmp";
-            else if (fotografia.Length >= 3 &&
-                     fotografia[0] == 0xFF &&
-                     fotografia[1] == 0xD8 &&
-                     fotografia[2] == 0xFF)
-                tipoImagen = "image/jpeg";
-            else if (fotografia.Length >= 8 &&
-                     fotografia[0] == 0x89 &&
-                     fotografia[1] == 0x50 &&
-                     fotografia[2] == 0x4E &&
-                     fotografia[3] == 0x47 &&
-                     fotografia[4] == 0x0D &&
-                     fotografia[5] == 0x0A &&
-                     fotografia[6] == 0x1A &&
-                     fotografia[7] == 0x0A)
-                tipoImagen = "image/png";
-            else
+            if (tipoImagen == null)
                 return "~/images/FotoPerfil.png";
 
             return "data:" + tipoImagen + ";base64," +
                    Convert.ToBase64String(fotografia);
+        }
+
+        public static bool ValidarFotografia(
+            byte[] fotografia,
+            string nombreArchivo,
+            out string mensaje)
+        {
+            mensaje = null;
+
+            if (fotografia == null || fotografia.Length == 0)
+                return true;
+
+            // Validar tamaño máximo.
+            if (fotografia.Length > TamanoMaximo)
+            {
+                mensaje = "La imagen no puede exceder 2 MB.";
+                return false;
+            }
+
+            // Obtener extensión del archivo.
+            string extension = Path.GetExtension(
+                nombreArchivo ?? string.Empty).ToLowerInvariant();
+
+            // Validar extensión permitida.
+            string[] extensionesPermitidas =
+            {
+                ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp"
+            };
+
+            if (Array.IndexOf(extensionesPermitidas, extension) < 0)
+            {
+                mensaje = "Selecciona una imagen JPG, PNG, BMP, GIF o WEBP.";
+                return false;
+            }
+
+            // Identificar el formato real mediante su firma binaria.
+            string tipoImagen = ObtenerTipoImagen(fotografia);
+
+            if (tipoImagen == null)
+            {
+                mensaje = "El archivo seleccionado no contiene una imagen válida.";
+                return false;
+            }
+
+            // Comprobar que la extensión corresponda al formato real.
+            string extensionEsperada;
+
+            switch (tipoImagen)
+            {
+                case "image/jpeg":
+                    extensionEsperada = ".jpg";
+                    break;
+                case "image/png":
+                    extensionEsperada = ".png";
+                    break;
+                case "image/bmp":
+                    extensionEsperada = ".bmp";
+                    break;
+                case "image/gif":
+                    extensionEsperada = ".gif";
+                    break;
+                case "image/webp":
+                    extensionEsperada = ".webp";
+                    break;
+                default:
+                    mensaje = "El formato de imagen no está permitido.";
+                    return false;
+            }
+
+            bool extensionValida = extension == extensionEsperada ||
+                (tipoImagen == "image/jpeg" && extension == ".jpeg");
+
+            if (!extensionValida)
+            {
+                mensaje = "El formato del archivo no coincide con su contenido.";
+                return false;
+            }
+
+            return true;
+        }
+
+        private static string ObtenerTipoImagen(byte[] fotografia)
+        {
+            if (fotografia == null || fotografia.Length == 0)
+                return null;
+
+            // BMP
+            if (fotografia.Length >= 2 &&
+                fotografia[0] == 0x42 &&
+                fotografia[1] == 0x4D)
+                return "image/bmp";
+
+            // JPEG
+            if (fotografia.Length >= 3 &&
+                fotografia[0] == 0xFF &&
+                fotografia[1] == 0xD8 &&
+                fotografia[2] == 0xFF)
+                return "image/jpeg";
+
+            // PNG
+            if (fotografia.Length >= 8 &&
+                fotografia[0] == 0x89 &&
+                fotografia[1] == 0x50 &&
+                fotografia[2] == 0x4E &&
+                fotografia[3] == 0x47 &&
+                fotografia[4] == 0x0D &&
+                fotografia[5] == 0x0A &&
+                fotografia[6] == 0x1A &&
+                fotografia[7] == 0x0A)
+                return "image/png";
+
+            // GIF
+            if (fotografia.Length >= 6 &&
+                fotografia[0] == 0x47 &&
+                fotografia[1] == 0x49 &&
+                fotografia[2] == 0x46 &&
+                fotografia[3] == 0x38 &&
+                (fotografia[4] == 0x37 || fotografia[4] == 0x39) &&
+                fotografia[5] == 0x61)
+                return "image/gif";
+
+            // WEBP
+            if (fotografia.Length >= 12 &&
+                fotografia[0] == 0x52 &&
+                fotografia[1] == 0x49 &&
+                fotografia[2] == 0x46 &&
+                fotografia[3] == 0x46 &&
+                fotografia[8] == 0x57 &&
+                fotografia[9] == 0x45 &&
+                fotografia[10] == 0x42 &&
+                fotografia[11] == 0x50)
+                return "image/webp";
+
+            return null;
         }
     }
 }

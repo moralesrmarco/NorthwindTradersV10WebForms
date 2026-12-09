@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="EmpleadoDAL.cs" />
+    <Compile Include="Helpers\ComboDataHelper.cs" />
     <Compile Include="IEmpleadoDAL.cs" />
     <Compile Include="Infrastructure\DbConnectionFactory.cs" />
     <Compile Include="Infrastructure\IDbConnectionFactory.cs" />

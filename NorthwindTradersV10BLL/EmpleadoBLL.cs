@@ -2,15 +2,19 @@
 using NorthwindTradersV10DAL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using NorthwindTradersV10DAL.Helpers;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
 {
     public class EmpleadoBLL : IEmpleadoBLL
     {
         private readonly IEmpleadoDAL _empleadoDAL;
-        public EmpleadoBLL(IEmpleadoDAL empleadoDAL)
+        private readonly ComboDataHelper _comboDataHelper;
+        public EmpleadoBLL(IEmpleadoDAL empleadoDAL, ComboDataHelper comboDataHelper)
         {
             _empleadoDAL = empleadoDAL;
+            _comboDataHelper = comboDataHelper;
         }
         public EmpleadoPaginadoDto ObtenerEmpleadosPaginadosConBusqueda(
             int pageIndex,
@@ -67,6 +71,30 @@ namespace NorthwindTradersV10BLL
 
             return resultado;
         }
-
+        public ResultadoOperacion Insertar(Empleado empleado)
+        {
+            var resultado = new ResultadoOperacion();
+            // N/A (-1) significa que no tiene jefe.
+            // En la base de datos debe almacenarse como NULL.
+            if (empleado?.ReportsTo == -1)
+            {
+                empleado.ReportsTo = null;
+            }
+            int numRegs = _empleadoDAL.Insertar(empleado);
+            resultado.Codigo = numRegs;
+            if (numRegs > 0)
+                resultado.Exito = true;
+            else
+                resultado.Mensaje = StringsCommons.Nfrs;
+            return resultado;
+        }
+        public List<ComboItemDto> ObtenerEmpleadoEmpleadosCbo()
+        {
+            return _comboDataHelper.LlenarCbo("SpEmpleadoObtenerEmpleadosCbo");
+        }
+        public List<ComboItemDto> ObtenerEmpleadosPaisesCbo()
+        {
+            return _comboDataHelper.LlenarCbo("SpEmpleadoObtenerPaisesCbo");
+        }
     }
 }
