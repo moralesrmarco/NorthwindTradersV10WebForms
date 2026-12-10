@@ -1,7 +1,8 @@
 ﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10DAL;
-using NorthwindTradersV10DAL.Infrastructure;
 using NorthwindTradersV10DAL.Helpers;
+using NorthwindTradersV10DAL.Infrastructure;
+using NorthwindTradersV10WebForms.Helpers;
 using System;
 using System.Web;
 using System.Web.Optimization;
@@ -95,6 +96,48 @@ namespace NorthwindTradersV10WebForms
                     .ToUnixTimeMilliseconds();
                 context.Response.Headers["X-Session-Expires"] = expiracionUnix.ToString();
             }
+        }
+
+
+        void Application_Error(object sender, EventArgs e)
+        {
+            HttpContext contexto = HttpContext.Current;
+
+            // Evitar un ciclo si también falla la página de error.
+            if (contexto.Items["ErrorEnProceso"] != null)
+            {
+                Server.ClearError();
+                contexto.Response.Clear();
+                contexto.Response.StatusCode = 500;
+                contexto.Response.TrySkipIisCustomErrors = true;
+                contexto.Response.ContentType = "text/plain";
+                contexto.Response.Write("Ocurrió un error inesperado.");
+                return;
+            }
+
+            contexto.Items["ErrorEnProceso"] = true;
+
+            Exception excepcion = Server.GetLastError();
+            ManejadorErrores.Registrar(excepcion);
+            Server.ClearError();
+
+            contexto.Response.Clear();
+            contexto.Response.StatusCode = 500;
+            contexto.Response.TrySkipIisCustomErrors = true;
+
+            bool esSolicitudAjax =
+                contexto.Request.Headers["X-Requested-With"] == "XMLHttpRequest" ||
+                contexto.Request.Headers["X-MicrosoftAjax"] != null;
+
+            if (esSolicitudAjax)
+            {
+                contexto.Response.ContentType = "text/plain";
+                contexto.Response.Write("ERROR_GENERAL");
+                contexto.ApplicationInstance.CompleteRequest();
+                return;
+            }
+
+            Server.Transfer("~/Errores/Error.aspx", false);
         }
     }
 }

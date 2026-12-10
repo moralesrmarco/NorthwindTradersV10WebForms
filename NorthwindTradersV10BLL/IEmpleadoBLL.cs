@@ -26,5 +26,6 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Insertar(Empleado empleado);
         List<ComboItemDto> ObtenerEmpleadoEmpleadosCbo();
         List<ComboItemDto> ObtenerEmpleadosPaisesCbo();
+        ResultadoOperacion Actualizar(Empleado empleado);
     }
 }

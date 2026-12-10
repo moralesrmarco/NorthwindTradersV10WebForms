@@ -524,12 +524,32 @@
             //     overlay.style.display = "none";
             // });
 
-            // Ocultar overlay 5000 milisegundos después de terminar la petición AJAX.
-            pageRequestManager.add_endRequest(function() {
-                setTimeout(function() {
+
+            // Manejar la finalización de las solicitudes AJAX.
+            pageRequestManager.add_endRequest(function (sender, args) {
+
+                // Obtener la excepción, si ocurrió alguna.
+                var error = args.get_error();
+
+                if (error) {
+                    // Evitar que ASP.NET AJAX muestre su propio mensaje.
+                    args.set_errorHandled(true);
+
+                    // Ocultar el overlay.
                     overlay.style.display = "none";
-                }, 1000);
-            });
+
+                    // Redirigir a la pantalla general de errores.
+                    window.location.href = '<%= ResolveUrl("~/Errores/Error.aspx") %>';
+
+                    return;
+                }
+
+                // Ocultar el overlay después de 1000 milisegundos.
+                setTimeout(function () {
+                    overlay.style.display = "none";
+                }, 2000);
+});
+
 
         })();
 

@@ -31,211 +31,223 @@ namespace NorthwindTradersV10DAL
         {
             EmpleadoPaginadoDto resultado = new EmpleadoPaginadoDto();
 
-            try
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
             {
-                using (SqlConnection cn = _connectionFactory.CreateConnection())
+                cn.Open();
+
+                using (SqlCommand cmd = new SqlCommand(
+                    "SpEmpleadosBuscarConPaginacion", cn))
                 {
-                    cn.Open();
+                    cmd.CommandType = CommandType.StoredProcedure;
 
-                    using (SqlCommand cmd = new SqlCommand(
-                        "SpEmpleadosBuscarConPaginacion", cn))
+                    cmd.Parameters.Add("@PageIndex", SqlDbType.Int)
+                        .Value = pageIndex;
+
+                    cmd.Parameters.Add("@PageSize", SqlDbType.Int)
+                        .Value = pageSize;
+
+                    // Filtros
+                    cmd.Parameters.Add("@IdIni", SqlDbType.Int)
+                        .Value = (object)idIni ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@IdFin", SqlDbType.Int)
+                        .Value = (object)idFin ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 10)
+                        .Value = (object)firstName ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 20)
+                        .Value = (object)lastName ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@Title", SqlDbType.VarChar, 30)
+                        .Value = (object)title ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@Address", SqlDbType.VarChar, 60)
+                        .Value = (object)address ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@City", SqlDbType.VarChar, 15)
+                        .Value = (object)city ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@Region", SqlDbType.VarChar, 15)
+                        .Value = (object)region ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@PostalCode", SqlDbType.VarChar, 10)
+                        .Value = (object)postalCode ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@Country", SqlDbType.VarChar, 15)
+                        .Value = (object)country ?? DBNull.Value;
+
+                    cmd.Parameters.Add("@Phone", SqlDbType.VarChar, 24)
+                        .Value = (object)phone ?? DBNull.Value;
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        cmd.CommandType = CommandType.StoredProcedure;
-
-                        cmd.Parameters.Add("@PageIndex", SqlDbType.Int)
-                            .Value = pageIndex;
-
-                        cmd.Parameters.Add("@PageSize", SqlDbType.Int)
-                            .Value = pageSize;
-
-                        // Filtros
-                        cmd.Parameters.Add("@IdIni", SqlDbType.Int)
-                            .Value = (object)idIni ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@IdFin", SqlDbType.Int)
-                            .Value = (object)idFin ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 10)
-                            .Value = (object)firstName ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 20)
-                            .Value = (object)lastName ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@Title", SqlDbType.VarChar, 30)
-                            .Value = (object)title ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@Address", SqlDbType.VarChar, 60)
-                            .Value = (object)address ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@City", SqlDbType.VarChar, 15)
-                            .Value = (object)city ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@Region", SqlDbType.VarChar, 15)
-                            .Value = (object)region ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@PostalCode", SqlDbType.VarChar, 10)
-                            .Value = (object)postalCode ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@Country", SqlDbType.VarChar, 15)
-                            .Value = (object)country ?? DBNull.Value;
-
-                        cmd.Parameters.Add("@Phone", SqlDbType.VarChar, 24)
-                            .Value = (object)phone ?? DBNull.Value;
-
-                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        if (reader.Read())
                         {
-                            if (reader.Read())
-                            {
-                                resultado.TotalRegistros =
-                                    Convert.ToInt32(reader["TotalRegistros"]);
+                            resultado.TotalRegistros =
+                                Convert.ToInt32(reader["TotalRegistros"]);
 
-                                resultado.PageIndex =
-                                    Convert.ToInt32(reader["PageIndex"]);
-                            }
+                            resultado.PageIndex =
+                                Convert.ToInt32(reader["PageIndex"]);
+                        }
 
-                            if (reader.NextResult())
+                        if (reader.NextResult())
+                        {
+                            while (reader.Read())
                             {
-                                while (reader.Read())
+                                resultado.Empleados.Add(new Empleado
                                 {
-                                    resultado.Empleados.Add(new Empleado
-                                    {
-                                        EmployeeID =
-                                            Convert.ToInt32(reader["EmployeeID"]),
+                                    EmployeeID =
+                                        Convert.ToInt32(reader["EmployeeID"]),
 
-                                        FirstName =
-                                            reader["FirstName"].ToString(),
+                                    FirstName =
+                                        reader["FirstName"].ToString(),
 
-                                        LastName =
-                                            reader["LastName"].ToString(),
+                                    LastName =
+                                        reader["LastName"].ToString(),
 
-                                        Country =
-                                            reader["Country"].ToString(),
+                                    Country =
+                                        reader["Country"].ToString(),
 
-                                        Photo =
-                                            reader["Photo"] as byte[]
-                                    });
-                                }
+                                    Photo =
+                                        reader["Photo"] as byte[]
+                                });
                             }
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(
-                    "Error al obtener empleados paginados " + ex.Message);
             }
 
             return resultado;
         }
         public Empleado ObtenerEmpleadoPorId(int id)
         {
-            try
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
             {
-                using (SqlConnection cn = _connectionFactory.CreateConnection())
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("SpEmpleadoObtenerPorIdV2", cn))
                 {
-                    cn.Open();
-                    using (SqlCommand cmd = new SqlCommand("SpEmpleadoObtenerPorIdV2", cn))
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Id", id);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@Id", id);
-                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        if (reader.Read())
                         {
-                            if (reader.Read())
+                            return new Empleado
                             {
-                                return new Empleado
-                                {
-                                    EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
-                                    FirstName = reader["FirstName"].ToString(),
-                                    LastName = reader["LastName"].ToString(),
-                                    Title = reader["Title"].ToString(),
-                                    TitleOfCourtesy = reader["TitleOfCourtesy"].ToString(),
-                                    BirthDate = reader["BirthDate"] as DateTime?,
-                                    HireDate = reader["HireDate"] as DateTime?,
-                                    Address = reader["Address"].ToString(),
-                                    City = reader["City"].ToString(),
-                                    Region = reader["Region"].ToString(),
-                                    PostalCode = reader["PostalCode"].ToString(),
-                                    Country = reader["Country"].ToString(),
-                                    HomePhone = reader["HomePhone"].ToString(),
-                                    Extension = reader["Extension"].ToString(),
-                                    Notes = reader["Notes"].ToString(),
-                                    ReportsTo = reader["ReportsTo"] as int?,
-                                    RowVersion = reader["RowVersion"] as byte[],
-                                    ReportsToName = reader["ReportsToName"].ToString(),
-                                    Photo = reader["Photo"] as byte[]
-                                };
-                            }
+                                EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
+                                FirstName = reader["FirstName"].ToString(),
+                                LastName = reader["LastName"].ToString(),
+                                Title = reader["Title"].ToString(),
+                                TitleOfCourtesy = reader["TitleOfCourtesy"].ToString(),
+                                BirthDate = reader["BirthDate"] as DateTime?,
+                                HireDate = reader["HireDate"] as DateTime?,
+                                Address = reader["Address"].ToString(),
+                                City = reader["City"].ToString(),
+                                Region = reader["Region"].ToString(),
+                                PostalCode = reader["PostalCode"].ToString(),
+                                Country = reader["Country"].ToString(),
+                                HomePhone = reader["HomePhone"].ToString(),
+                                Extension = reader["Extension"].ToString(),
+                                Notes = reader["Notes"].ToString(),
+                                ReportsTo = reader["ReportsTo"] as int?,
+                                RowVersion = reader["RowVersion"] as byte[],
+                                ReportsToName = reader["ReportsToName"].ToString(),
+                                Photo = reader["Photo"] as byte[]
+                            };
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al obtener empleado por ID: " + ex.Message);
             }
             return null;
         }
         public int Eliminar(Empleado empleado)
         {
             int numRegs = 0;
-            try
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
             {
-                using (SqlConnection cn = _connectionFactory.CreateConnection())
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("SpEmpleadoEliminar", cn))
                 {
-                    cn.Open();
-                    using (SqlCommand cmd = new SqlCommand("SpEmpleadoEliminar", cn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@Id", SqlDbType.Int).Value = empleado.EmployeeID;
-                        cmd.Parameters.Add("@RowVersion", SqlDbType.Binary, 8).Value = empleado.RowVersion ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@ReturnVal", SqlDbType.Int).Direction = ParameterDirection.ReturnValue;
-                        cmd.ExecuteNonQuery();
-                        numRegs = Convert.ToInt32(cmd.Parameters["@ReturnVal"].Value);
-                    }
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Value = empleado.EmployeeID;
+                    cmd.Parameters.Add("@RowVersion", SqlDbType.Binary, 8).Value = empleado.RowVersion ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@ReturnVal", SqlDbType.Int).Direction = ParameterDirection.ReturnValue;
+                    cmd.ExecuteNonQuery();
+                    numRegs = Convert.ToInt32(cmd.Parameters["@ReturnVal"].Value);
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al eliminar empleado: " + ex.Message);
             }
             return numRegs;
         }
         public int Insertar(Empleado empleado)
         {
             int numRegs = 0;
-            try
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
             {
-                using (SqlConnection cn = _connectionFactory.CreateConnection())
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("SpEmpleadoInsertar", cn))
                 {
-                    cn.Open();
-                    using (SqlCommand cmd = new SqlCommand("SpEmpleadoInsertar", cn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@Nombres", SqlDbType.NVarChar, 10).Value = empleado.FirstName ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Apellidos", SqlDbType.NVarChar, 20).Value = empleado.LastName ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Titulo", SqlDbType.NVarChar, 30).Value = empleado.Title ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@TitCortesia", SqlDbType.NVarChar, 25).Value = empleado.TitleOfCourtesy ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@FNacimiento", SqlDbType.DateTime).Value = empleado.BirthDate ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@FContratacion", SqlDbType.DateTime).Value = empleado.HireDate ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Domicilio", SqlDbType.NVarChar, 60).Value = empleado.Address ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Ciudad", SqlDbType.NVarChar, 15).Value = empleado.City ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Region", SqlDbType.NVarChar, 15).Value = empleado.Region ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@CodigoP", SqlDbType.NVarChar, 10).Value = empleado.PostalCode ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Pais", SqlDbType.NVarChar, 15).Value = empleado.Country ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Telefono", SqlDbType.NVarChar, 24).Value = empleado.HomePhone ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Extension", SqlDbType.NVarChar, 4).Value = empleado.Extension ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Notas", SqlDbType.NVarChar).Value = empleado.Notes ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Reportaa", SqlDbType.Int).Value = empleado.ReportsTo ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Foto", SqlDbType.Image).Value = empleado.Photo ?? (object)DBNull.Value;
-                        cmd.Parameters.Add("@Id", SqlDbType.Int).Direction = ParameterDirection.Output;
-                        numRegs = cmd.ExecuteNonQuery();
-                    }
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@Nombres", SqlDbType.NVarChar, 10).Value = empleado.FirstName ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Apellidos", SqlDbType.NVarChar, 20).Value = empleado.LastName ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Titulo", SqlDbType.NVarChar, 30).Value = empleado.Title ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@TitCortesia", SqlDbType.NVarChar, 25).Value = empleado.TitleOfCourtesy ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@FNacimiento", SqlDbType.DateTime).Value = empleado.BirthDate ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@FContratacion", SqlDbType.DateTime).Value = empleado.HireDate ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Domicilio", SqlDbType.NVarChar, 60).Value = empleado.Address ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Ciudad", SqlDbType.NVarChar, 15).Value = empleado.City ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Region", SqlDbType.NVarChar, 15).Value = empleado.Region ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@CodigoP", SqlDbType.NVarChar, 10).Value = empleado.PostalCode ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Pais", SqlDbType.NVarChar, 15).Value = empleado.Country ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Telefono", SqlDbType.NVarChar, 24).Value = empleado.HomePhone ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Extension", SqlDbType.NVarChar, 4).Value = empleado.Extension ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Notas", SqlDbType.NVarChar).Value = empleado.Notes ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Reportaa", SqlDbType.Int).Value = empleado.ReportsTo ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Foto", SqlDbType.Image).Value = empleado.Photo ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Direction = ParameterDirection.Output;
+                    numRegs = cmd.ExecuteNonQuery();
                 }
             }
-            catch (Exception ex)
+            return numRegs;
+        }
+        public int Actualizar(Empleado empleado)
+        {
+            if (empleado == null ||
+                empleado.EmployeeID <= 0 ||
+                empleado.RowVersion == null ||
+                empleado.RowVersion.Length != 8)
             {
-                throw new Exception("Error al insertar empleado: " + ex.Message);
+                return -99;
+            }
+            int numRegs = 0;
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
+            {
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("SpEmpleadoActualizar", cn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Value = empleado.EmployeeID;
+                    cmd.Parameters.Add("@Nombres", SqlDbType.NVarChar, 10).Value = empleado.FirstName ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Apellidos", SqlDbType.NVarChar, 20).Value = empleado.LastName ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Titulo", SqlDbType.NVarChar, 30).Value = empleado.Title ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@TitCortesia", SqlDbType.NVarChar, 25).Value = empleado.TitleOfCourtesy ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@FNacimiento", SqlDbType.DateTime).Value = empleado.BirthDate ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@FContratacion", SqlDbType.DateTime).Value = empleado.HireDate ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Domicilio", SqlDbType.NVarChar, 60).Value = empleado.Address ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Ciudad", SqlDbType.NVarChar, 15).Value = empleado.City ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Region", SqlDbType.NVarChar, 15).Value = empleado.Region ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@CodigoP", SqlDbType.NVarChar, 10).Value = empleado.PostalCode ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Pais", SqlDbType.NVarChar, 15).Value = empleado.Country ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Telefono", SqlDbType.NVarChar, 24).Value = empleado.HomePhone ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Extension", SqlDbType.NVarChar, 4).Value = empleado.Extension ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Notas", SqlDbType.NVarChar).Value = empleado.Notes ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Reportaa", SqlDbType.Int).Value = empleado.ReportsTo ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@Foto", SqlDbType.Image).Value = empleado.Photo ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@RowVersion", SqlDbType.Binary, 8).Value = empleado.RowVersion ?? (object)DBNull.Value;
+                    cmd.Parameters.Add("@ReturnVal", SqlDbType.Int).Direction = ParameterDirection.ReturnValue;
+                    cmd.ExecuteNonQuery();
+                    numRegs = Convert.ToInt32(cmd.Parameters["@ReturnVal"].Value);
+                }
             }
             return numRegs;
         }

@@ -16,65 +16,44 @@ namespace NorthwindTradersV10DAL
         public HashSet<int> ObtenerPermisosPorUsuarioId(int idUsuario)
         {
             HashSet<int> permisosIds = new HashSet<int>();
-            try
+            using (var cn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpPermisosObtenerPorUsuarioId", cn))
             {
-                using (var cn = _connectionFactory.CreateConnection())
-                using (var cmd = new SqlCommand("SpPermisosObtenerPorUsuarioId", cn))
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
+                cn.Open();
+                using (var reader = cmd.ExecuteReader())
                 {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
-                    cn.Open();
-                    using (var reader = cmd.ExecuteReader())
+                    while (reader.Read())
                     {
-                        while (reader.Read())
-                        {
-                            permisosIds.Add(reader.GetInt32(reader.GetOrdinal("PermisoId")));
-                        }
+                        permisosIds.Add(reader.GetInt32(reader.GetOrdinal("PermisoId")));
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al obtener los permisos concedidos del usuario: " + ex.Message);
             }
             return permisosIds;
         }
         public DataTable ObtenerPermisosConcedidos(int usuarioId)
         {
             DataTable dt = new DataTable();
-            try
+            using (var cn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpPermisosObtenerConcedidos", cn))
             {
-                using (var cn = _connectionFactory.CreateConnection())
-                using (var cmd = new SqlCommand("SpPermisosObtenerConcedidos", cn))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@UsuarioId", usuarioId);
-                    var da = new SqlDataAdapter(cmd);
-                    da.Fill(dt);
-                }
-            }
-            catch (Exception)
-            {
-                throw new Exception("Error al llenar el catálogo de permisos concedidos");
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UsuarioId", usuarioId);
+                var da = new SqlDataAdapter(cmd);
+                da.Fill(dt);
             }
             return dt;
         }
         public DataTable ObtenerPermisosDeCatalogo()
         {
             DataTable dt = new DataTable();
-            try
+            using (var cn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpPermisosObtenerDeCatalogo", cn))
             {
-                using (var cn = _connectionFactory.CreateConnection())
-                using (var cmd = new SqlCommand("SpPermisosObtenerDeCatalogo", cn))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    var da = new SqlDataAdapter(cmd);
-                    da.Fill(dt);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al llenar el catálogo de permisos: " + ex.Message);
+                cmd.CommandType = CommandType.StoredProcedure;
+                var da = new SqlDataAdapter(cmd);
+                da.Fill(dt);
             }
             return dt;
         }
@@ -96,89 +75,64 @@ namespace NorthwindTradersV10DAL
             {
                 // Ignorar error de clave duplicada (permiso ya asignado)
             }
-            catch
-            {
-                throw;
-            }
         }
 
         public void EliminarPermiso(int idUsuario, int permisoId)
         {
-            try
+            using (var cn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpPermisoEliminar", cn))
             {
-                using (var cn = _connectionFactory.CreateConnection())
-                using (var cmd = new SqlCommand("SpPermisoEliminar", cn))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
-                    cmd.Parameters.AddWithValue("@PermisoId", permisoId);
-                    cn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch
-            {
-                throw;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
+                cmd.Parameters.AddWithValue("@PermisoId", permisoId);
+                cn.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
         public void InsertarPermisos(int idUsuario, IEnumerable<int> permisosIds)
         {
-            try
+            using (var cn = _connectionFactory.CreateConnection())
             {
-                using (var cn = _connectionFactory.CreateConnection())
+                cn.Open();
+                using (var transaction = cn.BeginTransaction())
                 {
-                    cn.Open();
-                    using (var transaction = cn.BeginTransaction())
+                    using (var cmd = cn.CreateCommand())
                     {
-                        using (var cmd = cn.CreateCommand())
+                        cmd.Transaction = transaction;
+                        cmd.CommandText = "SpPermisoInsertar";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
+                        var pPermiso = cmd.Parameters.Add("@PermisoId", SqlDbType.Int);
+                        try
                         {
-                            cmd.Transaction = transaction;
-                            cmd.CommandText = "SpPermisoInsertar";
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
-                            var pPermiso = cmd.Parameters.Add("@PermisoId", SqlDbType.Int);
-                            try
+                            foreach (var pid in permisosIds)
                             {
-                                foreach (var pid in permisosIds)
-                                {
-                                    pPermiso.Value = pid;
-                                    cmd.ExecuteNonQuery();
-                                }
-                                transaction.Commit();
+                                pPermiso.Value = pid;
+                                cmd.ExecuteNonQuery();
                             }
-                            catch
-                            {
-                                try { transaction.Rollback(); } catch { /* opcional: log */ }
-                                throw;
-                            }
+                            transaction.Commit();
+                        }
+                        catch
+                        {
+                            try { transaction.Rollback(); } catch { /* Se conserva la excepción original. */ }
+                            throw;
                         }
                     }
                 }
-            }
-            catch
-            {
-                throw;
             }
         }
 
         public int EliminarPermisos(int idUsuario)
         {
             int numRegs = 0;
-            try
+            using (var cn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpPermisosEliminar", cn))
             {
-                using (var cn = _connectionFactory.CreateConnection())
-                using (var cmd = new SqlCommand("SpPermisosEliminar", cn))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
-                    cn.Open();
-                    numRegs = cmd.ExecuteNonQuery();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al eliminar los permisos del usuario: " + ex.Message);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@UsuarioId", idUsuario);
+                cn.Open();
+                numRegs = cmd.ExecuteNonQuery();
             }
             return numRegs;
         }

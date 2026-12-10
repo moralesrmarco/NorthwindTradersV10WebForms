@@ -57,6 +57,7 @@ namespace NorthwindTradersV10WebForms.Empleados
         protected void btnInsertar_Click(object sender, EventArgs e)
         {
             pnlMensajeError.Visible = false;
+
             Page.Validate("vgEmpleado");
             if (!Page.IsValid)
                 return;
@@ -76,9 +77,10 @@ namespace NorthwindTradersV10WebForms.Empleados
                 fotoSubida = File.ReadAllBytes(rutaImagen);
             }
 
-            string nombreArchivo = fileFoto.HasFile
-                ? fileFoto.FileName
-                : "FotoPerfil.png";
+            string nombreArchivo = fileFoto.FileName;
+
+            if (string.IsNullOrWhiteSpace(nombreArchivo))
+                nombreArchivo = "FotoPerfil.png";
 
             string mensajeFotografia;
 

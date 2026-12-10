@@ -138,6 +138,7 @@
     <Content Include="Empleados\Eliminar.aspx" />
     <Content Include="Empleados\GestionDeEmpleados.aspx" />
     <Content Include="Empleados\Insertar.aspx" />
+    <Content Include="Errores\Error.aspx" />
     <Content Include="images\Categorias.png" />
     <Content Include="images\FotoPerfil.png" />
     <Content Include="images\LogoNorthwind.png" />
@@ -178,6 +179,7 @@
     <Content Include="Login.Master" />
     <Content Include="CambiarPassword.ashx" />
     <Content Include="MantenerSesion.ashx" />
+    <Content Include="Errores\Error.Master" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\cambiar-contrasena.js" />
     <Content Include="Scripts\control-busqueda.js" />
@@ -307,9 +309,24 @@
     <Compile Include="Empleados\Insertar.aspx.designer.cs">
       <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Errores\Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Errores\Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Errores\Error.Master.cs">
+      <DependentUpon>Error.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Errores\Error.Master.designer.cs">
+      <DependentUpon>Error.Master</DependentUpon>
+    </Compile>
     <Compile Include="Helpers\ConfiguracionPaginacion.cs" />
     <Compile Include="Helpers\EstadoBusquedaHelper.cs" />
     <Compile Include="Helpers\ImagenHelper.cs" />
+    <Compile Include="Helpers\ManejadorErrores.cs" />
     <Compile Include="Helpers\NavegacionHelper.cs" />
     <Compile Include="Helpers\PaginaBase.cs">
       <SubType>ASPXCodeBehind</SubType>
