@@ -62,6 +62,23 @@ namespace NorthwindTradersV10WebForms.Empleados
             if (!Page.IsValid)
                 return;
 
+            DateTime fechaNacimiento;
+            DateTime fechaContratacion;
+
+            if (!DateTime.TryParse(txtFechaNacimiento.Text, out fechaNacimiento) ||
+                !DateTime.TryParse(txtFechaContratacion.Text, out fechaContratacion))
+            {
+                MostrarError("Verifique las fechas de nacimiento y contratación.");
+                return;
+            }
+
+            int jefeInmediato;
+            if (!int.TryParse(ddlJefeInmediato.SelectedValue, out jefeInmediato))
+            {
+                MostrarError("Seleccione un jefe inmediato válido.");
+                return;
+            }
+
             byte[] fotoSubida = null;
 
             if (fileFoto.HasFile)
@@ -89,19 +106,7 @@ namespace NorthwindTradersV10WebForms.Empleados
                 nombreArchivo,
                 out mensajeFotografia))
             {
-                lblMensajeError.Text = mensajeFotografia;
-                pnlMensajeError.Visible = true;
-                return;
-            }
-
-            DateTime fechaNacimiento;
-            DateTime fechaContratacion;
-
-            if (!DateTime.TryParse(txtFechaNacimiento.Text, out fechaNacimiento) ||
-                !DateTime.TryParse(txtFechaContratacion.Text, out fechaContratacion))
-            {
-                lblMensajeError.Text = "Verifique las fechas de nacimiento y contratación.";
-                pnlMensajeError.Visible = true;
+                MostrarError(mensajeFotografia);
                 return;
             }
 
@@ -129,8 +134,8 @@ namespace NorthwindTradersV10WebForms.Empleados
 
             if (!resultado.Exito)
             {
-                lblMensajeError.Text = resultado.Mensaje;
-                pnlMensajeError.Visible = true;
+                MostrarError(resultado.Mensaje);
+                BloquearInsercion();
                 return;
             }
 
@@ -139,6 +144,18 @@ namespace NorthwindTradersV10WebForms.Empleados
                 ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
 
             Response.Redirect(urlRetorno);
+        }
+        private void MostrarError(string mensaje)
+        {
+            lblMensajeError.Text = mensaje;
+            pnlMensajeError.Visible = true;
+        }
+        private void BloquearInsercion()
+        {
+            btnInsertar.Enabled = false;
+            btnInsertar.CssClass = "btn btn-outline-success btn-sm me-1 disabled";
+            btnCargarImagen.Disabled = true;
+            btnCargarImagen.Attributes["class"] = "btn btn-outline-primary ms-2 disabled";
         }
     }
 }

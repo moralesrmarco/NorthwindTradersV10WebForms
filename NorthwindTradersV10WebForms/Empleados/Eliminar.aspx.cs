@@ -40,12 +40,16 @@ namespace NorthwindTradersV10WebForms.Empleados
                         Request,
                         ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
 
+                ReturnUrl = lnkCancelar.NavigateUrl;
+
                 int empleadoId;
 
                 if (!int.TryParse(Request.QueryString["id"], out empleadoId) ||
                     empleadoId <= 0)
                 {
-                    MostrarErrorEmpleado();
+                    MostrarImagenDefault();
+                    MostrarError("El identificador del empleado no es válido.");
+                    BloquearEliminacion();
                     return;
                 }
 
@@ -53,7 +57,9 @@ namespace NorthwindTradersV10WebForms.Empleados
 
                 if (EmpleadoActual == null)
                 {
+                    MostrarImagenDefault();
                     MostrarErrorEmpleado();
+                    BloquearEliminacion();
                     return;
                 }
                 RowVersionEmpleado = EmpleadoActual.RowVersion;
@@ -63,15 +69,6 @@ namespace NorthwindTradersV10WebForms.Empleados
                 lblNombreEmpleado.Text = $"{EmpleadoActual.FirstName} {EmpleadoActual.LastName}";
                 CargarDatosEmpleado();
             }
-        }
-        private void MostrarErrorEmpleado()
-        {
-            EmpleadoActual = null;
-            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
-            btnEliminar.Enabled = false;
-            btnEliminar.CssClass = "btn btn-primary btn-sm me-1 disabled";
-            lblMensajeError.Text = "<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep;
-            pnlMensajeError.Visible = true;
         }
         private void CargarDatosEmpleado()
         {
@@ -131,11 +128,28 @@ namespace NorthwindTradersV10WebForms.Empleados
                 return;
             }
 
-            lblMensajeError.Text = $"<p>El empleado con Id: <strong>{lblIdEmpleado.Text}</strong> " +
-                                    $"- Nombre de empleado: <strong>{lblNombreEmpleado.Text}</strong>:</p>" + resultado.Mensaje;
+            MostrarError($"<p>El empleado con Id: <strong>{lblIdEmpleado.Text}</strong> " +
+                        $"- Nombre de empleado: <strong>{lblNombreEmpleado.Text}</strong>:</p>" + resultado.Mensaje);
+            BloquearEliminacion();
+        }
+        private void MostrarErrorEmpleado()
+        {
+            EmpleadoActual = null;
+            MostrarError("<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep);
+        }
+        private void MostrarError(string mensaje)
+        {
+            lblMensajeError.Text = mensaje;
             pnlMensajeError.Visible = true;
+        }
+        private void BloquearEliminacion()
+        {
             btnEliminar.Enabled = false;
-            btnEliminar.CssClass = "btn btn-danger btn-sm me-1 disabled";
+            btnEliminar.CssClass = "btn btn-outline-danger btn-sm me-1 disabled";
+        }
+        private void MostrarImagenDefault()
+        {
+            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
         }
     }
 }

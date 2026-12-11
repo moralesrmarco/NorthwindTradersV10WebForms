@@ -19,7 +19,6 @@
 
             <div class="row">
                 <div class="col-md-12 mb-3 d-flex align-items-end">
-
                     <%-- Imagen del empleado --%>
                     <asp:Image ID="imgEmpleado" runat="server"
                         AlternateText="Foto del empleado"
@@ -28,17 +27,16 @@
 
                     <%-- Campo para seleccionar archivo --%>
                     <asp:FileUpload ID="fileFoto" runat="server"
-                        CssClass="d-none"
+                        CssClass="visually-hidden"
                         accept="image/*" />
 
                     <%-- Botón para cargar imagen --%>
-                    <button id="btnCargarImagen" runat="server" type="button"
-                        class="btn btn-primary ms-2"
-                        style="padding:2px 6px; font-size:0.7rem;"
-                        onclick="document.getElementById('<%= fileFoto.ClientID %>').click();">
-                        <i class="bi bi-camera"></i>
-                        Cargar imagen...
-                    </button>
+                    <asp:Label ID="btnCargarImagen" runat="server"
+                        AssociatedControlID="fileFoto"
+                        CssClass="btn btn-primary btn-sm ms-2"
+                        style="padding:2px 6px; font-size:0.7rem;">
+                        <i class="bi bi-camera"></i> Cargar imagen
+                    </asp:Label>
                 </div>
             </div>
 

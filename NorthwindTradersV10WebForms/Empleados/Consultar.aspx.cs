@@ -42,7 +42,9 @@ namespace NorthwindTradersV10WebForms.Empleados
                 if (!int.TryParse(Request.QueryString["id"], out empleadoId) ||
                     empleadoId <= 0)
                 {
-                    MostrarErrorEmpleado();
+                    MostrarImagenDefault();
+                    MostrarError("El identificador del empleado no es válido.");
+                    BloquearImpresion();
                     return;
                 }
 
@@ -50,22 +52,15 @@ namespace NorthwindTradersV10WebForms.Empleados
 
                 if (EmpleadoActual == null)
                 {
+                    MostrarImagenDefault();
                     MostrarErrorEmpleado();
+                    BloquearImpresion();
                     return;
                 }
                 imgEmpleado.ImageUrl =
                     ImagenHelper.ObtenerImagenEmpleado(EmpleadoActual.Photo);
                 CargarDatosEmpleado();
             }
-        }
-        private void MostrarErrorEmpleado()
-        {
-            EmpleadoActual = null;
-            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
-            btnImprimir.Enabled = false;
-            btnImprimir.CssClass = "btn btn-primary btn-sm me-1 disabled";
-            lblMensajeError.Text = "<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep;
-            pnlMensajeError.Visible = true;
         }
         private void CargarDatosEmpleado()
         {
@@ -104,6 +99,25 @@ namespace NorthwindTradersV10WebForms.Empleados
                 lnkJefeInmediato.Visible = false;
             }
             txtNotas.Text = EmpleadoActual.Notes;
+        }
+        private void MostrarErrorEmpleado()
+        {
+            EmpleadoActual = null;
+            MostrarError("<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep);
+        }
+        private void MostrarError(string mensaje)
+        {
+            lblMensajeError.Text = mensaje;
+            pnlMensajeError.Visible = true;
+        }
+        private void BloquearImpresion()
+        {
+            btnImprimir.Enabled = false;
+            btnImprimir.CssClass = "btn btn-outline-primary btn-sm me-1 disabled";
+        }
+        private void MostrarImagenDefault()
+        {
+            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
         }
     }
 }

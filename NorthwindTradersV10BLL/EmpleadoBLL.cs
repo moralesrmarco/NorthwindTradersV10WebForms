@@ -49,11 +49,27 @@ namespace NorthwindTradersV10BLL
         }
         public Empleado ObtenerEmpleadoPorId(int id)
         {
+            if (id <= 0)
+            {
+                return null;
+            }
             return _empleadoDAL.ObtenerEmpleadoPorId(id);
         }
         public ResultadoOperacion Eliminar(Empleado empleado)
         {
             var resultado = new ResultadoOperacion();
+
+            if (empleado == null || empleado.EmployeeID <= 0)
+            {
+                resultado.Mensaje = "No se proporcionó un empleado válido para realizar la eliminación.";
+                return resultado;
+            }
+
+            if (!RowVersionValida(empleado.RowVersion))
+            {
+                resultado.Mensaje = "La información de control de cambios del empleado no es válida.";
+                return resultado;
+            }
 
             int numRegs = _empleadoDAL.Eliminar(empleado);
 
@@ -78,7 +94,7 @@ namespace NorthwindTradersV10BLL
 
             if (empleado == null)
             {
-                resultado.Mensaje = "No se proporcionaron los datos del empleado.";
+                resultado.Mensaje = "No se proporcionó un empleado válido para realizar la inserción.";
                 return resultado;
             }
 
@@ -95,12 +111,6 @@ namespace NorthwindTradersV10BLL
             if (!JefeInmediatoValido(empleado))
             {
                 resultado.Mensaje = "El identificador del jefe inmediato no es válido.";
-                return resultado;
-            }
-
-            if (!FechaNacimientoValida(empleado))
-            {
-                resultado.Mensaje = "La fecha de nacimiento no puede ser posterior a la fecha actual.";
                 return resultado;
             }
 
@@ -127,20 +137,6 @@ namespace NorthwindTradersV10BLL
                     resultado.Mensaje = "El jefe inmediato seleccionado no existe.";
                     return resultado;
                 }
-            }
-
-            // Proteger las fotografías de los empleados con ID del 1 al 9.
-            if (empleado.EmployeeID >= 1 && empleado.EmployeeID <= 9)
-            {
-                var empleadoActual = _empleadoDAL.ObtenerEmpleadoPorId(empleado.EmployeeID);
-
-                if (empleadoActual == null)
-                {
-                    resultado.Mensaje = "El empleado que se intenta actualizar no existe.";
-                    return resultado;
-                }
-
-                empleado.Photo = empleadoActual.Photo;
             }
 
             int numRegs = _empleadoDAL.Insertar(empleado);
@@ -188,15 +184,9 @@ namespace NorthwindTradersV10BLL
                 return resultado;
             }
 
-            if (!FechaNacimientoValida(empleado))
-            {
-                resultado.Mensaje = "Verifique las fechas: la contratación no puede ser anterior al nacimiento ni posterior a la fecha actual, y el nacimiento no puede ser futuro.";
-                return resultado;
-            }
-
             if (!FechasEmpleadoValidas(empleado))
             {
-                resultado.Mensaje = "La fecha de contratación no puede ser anterior a la fecha de nacimiento.";
+                resultado.Mensaje = "Verifique las fechas: la contratación no puede ser anterior al nacimiento ni posterior a la fecha actual, y el nacimiento no puede ser futuro.";
                 return resultado;
             }
 
@@ -231,6 +221,12 @@ namespace NorthwindTradersV10BLL
                     resultado.Mensaje = "La asignación del jefe inmediato generaría un ciclo en la jerarquía de empleados.";
                     return resultado;
                 }
+            }
+
+            if (!RowVersionValida(empleado.RowVersion))
+            {
+                resultado.Mensaje = "La información de control de cambios del empleado no es válida.";
+                return resultado;
             }
 
             // Proteger las fotografías de los empleados con ID del 1 al 9.
@@ -299,11 +295,6 @@ namespace NorthwindTradersV10BLL
             return empleado.HireDate.Value.Date >= empleado.BirthDate.Value.Date &&
                    empleado.BirthDate.Value.Date <= hoy &&
                    empleado.HireDate.Value.Date <= hoy;
-        }
-        private bool FechaNacimientoValida(Empleado empleado)
-        {
-            return empleado.BirthDate.HasValue &&
-                   empleado.BirthDate.Value.Date <= DateTime.Today;
         }
         private bool JefeInmediatoValido(Empleado empleado)
         {
@@ -385,6 +376,10 @@ namespace NorthwindTradersV10BLL
             empleado.Country = empleado.Country?.Trim();
             empleado.HomePhone = empleado.HomePhone?.Trim();
             empleado.Extension = empleado.Extension?.Trim();
+        }
+        private bool RowVersionValida(byte[] rowVersion)
+        {
+            return rowVersion != null && rowVersion.Length == 8;
         }
     }
 }

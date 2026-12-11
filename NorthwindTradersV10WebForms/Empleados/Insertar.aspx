@@ -29,7 +29,7 @@
                         accept="image/*" />
 
                     <%-- Botón para cargar imagen --%>
-                    <button type="button"
+                    <button type="button" id="btnCargarImagen" runat="server"
                         class="btn btn-primary ms-2"
                         style="padding:2px 6px; font-size:0.7rem;"
                         onclick="document.getElementById('<%= fileFoto.ClientID %>').click();">

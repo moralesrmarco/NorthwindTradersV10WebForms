@@ -84,7 +84,7 @@ namespace NorthwindTradersV10WebForms.Empleados
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlButton btnCargarImagen;
+        protected global::System.Web.UI.WebControls.Label btnCargarImagen;
 
         /// <summary>
         /// Control txtEmployeeID.

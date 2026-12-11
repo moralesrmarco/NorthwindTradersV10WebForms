@@ -62,7 +62,9 @@ namespace NorthwindTradersV10WebForms.Empleados
                 if (!int.TryParse(Request.QueryString["id"], out empleadoId) ||
                     empleadoId <= 0)
                 {
-                    MostrarErrorEmpleado();
+                    MostrarImagenDefault();
+                    MostrarError("El identificador del empleado no es válido.");
+                    BloquearActualizacion();
                     return;
                 }
 
@@ -71,19 +73,14 @@ namespace NorthwindTradersV10WebForms.Empleados
 
                 if (EmpleadoActual == null)
                 {
+                    MostrarImagenDefault();
                     MostrarErrorEmpleado();
+                    BloquearActualizacion();
                     return;
                 }
 
                 CargarDatosEmpleado();
             }
-        }
-        private void MostrarErrorEmpleado()
-        {
-            EmpleadoActual = null;
-            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
-            lblMensajeError.Text = "<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep;
-            pnlMensajeError.Visible = true;
         }
         private void CargarDatosEmpleado()
         {
@@ -133,12 +130,24 @@ namespace NorthwindTradersV10WebForms.Empleados
             ViewState["RowVersionOriginal"] = rowVersionOriginal;
 
             hfRowVersion.Value = rowVersionOriginal;
+
             bool fotografiaProtegida =
                 EmpleadoActual.EmployeeID >= 1 &&
                 EmpleadoActual.EmployeeID <= 9;
 
             fileFoto.Enabled = !fotografiaProtegida;
-            btnCargarImagen.Visible = !fotografiaProtegida;
+            btnCargarImagen.Enabled = !fotografiaProtegida;
+
+            if (fotografiaProtegida)
+            {
+                btnCargarImagen.Text = "<i class=\"bi bi-camera\"></i> Imagen protegida";
+                btnCargarImagen.CssClass = "btn btn-outline-primary btn-sm me-1 ms-2 disabled";
+            }
+            else
+            {
+                btnCargarImagen.Text = "<i class=\"bi bi-camera\"></i> Cargar imagen";
+                btnCargarImagen.CssClass = "btn btn-primary btn-sm ms-2";
+            }
         }
         private void CargarJefesInmediatos()
         {
@@ -172,14 +181,18 @@ namespace NorthwindTradersV10WebForms.Empleados
             int empleadoId;
             if (!int.TryParse(hfEmployeeID.Value, out empleadoId) || empleadoId <= 0)
             {
-                MostrarErrorEmpleado();
+                MostrarImagenDefault();
+                MostrarError("El identificador del empleado no es válido.");
+                BloquearActualizacion();
                 return;
             }
 
             // Comprobar que el ID recibido corresponde al empleado cargado originalmente.
             if (EmployeeID <= 0 || EmployeeID != empleadoId)
             {
-                MostrarErrorEmpleado();
+                MostrarImagenDefault();
+                MostrarError("No fue posible verificar la identidad del empleado. Recargue la página e inténtelo nuevamente.");
+                BloquearActualizacion();
                 return;
             }
 
@@ -189,7 +202,9 @@ namespace NorthwindTradersV10WebForms.Empleados
 
             if (empleadoActual == null)
             {
+                MostrarImagenDefault();
                 MostrarErrorEmpleado();
+                BloquearActualizacion();
                 return;
             }
 
@@ -204,7 +219,9 @@ namespace NorthwindTradersV10WebForms.Empleados
                     rowVersionOriginal,
                     StringComparison.Ordinal))
             {
-                MostrarErrorEmpleado();
+                MostrarImagenDefault();
+                MostrarError("No fue posible verificar la versión original del empleado. Recargue la página e inténtelo nuevamente.");
+                BloquearActualizacion();
                 return;
             }
 
@@ -214,13 +231,17 @@ namespace NorthwindTradersV10WebForms.Empleados
             }
             catch (FormatException)
             {
-                MostrarErrorEmpleado();
+                MostrarImagenDefault();
+                MostrarError("La información de control de cambios del empleado tiene un formato incorrecto. Recargue la página e inténtelo nuevamente.");
+                BloquearActualizacion();
                 return;
             }
 
             if (rowVersion.Length != 8)
             {
-                MostrarErrorEmpleado();
+                MostrarImagenDefault();
+                MostrarError("La información de control de cambios del empleado no es válida. Recargue la página e inténtelo nuevamente.");
+                BloquearActualizacion();
                 return;
             }
 
@@ -240,16 +261,14 @@ namespace NorthwindTradersV10WebForms.Empleados
                     DateTimeStyles.None,
                     out fechaContratacion))
             {
-                lblMensajeError.Text = "Verifique las fechas de nacimiento y contratación.";
-                pnlMensajeError.Visible = true;
+                MostrarError("Verifique las fechas de nacimiento y contratación.");
                 return;
             }
 
             int jefeInmediato;
             if (!int.TryParse(ddlJefeInmediato.SelectedValue, out jefeInmediato))
             {
-                lblMensajeError.Text = "Seleccione un jefe inmediato válido.";
-                pnlMensajeError.Visible = true;
+                MostrarError("Seleccione un jefe inmediato válido.");
                 return;
             }
 
@@ -276,8 +295,7 @@ namespace NorthwindTradersV10WebForms.Empleados
                     nombreArchivo,
                     out mensajeFotografia))
                 {
-                    lblMensajeError.Text = mensajeFotografia;
-                    pnlMensajeError.Visible = true;
+                    MostrarError(mensajeFotografia);
                     return;
                 }
 
@@ -305,28 +323,46 @@ namespace NorthwindTradersV10WebForms.Empleados
                 Photo = fotografia,
                 RowVersion = rowVersion
             };
-            try
-            {
-                var resultado = _empleadoBLL.Actualizar(empleado);
+            var resultado = _empleadoBLL.Actualizar(empleado);
 
-                if (!resultado.Exito)
+            if (!resultado.Exito)
+            {
+                if (resultado.Codigo < 0)
                 {
-                    lblMensajeError.Text = resultado.Mensaje;
-                    pnlMensajeError.Visible = true;
-                    return;
+                    MostrarError($"<p>El empleado con Id: <strong>{empleado.EmployeeID}</strong> - Nombre de empleado: <strong>{empleado.FirstName} {empleado.LastName}</strong></p> {resultado.Mensaje}");
+                    BloquearActualizacion();
                 }
-
-                string urlRetorno = NavegacionHelper.ObtenerReturnUrl(
-                    Request,
-                    ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
-
-                Response.Redirect(urlRetorno);
+                else
+                    MostrarError($"{resultado.Mensaje}");
+                return;
             }
-            catch (Exception)
-            {
-                lblMensajeError.Text = "Ocurrió un error inesperado al actualizar el empleado.";
-                pnlMensajeError.Visible = true;
-            }
+
+            string urlRetorno = NavegacionHelper.ObtenerReturnUrl(
+                Request,
+                ResolveUrl("~/Empleados/GestionDeEmpleados.aspx"));
+
+            Response.Redirect(urlRetorno);
+        }
+        private void MostrarError(string mensaje)
+        {
+            lblMensajeError.Text = mensaje;
+            pnlMensajeError.Visible = true;
+        }
+        private void BloquearActualizacion()
+        {
+            btnActualizar.Enabled = false;
+            btnActualizar.CssClass = "btn btn-outline-success btn-sm me-1 disabled";
+            btnCargarImagen.Enabled = false;
+            btnCargarImagen.CssClass = "btn btn-outline-primary btn-sm me-1 ms-2 disabled";
+        }
+        private void MostrarErrorEmpleado()
+        {
+            EmpleadoActual = null;
+            MostrarError("<p><strong>Empleado no encontrado</strong></p>" + StringsCommons.Nefep);
+        }
+        private void MostrarImagenDefault()
+        {
+            imgEmpleado.ImageUrl = ResolveUrl("~/images/FotoPerfil.png");
         }
     }
 }
