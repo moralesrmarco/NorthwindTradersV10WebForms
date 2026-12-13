@@ -154,8 +154,6 @@ namespace NorthwindTradersV10WebForms.Empleados
         {
             btnInsertar.Enabled = false;
             btnInsertar.CssClass = "btn btn-outline-success btn-sm me-1 disabled";
-            btnCargarImagen.Disabled = true;
-            btnCargarImagen.Attributes["class"] = "btn btn-outline-primary ms-2 disabled";
         }
     }
 }

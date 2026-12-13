@@ -5,6 +5,7 @@ using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -380,6 +381,12 @@ namespace NorthwindTradersV10BLL
         private bool RowVersionValida(byte[] rowVersion)
         {
             return rowVersion != null && rowVersion.Length == 8;
+        }
+        public EmpleadoRptDto ObtenerEmpleadoPorIdRptDto(int id)
+        {
+            if (id <= 0)
+                return null;
+            return _empleadoDAL.ObtenerEmpleadoPorIdRptDto(id);
         }
     }
 }

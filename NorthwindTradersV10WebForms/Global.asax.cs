@@ -15,6 +15,9 @@ namespace NorthwindTradersV10WebForms
     {
         void Application_Start(object sender, EventArgs e)
         {
+            // Cargar bibliotecas nativas de SQL Server.
+            SqlServerTypes.Utilities.LoadNativeAssemblies(Server.MapPath("~/bin"));
+
             // Código que se ejecuta al iniciar la aplicación
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);

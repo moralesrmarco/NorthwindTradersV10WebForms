@@ -127,9 +127,72 @@
         <asp:LinkButton ID="btnImprimir" runat="server"
             Text="Imprimir"
             CssClass="btn btn-primary btn-sm me-1"
-            ToolTip="Imprimir">
+            ToolTip="Imprimir"
+            OnClientClick="return imprimirEmpleado();">
             <i class="bi bi-printer"></i>
             <span class="d-none d-md-inline"> Imprimir</span>
         </asp:LinkButton>
     </div>
+    <script>
+        function imprimirEmpleado() {
+
+            const id = document.getElementById(
+                '<%= txtId.ClientID %>'
+            ).value;
+
+            if (!id || isNaN(id) || parseInt(id) <= 0) {
+                return false;
+            }
+
+            const url = 'RptEmpleado.aspx?id=' + encodeURIComponent(id);
+
+            openCenteredPopup(
+                url,
+                'ReporteEmpleado',
+                900,
+                700
+            );
+
+            return false;
+        }
+
+        function openCenteredPopup(url, title, w, h) {
+
+            const dualScreenLeft =
+                window.screenLeft !== undefined ? window.screenLeft : window.screenX;
+
+            const dualScreenTop =
+                window.screenTop !== undefined ? window.screenTop : window.screenY;
+
+            const width =
+                window.innerWidth ||
+                document.documentElement.clientWidth ||
+                screen.width;
+
+            const height =
+                window.innerHeight ||
+                document.documentElement.clientHeight ||
+                screen.height;
+
+            const left = ((width / 2) - (w / 2)) + dualScreenLeft;
+            const top = ((height / 2) - (h / 2)) + dualScreenTop;
+
+            const newWindow = window.open(
+                url,
+                title,
+                'scrollbars=yes,resizable=yes,toolbar=no,location=no,status=no,menubar=no,width='
+                + w +
+                ',height='
+                + h +
+                ',top='
+                + top +
+                ',left='
+                + left
+            );
+
+            if (window.focus && newWindow) {
+                newWindow.focus();
+                    }
+                }
+    </script>
 </asp:Content>

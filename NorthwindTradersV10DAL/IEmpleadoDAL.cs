@@ -23,5 +23,6 @@ namespace NorthwindTradersV10DAL
         int Eliminar(Empleado empleado);
         int Insertar(Empleado empleado);
         int Actualizar(Empleado empleado);
+        EmpleadoRptDto ObtenerEmpleadoPorIdRptDto(int id);
     }
 }

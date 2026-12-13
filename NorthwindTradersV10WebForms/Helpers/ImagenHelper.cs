@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImageMagick;
+using System;
 using System.IO;
 
 namespace NorthwindTradersV10WebForms.Helpers
@@ -6,7 +7,6 @@ namespace NorthwindTradersV10WebForms.Helpers
     public static class ImagenHelper
     {
         private const int TamanoMaximo = 2 * 1024 * 1024;
-
         public static string ObtenerImagenEmpleado(byte[] fotografia)
         {
             if (fotografia == null || fotografia.Length == 0)
@@ -20,7 +20,6 @@ namespace NorthwindTradersV10WebForms.Helpers
             return "data:" + tipoImagen + ";base64," +
                    Convert.ToBase64String(fotografia);
         }
-
         public static bool ValidarFotografia(
             byte[] fotografia,
             string nombreArchivo,
@@ -99,7 +98,6 @@ namespace NorthwindTradersV10WebForms.Helpers
 
             return true;
         }
-
         private static string ObtenerTipoImagen(byte[] fotografia)
         {
             if (fotografia == null || fotografia.Length == 0)
@@ -153,6 +151,32 @@ namespace NorthwindTradersV10WebForms.Helpers
                 return "image/webp";
 
             return null;
+        }
+        public static byte[] ConvertirWebpAPng(byte[] imagen)
+        {
+            if (imagen == null || imagen.Length == 0)
+                return imagen;
+
+            // Comprobar el formato real de la imagen.
+            string tipoImagen = ObtenerTipoImagen(imagen);
+
+            // Si no es WebP, conservar la imagen original.
+            if (tipoImagen != "image/webp")
+                return imagen;
+
+            using (var imagenes = new MagickImageCollection(imagen))
+            {
+                if (imagenes.Count == 0)
+                    return imagen;
+
+                // Obtener el primer fotograma (también funciona con WebP animados).
+                using (var primerFotograma = (MagickImage)imagenes[0].Clone())
+                using (var memoria = new MemoryStream())
+                {
+                    primerFotograma.Write(memoria, MagickFormat.Png);
+                    return memoria.ToArray();
+                }
+            }
         }
     }
 }
