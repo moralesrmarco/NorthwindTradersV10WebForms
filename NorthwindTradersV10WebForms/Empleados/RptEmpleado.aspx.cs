@@ -1,17 +1,22 @@
 ﻿using Microsoft.Reporting.WebForms;
 using NorthwindTradersV10BLL;
+using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using NorthwindTradersV10WebForms.Helpers;
 using System;
 using System.Collections.Generic;
-using System.Web.UI;
 using Unity;
 
 namespace NorthwindTradersV10WebForms.Empleados
 {
-    public partial class RptEmpleado : Page
+    public partial class RptEmpleado : PaginaReporteBase
     {
-        protected void Page_Load(object sender, EventArgs e)
+        protected override int PermisoRequerido
+        {
+            get { return Permisos.Empleados; }
+        }
+
+        protected override void GenerarReporte()
         {
             if (!int.TryParse(Request.QueryString["id"], out int id) || id <= 0)
             {
@@ -96,6 +101,10 @@ namespace NorthwindTradersV10WebForms.Empleados
             Response.Flush();
 
             Context.ApplicationInstance.CompleteRequest();
+        }
+        protected void Page_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
