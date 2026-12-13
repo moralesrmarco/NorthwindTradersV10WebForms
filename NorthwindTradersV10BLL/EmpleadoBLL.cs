@@ -388,5 +388,10 @@ namespace NorthwindTradersV10BLL
                 return null;
             return _empleadoDAL.ObtenerEmpleadoPorIdRptDto(id);
         }
+        public List<Empleado> ObtenerTodosLosEmpleados()
+        {
+            return _empleadoDAL.ObtenerTodosLosEmpleados();
+        }
+
     }
 }

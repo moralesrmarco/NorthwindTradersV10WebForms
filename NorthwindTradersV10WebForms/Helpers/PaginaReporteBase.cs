@@ -11,6 +11,10 @@ namespace NorthwindTradersV10WebForms.Helpers
 
         // Cada reporte implementará su propia generación.
         protected abstract void GenerarReporte();
+        protected virtual bool EsSolicitudDeReporte
+        {
+            get { return true; }
+        }
 
         protected sealed override void OnLoad(EventArgs e)
         {
@@ -20,7 +24,8 @@ namespace NorthwindTradersV10WebForms.Helpers
 
             base.OnLoad(e);
 
-            GenerarReporte();
+            if (EsSolicitudDeReporte)
+                GenerarReporte();
         }
 
         private bool ValidarAcceso()

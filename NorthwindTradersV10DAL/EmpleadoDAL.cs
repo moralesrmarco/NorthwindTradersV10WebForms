@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -291,6 +292,47 @@ namespace NorthwindTradersV10DAL
                 }
             }
             return empleado;
+        }
+        public List<Empleado> ObtenerTodosLosEmpleados()
+        {
+            List<Empleado> empleados = new List<Empleado>();
+            using (SqlConnection cn = _connectionFactory.CreateConnection())
+            {
+                cn.Open();
+                using (SqlCommand cmd = new SqlCommand("SpEmpleadoObtenerTodos", cn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            empleados.Add(new Empleado
+                            {
+                                EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
+                                RowVersion = reader["RowVersion"] as byte[],
+                                FirstName = reader["FirstName"].ToString(),
+                                LastName = reader["LastName"].ToString(),
+                                Title = reader["Title"].ToString(),
+                                TitleOfCourtesy = reader["TitleOfCourtesy"].ToString(),
+                                BirthDate = reader["BirthDate"] as DateTime?,
+                                HireDate = reader["HireDate"] as DateTime?,
+                                Address = reader["Address"].ToString(),
+                                City = reader["City"].ToString(),
+                                Region = reader["Region"].ToString(),
+                                PostalCode = reader["PostalCode"].ToString(),
+                                Country = reader["Country"].ToString(),
+                                HomePhone = reader["HomePhone"].ToString(),
+                                Extension = reader["Extension"].ToString(),
+                                Notes = reader["Notes"].ToString(),
+                                ReportsTo = reader["ReportsTo"] as int?,
+                                ReportsToName = reader["ReportsToName"].ToString(),
+                                Photo = reader["Photo"] as byte[]
+                            });
+                        }
+                    }
+                }
+            }
+            return empleados;
         }
     }
 }

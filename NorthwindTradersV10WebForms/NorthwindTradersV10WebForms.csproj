@@ -166,6 +166,7 @@
     <Content Include="Empleados\GestionDeEmpleados.aspx" />
     <Content Include="Empleados\Insertar.aspx" />
     <Content Include="Empleados\RptEmpleado.aspx" />
+    <Content Include="Empleados\RptEmpleados.aspx" />
     <Content Include="Errores\Error.aspx" />
     <Content Include="images\Categorias.png" />
     <Content Include="images\FotoPerfil.png" />
@@ -220,6 +221,7 @@
     <Content Include="Scripts\menu-dropdown.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\validacion-rango-ids.js" />
+    <Content Include="Scripts\visor-reportes.js" />
     <Content Include="Scripts\WebForms\DetailsView.js" />
     <Content Include="Scripts\WebForms\Focus.js" />
     <Content Include="Scripts\WebForms\GridView.js" />
@@ -356,6 +358,13 @@
     </Compile>
     <Compile Include="Empleados\RptEmpleado.aspx.designer.cs">
       <DependentUpon>RptEmpleado.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Empleados\RptEmpleados.aspx.cs">
+      <DependentUpon>RptEmpleados.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Empleados\RptEmpleados.aspx.designer.cs">
+      <DependentUpon>RptEmpleados.aspx</DependentUpon>
     </Compile>
     <Compile Include="Errores\Error.aspx.cs">
       <DependentUpon>Error.aspx</DependentUpon>

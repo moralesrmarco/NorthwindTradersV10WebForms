@@ -1,5 +1,6 @@
 ﻿using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10DAL
 {
@@ -24,5 +25,7 @@ namespace NorthwindTradersV10DAL
         int Insertar(Empleado empleado);
         int Actualizar(Empleado empleado);
         EmpleadoRptDto ObtenerEmpleadoPorIdRptDto(int id);
+        List<Empleado> ObtenerTodosLosEmpleados();
+
     }
 }

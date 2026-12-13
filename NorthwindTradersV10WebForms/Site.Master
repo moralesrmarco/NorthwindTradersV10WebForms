@@ -95,23 +95,41 @@
                                             role="button"
                                             data-bs-toggle="dropdown"
                                             aria-expanded="false">
-                                            Empleados
+                                            <i class="bi bi-person-lines-fill"></i> Empleados
                                         </a>
                                 <ul class="dropdown-menu" aria-labelledby="empleadosDropdown">
                                     <li>
                                         <a class="dropdown-item" href="<%= ResolveUrl("~/Empleados/GestionDeEmpleados.aspx") %>">
-                                            Gestión de Empleados
+                                            <i class="bi bi-person-gear"></i> Gestión de empleados
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider" /></li>
                                     <li class="dropdown-submenu">
                                         <a class="dropdown-item dropdown-toggle" href="#">
-                                            Reportes
+                                            <i class="bi bi-file-earmark-image me-2"></i> Reportes
                                         </a>
                                         <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item" href="#">Reporte de empleados</a></li>
-                                            <li><a class="dropdown-item" href="#">Reporte de empleados con foto</a></li>
-                                            <li><a class="dropdown-item" href="#">Reporte de empleados con foto 2</a></li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" href="#">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados con foto
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" href="#">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados con foto 2
+                                                </a>
+                                            </li>
                                         </ul>
                                     </li>
                                 </ul>
@@ -547,7 +565,7 @@
                 // Ocultar el overlay después de 1000 milisegundos.
                 setTimeout(function () {
                     overlay.style.display = "none";
-                }, 2000);
+                }, 3000);
 });
 
 
