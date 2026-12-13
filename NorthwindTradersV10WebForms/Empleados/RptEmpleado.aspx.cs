@@ -1,11 +1,8 @@
-﻿using Microsoft.Reporting.WebForms;
-using NorthwindTradersV10BLL;
+﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using NorthwindTradersV10WebForms.Helpers;
-using System;
 using System.Collections.Generic;
-using Unity;
 
 namespace NorthwindTradersV10WebForms.Empleados
 {
@@ -18,25 +15,22 @@ namespace NorthwindTradersV10WebForms.Empleados
 
         protected override void GenerarReporte()
         {
+            // Validar el identificador del empleado.
             if (!int.TryParse(Request.QueryString["id"], out int id) || id <= 0)
             {
                 Response.StatusCode = 400;
-                Response.StatusDescription = "Identificador de empleado no válido.";
+                Response.StatusDescription =
+                    "Identificador de empleado no válido.";
+
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
-            // Recuperar el contenedor Unity.
-            var container = Application["UnityContainer"] as IUnityContainer;
-
-            if (container == null)
-                throw new InvalidOperationException(
-                    "No se encuentra configurado el contenedor de dependencias.");
-
             // Resolver la capa de negocio.
-            var empleadoBLL = container.Resolve<IEmpleadoBLL>();
+            IEmpleadoBLL empleadoBLL =
+                ObtenerServicio<IEmpleadoBLL>();
 
-            // Obtener los datos del empleado para el reporte.
+            // Obtener los datos del empleado.
             EmpleadoRptDto empleado =
                 empleadoBLL.ObtenerEmpleadoPorIdRptDto(id);
 
@@ -44,67 +38,33 @@ namespace NorthwindTradersV10WebForms.Empleados
             {
                 Response.StatusCode = 404;
                 Response.StatusDescription = "Empleado no encontrado.";
+
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
-            empleado.Photo = ImagenHelper.ConvertirWebpAPng(empleado.Photo);
+            // Convertir la fotografía WebP a PNG.
+            empleado.Photo =
+                ImagenHelper.ConvertirWebpAPng(empleado.Photo);
 
-            // Obtener la ubicación física del archivo RDLC.
-            string reportPath = Server.MapPath(
-                "~/Reportes/Empleados/RptEmpleado.rdlc");
-
-            // Configurar el reporte local.
-            LocalReport localReport = new LocalReport();
-            localReport.ReportPath = reportPath;
-
-            // Asignar los datos al DataSet del RDLC.
-            localReport.DataSources.Clear();
-            localReport.DataSources.Add(
-                new ReportDataSource(
-                    "DataSet1",
-                    new List<EmpleadoRptDto> { empleado }
-                )
-            );
+            // Preparar la colección para el RDLC.
+            var empleados = new List<EmpleadoRptDto>
+            {
+                empleado
+            };
 
             // Generar el PDF.
-            string mimeType;
-            string encoding;
-            string fileNameExtension;
-            string[] streams;
-            Warning[] warnings;
+            byte[] archivo = GeneradorReportesHelper.GenerarArchivo(
+                Server.MapPath("~/Reportes/Empleados/RptEmpleado.rdlc"),
+                "DataSet1",
+                empleados,
+                "PDF");
 
-            byte[] pdfBytes = localReport.Render(
+            // Enviar el PDF.
+            EnviarArchivoReporte(
+                archivo,
                 "PDF",
-                null,
-                out mimeType,
-                out encoding,
-                out fileNameExtension,
-                out streams,
-                out warnings
-            );
-
-            // Enviar el PDF al navegador.
-            Response.Clear();
-            Response.ContentType = "application/pdf";
-            Response.AddHeader(
-                "Content-Disposition",
-                "inline; filename=Empleado_" + id + ".pdf"
-            );
-
-            Response.OutputStream.Write(
-                pdfBytes,
-                0,
-                pdfBytes.Length
-            );
-
-            Response.Flush();
-
-            Context.ApplicationInstance.CompleteRequest();
-        }
-        protected void Page_Load(object sender, EventArgs e)
-        {
-
+                "Empleado_" + id);
         }
     }
 }

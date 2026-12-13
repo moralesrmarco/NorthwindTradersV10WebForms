@@ -118,14 +118,16 @@
                                             </li>
 
                                             <li>
-                                                <a class="dropdown-item" href="#">
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Reporte de empleados con foto
                                                 </a>
                                             </li>
 
                                             <li>
-                                                <a class="dropdown-item" href="#">
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Reporte de empleados con foto 2
                                                 </a>
