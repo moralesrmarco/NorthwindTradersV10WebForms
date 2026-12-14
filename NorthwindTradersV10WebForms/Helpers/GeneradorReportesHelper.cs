@@ -1,5 +1,6 @@
 ﻿using Microsoft.Reporting.WebForms;
 using System;
+using System.IO;
 
 namespace NorthwindTradersV10WebForms.Helpers
 {
@@ -11,20 +12,39 @@ namespace NorthwindTradersV10WebForms.Helpers
             object datos,
             string formato)
         {
+            // Validar la ruta del reporte.
             if (string.IsNullOrWhiteSpace(rutaReporte))
+            {
                 throw new ArgumentException(
                     "La ruta del reporte es obligatoria.");
+            }
 
+            if (!File.Exists(rutaReporte))
+            {
+                throw new FileNotFoundException(
+                    "No se encontró el archivo RDLC.",
+                    rutaReporte);
+            }
+
+            // Validar el DataSet.
             if (string.IsNullOrWhiteSpace(nombreDataSet))
+            {
                 throw new ArgumentException(
                     "El nombre del DataSet es obligatorio.");
+            }
 
+            // Validar los datos.
             if (datos == null)
+            {
                 throw new ArgumentNullException(nameof(datos));
+            }
 
+            // Validar el formato.
             if (string.IsNullOrWhiteSpace(formato))
+            {
                 throw new ArgumentException(
                     "El formato es obligatorio.");
+            }
 
             formato = formato.Trim().ToUpperInvariant();
 
@@ -46,16 +66,18 @@ namespace NorthwindTradersV10WebForms.Helpers
                         "Formato de reporte no válido.");
             }
 
-            LocalReport reporte = new LocalReport();
+            // Configurar y generar el reporte.
+            using (LocalReport reporte = new LocalReport())
+            {
+                reporte.ReportPath = rutaReporte;
 
-            reporte.ReportPath = rutaReporte;
+                reporte.DataSources.Clear();
 
-            reporte.DataSources.Clear();
+                reporte.DataSources.Add(
+                    new ReportDataSource(nombreDataSet, datos));
 
-            reporte.DataSources.Add(
-                new ReportDataSource(nombreDataSet, datos));
-
-            return reporte.Render(formato);
+                return reporte.Render(formato);
+            }
         }
     }
 }

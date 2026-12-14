@@ -18,11 +18,9 @@ namespace NorthwindTradersV10WebForms.Empleados
             // Validar el identificador del empleado.
             if (!int.TryParse(Request.QueryString["id"], out int id) || id <= 0)
             {
-                Response.StatusCode = 400;
-                Response.StatusDescription =
-                    "Identificador de empleado no válido.";
+                ResponderSolicitudInvalida(
+                    "Identificador de empleado no válido.");
 
-                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
@@ -36,10 +34,7 @@ namespace NorthwindTradersV10WebForms.Empleados
 
             if (empleado == null)
             {
-                Response.StatusCode = 404;
-                Response.StatusDescription = "Empleado no encontrado.";
-
-                Context.ApplicationInstance.CompleteRequest();
+                ResponderNoEncontrado("Empleado no encontrado.");
                 return;
             }
 

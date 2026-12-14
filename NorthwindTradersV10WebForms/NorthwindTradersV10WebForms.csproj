@@ -489,9 +489,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reportes\Empleados\RptEmpleado.rdlc" />
-    <EmbeddedResource Include="Reportes\Empleados\RptEmpleados.rdlc" />
-    <EmbeddedResource Include="Reportes\Empleados\RptEmpleadosConFoto.rdlc" />
+    <Content Include="Reportes\**\*.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

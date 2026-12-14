@@ -36,6 +36,7 @@ namespace NorthwindTradersV10WebForms.Helpers
         {
             // Comprobar autenticación.
             if (Context.User == null ||
+                Context.User.Identity == null ||
                 !Context.User.Identity.IsAuthenticated)
             {
                 FormsAuthentication.RedirectToLoginPage();
@@ -46,7 +47,7 @@ namespace NorthwindTradersV10WebForms.Helpers
             FormsIdentity identidad =
                 Context.User.Identity as FormsIdentity;
 
-            if (identidad == null)
+            if (identidad == null || identidad.Ticket == null)
             {
                 FormsAuthentication.RedirectToLoginPage();
                 return false;
@@ -88,6 +89,8 @@ namespace NorthwindTradersV10WebForms.Helpers
 
         private void DenegarAcceso()
         {
+            _esRespuestaArchivo = true;
+
             Response.Redirect(
                 "~/Account/AccessDenied.aspx",
                 false);
@@ -101,6 +104,26 @@ namespace NorthwindTradersV10WebForms.Helpers
             string formato,
             string nombreArchivoBase)
         {
+            if (archivo == null || archivo.Length == 0)
+            {
+                throw new ArgumentException(
+                    "El archivo del reporte está vacío.",
+                    nameof(archivo));
+            }
+
+            if (string.IsNullOrWhiteSpace(formato))
+            {
+                ResponderFormatoInvalido();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(nombreArchivoBase))
+            {
+                throw new ArgumentException(
+                    "El nombre del archivo es obligatorio.",
+                    nameof(nombreArchivoBase));
+            }
+
             string contentType;
             string extension;
             string disposicion;
@@ -130,6 +153,25 @@ namespace NorthwindTradersV10WebForms.Helpers
                     return;
             }
 
+            nombreArchivoBase = System.IO.Path.GetFileName(
+                nombreArchivoBase);
+
+            nombreArchivoBase = nombreArchivoBase
+                .Replace("\"", "")
+                .Replace("\r", "")
+                .Replace("\n", "");
+
+            nombreArchivoBase = nombreArchivoBase.Trim();
+
+            if (string.IsNullOrWhiteSpace(nombreArchivoBase) ||
+                nombreArchivoBase == "." ||
+                nombreArchivoBase == "..")
+            {
+                throw new ArgumentException(
+                    "El nombre del archivo no es válido.",
+                    nameof(nombreArchivoBase));
+            }
+
             _esRespuestaArchivo = true;
 
             Response.Clear();
@@ -149,16 +191,35 @@ namespace NorthwindTradersV10WebForms.Helpers
         // Responder cuando se solicita un formato no admitido.
         protected void ResponderFormatoInvalido()
         {
+            ResponderSolicitudInvalida(
+                "Formato de reporte no válido.");
+        }
+
+        // Responder cuando los parámetros de la solicitud no son válidos.
+        protected void ResponderSolicitudInvalida(string mensaje)
+        {
             _esRespuestaArchivo = true;
 
             Response.Clear();
             Response.StatusCode = 400;
-            Response.StatusDescription =
-                "Formato de reporte no válido";
+            Response.StatusDescription = mensaje;
+            Response.TrySkipIisCustomErrors = true;
 
             Context.ApplicationInstance.CompleteRequest();
         }
 
+        // Responder cuando el registro solicitado no existe.
+        protected void ResponderNoEncontrado(string mensaje)
+        {
+            _esRespuestaArchivo = true;
+
+            Response.Clear();
+            Response.StatusCode = 404;
+            Response.StatusDescription = mensaje;
+            Response.TrySkipIisCustomErrors = true;
+
+            Context.ApplicationInstance.CompleteRequest();
+        }
         // Evitar que WebForms agregue HTML al archivo generado.
         protected override void Render(HtmlTextWriter writer)
         {
