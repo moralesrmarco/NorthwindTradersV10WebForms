@@ -215,3 +215,10 @@ label.label-sin-estilo {
     color: white;
     font-weight: bold;
 }
+
+.card-header.encabezado-card {
+    background-color: rgb(25, 25, 112) !important;
+    color: white !important;
+    font-weight: bold;
+    border-color: rgb(15, 15, 75) !important;
+}
