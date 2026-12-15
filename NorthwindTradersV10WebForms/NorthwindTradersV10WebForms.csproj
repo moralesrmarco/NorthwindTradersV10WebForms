@@ -139,6 +139,8 @@
     <Content Include="Account\AccessDenied.aspx" />
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
+    <Content Include="Clientes\Consultar.aspx" />
+    <Content Include="Clientes\GestionDeClientes.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -297,6 +299,20 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="CambiarPassword.ashx.cs">
       <DependentUpon>CambiarPassword.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\Consultar.aspx.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\Consultar.aspx.designer.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\GestionDeClientes.aspx.cs">
+      <DependentUpon>GestionDeClientes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\GestionDeClientes.aspx.designer.cs">
+      <DependentUpon>GestionDeClientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>

@@ -65,57 +65,57 @@
                             <div class="row g-3">
 
                                 <div class="col-md-2">
-                                    <label for="<%= txtIdIni.ClientID %>" class="form-label">ID inicial</label>
+                                    <label for="<%= txtIdIni.ClientID %>" class="form-label small">ID inicial</label>
                                     <asp:TextBox ID="txtIdIni" runat="server" CssClass="form-control form-control-sm js-id-inicial" TextMode="Number" />
                                 </div>
 
                                 <div class="col-md-2">
-                                    <label for="<%= txtIdFin.ClientID %>" class="form-label">ID final</label>
+                                    <label for="<%= txtIdFin.ClientID %>" class="form-label small">ID final</label>
                                     <asp:TextBox ID="txtIdFin" runat="server" CssClass="form-control form-control-sm js-id-final" TextMode="Number" />
                                 </div>
 
                                 <div class="col-md-4">
-                                    <label for="<%= txtFirstName.ClientID %>" class="form-label">Nombre</label>
+                                    <label for="<%= txtFirstName.ClientID %>" class="form-label small">Nombre</label>
                                     <asp:TextBox ID="txtFirstName" runat="server" CssClass="form-control form-control-sm" MaxLength="10" />
                                 </div>
 
                                 <div class="col-md-4">
-                                    <label for="<%= txtLastName.ClientID %>" class="form-label">Apellido</label>
+                                    <label for="<%= txtLastName.ClientID %>" class="form-label small">Apellido</label>
                                     <asp:TextBox ID="txtLastName" runat="server" CssClass="form-control form-control-sm" MaxLength="20" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtTitle.ClientID %>" class="form-label">Título</label>
+                                    <label for="<%= txtTitle.ClientID %>" class="form-label small">Título</label>
                                     <asp:TextBox ID="txtTitle" runat="server" CssClass="form-control form-control-sm" MaxLength="30" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtAddress.ClientID %>" class="form-label">Domicilio</label>
+                                    <label for="<%= txtAddress.ClientID %>" class="form-label small">Domicilio</label>
                                     <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control form-control-sm" MaxLength="60" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtCity.ClientID %>" class="form-label">Ciudad</label>
+                                    <label for="<%= txtCity.ClientID %>" class="form-label small">Ciudad</label>
                                     <asp:TextBox ID="txtCity" runat="server" CssClass="form-control form-control-sm" MaxLength="15" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtRegion.ClientID %>" class="form-label">Región</label>
+                                    <label for="<%= txtRegion.ClientID %>" class="form-label small">Región</label>
                                     <asp:TextBox ID="txtRegion" runat="server" CssClass="form-control form-control-sm" MaxLength="15" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtPostalCode.ClientID %>" class="form-label">Código postal</label>
+                                    <label for="<%= txtPostalCode.ClientID %>" class="form-label small">Código postal</label>
                                     <asp:TextBox ID="txtPostalCode" runat="server" CssClass="form-control form-control-sm" MaxLength="10" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtCountry.ClientID %>" class="form-label">País</label>
+                                    <label for="<%= txtCountry.ClientID %>" class="form-label small">País</label>
                                     <asp:TextBox ID="txtCountry" runat="server" CssClass="form-control form-control-sm" MaxLength="15" />
                                 </div>
 
                                 <div class="col-md-3">
-                                    <label for="<%= txtPhone.ClientID %>" class="form-label">Teléfono</label>
+                                    <label for="<%= txtPhone.ClientID %>" class="form-label small">Teléfono</label>
                                     <asp:TextBox ID="txtPhone" runat="server" CssClass="form-control form-control-sm" MaxLength="24" />
                                 </div>
                         
@@ -129,7 +129,7 @@
                                         OnClientClick="return ajustarRangoIdsDesdeBusqueda(this);" 
                                         ToolTip="Buscar">
                                         <i class="bi bi-search"></i>
-                                        <span class="d-none d-md-inline"> Buscar</span>
+                                        <span class="d-none d-lg-inline"> Buscar</span>
                                     </asp:LinkButton>
 
                                     <asp:LinkButton
@@ -140,7 +140,7 @@
                                         OnClick="btnLimpiar_Click"
                                         ToolTip="Limpiar">
                                         <i class="bi bi-eraser"></i>
-                                        <span class="d-none d-md-inline"> Limpiar</span>
+                                        <span class="d-none d-lg-inline"> Limpiar</span>
                                     </asp:LinkButton>
                                 </div>
                             </div>
@@ -236,7 +236,7 @@
                                             CommandArgument='<%# Eval("EmployeeID") %>'
                                             ToolTip="Consultar">
                                             <i class="bi bi-eye"></i> 
-                                            <span class="d-none d-md-inline"> Consultar</span>
+                                            <span class="d-none d-lg-inline"> Consultar</span>
                                         </asp:LinkButton>
 
                                         <asp:LinkButton
@@ -248,7 +248,7 @@
                                             CommandArgument='<%# Eval("EmployeeID") %>'
                                             ToolTip="Editar">
                                             <i class="bi bi-pencil"></i> 
-                                            <span class="d-none d-md-inline"> Editar</span>
+                                            <span class="d-none d-lg-inline"> Editar</span>
                                         </asp:LinkButton>
 
                                         <asp:LinkButton
@@ -260,7 +260,7 @@
                                             CommandArgument='<%# Eval("EmployeeID") %>'
                                             ToolTip="Eliminar">
                                             <i class="bi bi-trash"></i> 
-                                            <span class="d-none d-md-inline"> Eliminar</span>
+                                            <span class="d-none d-lg-inline"> Eliminar</span>
                                         </asp:LinkButton>
                                     </div>
                                 </ItemTemplate>

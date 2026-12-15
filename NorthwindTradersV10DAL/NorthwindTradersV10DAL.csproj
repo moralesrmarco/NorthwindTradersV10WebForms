@@ -42,8 +42,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClienteDAL.cs" />
     <Compile Include="EmpleadoDAL.cs" />
     <Compile Include="Helpers\ComboDataHelper.cs" />
+    <Compile Include="IClienteDAL.cs" />
     <Compile Include="IEmpleadoDAL.cs" />
     <Compile Include="Infrastructure\DbConnectionFactory.cs" />
     <Compile Include="Infrastructure\IDbConnectionFactory.cs" />

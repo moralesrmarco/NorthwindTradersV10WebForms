@@ -106,7 +106,7 @@
                                     <li><hr class="dropdown-divider" /></li>
                                     <li class="dropdown-submenu">
                                         <a class="dropdown-item dropdown-toggle" href="#">
-                                            <i class="bi bi-file-earmark-image me-2"></i> Reportes
+                                            <i class="bi bi-printer-fill me-2"></i> Reportes
                                         </a>
                                         <ul class="dropdown-menu">
                                             <li>
@@ -139,25 +139,68 @@
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
-                                    Empleados
+                                    <i class="bi bi-person-lines-fill"></i> Empleados
                                 </span>
                             <% } %>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Clientes))
                                { %>
-                                <a class="nav-link text-dark" href="#">
-                                    Clientes
-                                </a>
+                                <a class="nav-link dropdown-toggle text-dark"
+                                            href="#"
+                                            id="clientesDropdown"
+                                            role="button"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <i class="bi bi-person-vcard"></i> Clientes
+                                        </a>
+                                <ul class="dropdown-menu" aria-labelledby="clientesDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="<%= ResolveUrl("~/Clientes/GestionDeClientes.aspx") %>">
+                                            <i class="bi bi-person-vcard-fill"></i> Gestión de clientes
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">
+                                            <i class="bi bi-printer-fill me-2"></i> Reportes
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados con foto
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de empleados con foto 2
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             <% }
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
-                                    Clientes
+                                    <i class="bi bi-person-vcard"></i> Clientes
                                 </span>
                             <% } %>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Proveedores))
                                { %>
                                 <a class="nav-link text-dark" href="#">
@@ -171,7 +214,7 @@
                                 </span>
                             <% } %>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Categorias))
                                { %>
                                 <a class="nav-link text-dark" href="#">
@@ -185,7 +228,7 @@
                                 </span>
                             <% } %>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Productos))
                                { %>
                                 <a class="nav-link text-dark" href="#">
@@ -199,7 +242,7 @@
                                 </span>
                             <% } %>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Ventas))
                                { %>
                                 <a class="nav-link text-dark" href="#">
@@ -214,7 +257,7 @@
                             <% } %>
                         </li>
 
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Graficas))
                                { %>
                                 <a class="nav-link text-dark" href="#">
@@ -229,7 +272,7 @@
                             <% } %>
                         </li>
 
-                        <li class="nav-item">
+                        <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.TableroAltaDireccion) || TienePermiso(Permisos.TableroVendedores))
                                { %>
                                 <a class="nav-link text-dark" href="#">

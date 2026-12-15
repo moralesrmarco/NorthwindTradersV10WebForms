@@ -43,7 +43,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClienteBLL.cs" />
     <Compile Include="EmpleadoBLL.cs" />
+    <Compile Include="IClienteBLL.cs" />
     <Compile Include="IEmpleadoBLL.cs" />
     <Compile Include="IPermisoBLL.cs" />
     <Compile Include="IUsuarioBLL.cs" />
