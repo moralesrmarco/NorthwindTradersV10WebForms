@@ -140,7 +140,9 @@
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
     <Content Include="Clientes\Consultar.aspx" />
+    <Content Include="Clientes\Eliminar.aspx" />
     <Content Include="Clientes\GestionDeClientes.aspx" />
+    <Content Include="Clientes\Insertar.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -307,12 +309,26 @@
     <Compile Include="Clientes\Consultar.aspx.designer.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Clientes\Eliminar.aspx.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\Eliminar.aspx.designer.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Clientes\GestionDeClientes.aspx.cs">
       <DependentUpon>GestionDeClientes.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Clientes\GestionDeClientes.aspx.designer.cs">
       <DependentUpon>GestionDeClientes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\Insertar.aspx.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\Insertar.aspx.designer.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>

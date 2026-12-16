@@ -10,6 +10,7 @@
         <ContentTemplate>
 
             <div class="alert alert-warning fs-5">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
                 ¿Está seguro de eliminar el empleado con ID:
                 <strong><asp:Label ID="lblIdEmpleado" runat="server" /></strong>
                 - Nombre de empleado:
