@@ -140,6 +140,7 @@
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
     <Content Include="Clientes\Consultar.aspx" />
+    <Content Include="Clientes\Editar.aspx" />
     <Content Include="Clientes\Eliminar.aspx" />
     <Content Include="Clientes\GestionDeClientes.aspx" />
     <Content Include="Clientes\Insertar.aspx" />
@@ -308,6 +309,13 @@
     </Compile>
     <Compile Include="Clientes\Consultar.aspx.designer.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\Editar.aspx.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\Editar.aspx.designer.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Clientes\Eliminar.aspx.cs">
       <DependentUpon>Eliminar.aspx</DependentUpon>
