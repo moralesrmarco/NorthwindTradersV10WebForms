@@ -1,34 +1,49 @@
 ﻿<%@ Page Title="Reporte de empleados" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RptEmpleados.aspx.cs" Inherits="NorthwindTradersV10WebForms.Empleados.RptEmpleados" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h2 class="mb-4">Reporte de empleados</h2>
 
-    <%-- Botones de exportación --%>
-    <div class="mb-3">
+    <div class="card shadow-sm">
 
-        <a href="RptEmpleados.aspx?formato=EXCEL"
-            class="btn btn-sm btn-success"
-            title="Exportar a Excel">
-            <i class="bi bi-file-earmark-excel"></i>
-            <span class="d-none d-md-inline"> Excel</span>
-        </a>
+        <div class="card-header encabezado-card">
+            <h5 class="mb-0">
+                <i class="bi bi-printer-fill me-2"></i>
+                Reporte de empleados
+            </h5>
+        </div>
 
-        <a href="RptEmpleados.aspx?formato=WORD"
-            class="btn btn-sm btn-primary"
-            title="Exportar a Word">
-            <i class="bi bi-file-earmark-word"></i>
-            <span class="d-none d-md-inline"> Word</span>
-        </a>
+        <div class="card-body">
+
+
+            <%-- Botones de exportación --%>
+            <div class="mb-3">
+
+                <a href="RptEmpleados.aspx?formato=EXCEL"
+                    class="btn btn-sm btn-success"
+                    title="Exportar a Excel">
+                    <i class="bi bi-file-earmark-excel"></i>
+                    <span class="d-none d-md-inline"> Excel</span>
+                </a>
+
+                <a href="RptEmpleados.aspx?formato=WORD"
+                    class="btn btn-sm btn-primary"
+                    title="Exportar a Word">
+                    <i class="bi bi-file-earmark-word"></i>
+                    <span class="d-none d-md-inline"> Word</span>
+                </a>
+
+            </div>
+
+            <%-- Visor PDF --%>
+            <iframe id="visorReporte"
+                class="visor-reporte"
+                data-report-src="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx?formato=PDF") %>"
+                width="100%"
+                height="700"
+                style="border:1px solid #ccc;">
+            </iframe>
+
+        </div>
 
     </div>
-
-    <%-- Visor PDF --%>
-    <iframe id="visorReporte"
-        class="visor-reporte"
-        data-report-src="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx?formato=PDF") %>"
-        width="100%"
-        height="700"
-        style="border:1px solid #ccc;">
-    </iframe>
 
     <script src="<%= ResolveUrl("~/Scripts/visor-reportes.js") %>"></script>
 
