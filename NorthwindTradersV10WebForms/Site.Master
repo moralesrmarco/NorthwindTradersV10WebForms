@@ -106,7 +106,7 @@
                                     <li><hr class="dropdown-divider" /></li>
                                     <li class="dropdown-submenu">
                                         <a class="dropdown-item dropdown-toggle" href="#">
-                                            <i class="bi bi-printer-fill me-2"></i> Reportes
+                                            <i class="bi bi-printer me-2"></i> Reportes
                                         </a>
                                         <ul class="dropdown-menu">
                                             <li>
@@ -161,16 +161,48 @@
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider" /></li>
+
                                     <li class="dropdown-submenu">
                                         <a class="dropdown-item dropdown-toggle" href="#">
-                                            <i class="bi bi-printer-fill me-2"></i> Reportes
+                                            <i class="bi bi-display me-2"></i> Consultas
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedores.aspx") %>">
+                                                    <i class="bi bi-display me-2"></i>
+                                                    Directorio de clientes y proveedores
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedoresPorCiudad.aspx") %>">
+                                                    <i class="bi bi-display me-2"></i>
+                                                    Directorio de clientes y proveedores por ciudad
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedoresPorPais.aspx") %>">
+                                                    <i class="bi bi-display me-2"></i>
+                                                    Directorio de clientes y proveedores por país
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">
+                                            <i class="bi bi-printer me-2"></i> Reportes
                                         </a>
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item"
                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Reporte de empleados
+                                                    Directorio de clientes
                                                 </a>
                                             </li>
 
@@ -178,7 +210,7 @@
                                                 <a class="dropdown-item" 
                                                     href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Reporte de empleados con foto
+                                                    Directorio de clientes y proveedores
                                                 </a>
                                             </li>
 
@@ -186,9 +218,18 @@
                                                 <a class="dropdown-item" 
                                                     href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Reporte de empleados con foto 2
+                                                    Directorio de clientes y proveedores por ciudad
                                                 </a>
                                             </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Directorio de clientes y proveedores por país
+                                                </a>
+                                            </li>
+
                                         </ul>
                                     </li>
                                 </ul>

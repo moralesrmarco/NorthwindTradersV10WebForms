@@ -43,7 +43,9 @@
   <ItemGroup>
     <Compile Include="Cliente.cs" />
     <Compile Include="DTOs\ClientePaginadoDto.cs" />
+    <Compile Include="DTOs\ClienteProveedorDto.cs" />
     <Compile Include="DTOs\ClientesBuscarDto.cs" />
+    <Compile Include="DTOs\ClientesProveedoresPaginadoDto.cs" />
     <Compile Include="DTOs\ComboItemDto.cs" />
     <Compile Include="DTOs\EmpleadoPaginadoDto.cs" />
     <Compile Include="DTOs\EmpleadoRptDto.cs" />

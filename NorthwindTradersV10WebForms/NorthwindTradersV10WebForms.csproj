@@ -139,6 +139,9 @@
     <Content Include="Account\AccessDenied.aspx" />
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
+    <Content Include="ClientesProveedores\DirectorioClientesProveedores.aspx" />
+    <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx" />
+    <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx" />
     <Content Include="Clientes\Consultar.aspx" />
     <Content Include="Clientes\Editar.aspx" />
     <Content Include="Clientes\Eliminar.aspx" />
@@ -302,6 +305,27 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="CambiarPassword.ashx.cs">
       <DependentUpon>CambiarPassword.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedores.aspx.cs">
+      <DependentUpon>DirectorioClientesProveedores.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedores.aspx.designer.cs">
+      <DependentUpon>DirectorioClientesProveedores.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx.cs">
+      <DependentUpon>DirectorioClientesProveedoresPorCiudad.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx.designer.cs">
+      <DependentUpon>DirectorioClientesProveedoresPorCiudad.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx.cs">
+      <DependentUpon>DirectorioClientesProveedoresPorPais.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx.designer.cs">
+      <DependentUpon>DirectorioClientesProveedoresPorPais.aspx</DependentUpon>
     </Compile>
     <Compile Include="Clientes\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
