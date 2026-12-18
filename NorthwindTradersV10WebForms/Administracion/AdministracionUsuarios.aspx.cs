@@ -718,7 +718,7 @@ namespace NorthwindTradersV10WebForms.Administracion
                 return;
             }
             // Resultado inesperado.
-            if (resultado != 1)
+            if (resultado <= 0)
             {
                 MostrarMensajeValidacion(
                     "No fue posible eliminar el usuario.");
