@@ -24,6 +24,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             if (!IsPostBack)
             {
                 paginacionSuperior.PageIndex = 1;
+                ConfigurarTituloFormulario("Registrar");
                 ConfigurarPlaceholdersContrasena(false);
                 CargarUsuarios();
             }
@@ -123,7 +124,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             LimpiarFormularioEdicion();
             LimpiarMensajeFormulario();
 
-            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarTituloFormulario("Registrar");
             ConfigurarPlaceholdersContrasena(false);
 
             pnlBotonCrear.Visible = true;
@@ -231,6 +232,7 @@ namespace NorthwindTradersV10WebForms.Administracion
                 e.CommandName != "Eliminar")
                 return;
             bool esEliminacion = e.CommandName == "Eliminar";
+            ConfigurarTituloFormulario(esEliminacion ? "Eliminar" : "Modificar");
             HabilitarBotonesFormulario();
             LimpiarFormularioEdicion();
 
@@ -307,10 +309,6 @@ namespace NorthwindTradersV10WebForms.Administracion
                 txtConfirmarPasswordEdicion.Text = string.Empty;
             }
 
-            lblTituloFormulario.Text = esEliminacion
-                ? "Eliminar usuario"
-                : "Modificar usuario";
-
             pnlEdicionUsuario.Visible = !esEliminacion;
             pnlEliminarUsuario.Visible = esEliminacion;
 
@@ -378,7 +376,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             pnlEdicionUsuario.Visible = true;
             pnlEliminarUsuario.Visible = false;
 
-            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarTituloFormulario("Registrar");
             ConfigurarPlaceholdersContrasena(false);
 
             pnlBotonCrear.Visible = true;
@@ -648,7 +646,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             LimpiarFormularioEdicion();
             LimpiarMensajeFormulario();
 
-            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarTituloFormulario("Registrar");
             ConfigurarPlaceholdersContrasena(false);
 
             pnlBotonCrear.Visible = true;
@@ -741,7 +739,7 @@ namespace NorthwindTradersV10WebForms.Administracion
             hfIdEliminar.Value = string.Empty;
             hfRowVersionEliminar.Value = string.Empty;
 
-            lblTituloFormulario.Text = "Registrar usuario";
+            ConfigurarTituloFormulario("Registrar");
 
             pnlEdicionUsuario.Visible = true;
             pnlEliminarUsuario.Visible = false;
@@ -772,6 +770,29 @@ namespace NorthwindTradersV10WebForms.Administracion
             btnCrearUsuario.CssClass = "btn btn-sm btn-primary";
             btnGuardarUsuario.CssClass = "btn btn-sm btn-primary";
             btnEliminarUsuario.CssClass = "btn btn-sm btn-danger";
+        }
+        private void ConfigurarTituloFormulario(string operacion)
+        {
+            switch (operacion)
+            {
+                case "Registrar":
+                    icoTituloFormulario.Attributes["class"] =
+                        "bi bi-person-plus-fill me-2";
+                    lblTituloFormulario.Text = "Registrar usuario";
+                    break;
+
+                case "Modificar":
+                    icoTituloFormulario.Attributes["class"] =
+                        "bi bi-person-fill-gear me-2";
+                    lblTituloFormulario.Text = "Modificar usuario";
+                    break;
+
+                case "Eliminar":
+                    icoTituloFormulario.Attributes["class"] =
+                        "bi bi-person-x-fill me-2";
+                    lblTituloFormulario.Text = "Eliminar usuario";
+                    break;
+            }
         }
     }
 }

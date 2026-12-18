@@ -57,7 +57,7 @@
                                 CssClass="form-select form-select-sm" />
                         </div>
 
-                        <div class="col-lg-3 d-flex align-items-end pb-1 mb-2">
+                        <div class="col-lg-3 d-flex align-items-end mb-2">
                             <asp:CheckBox ID="chkMostrarClientes"
                                 runat="server"
                                 Text=" Mostrar clientes"
@@ -65,7 +65,7 @@
                                 Checked="true" />
                         </div>
 
-                        <div class="col-lg-3 d-flex align-items-end pb-1 mb-2">
+                        <div class="col-lg-3 d-flex align-items-end mb-2">
                             <asp:CheckBox ID="chkMostrarProveedores"
                                 runat="server"
                                 Text=" Mostrar proveedores"
@@ -73,7 +73,7 @@
                                 Checked="true" />
                         </div>
 
-                        <div class="col-lg-2 d-flex align-items-end pb-1 mb-2">
+                        <div class="col-lg-2 d-flex align-items-end mb-2">
                             <asp:LinkButton ID="btnAplicar"
                                 runat="server"
                                 CssClass="btn btn-primary btn-sm"

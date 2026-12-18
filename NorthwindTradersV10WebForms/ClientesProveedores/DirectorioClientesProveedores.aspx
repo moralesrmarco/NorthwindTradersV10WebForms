@@ -24,7 +24,7 @@
 
                 <div class="card-header encabezado-card">
                     <h5 class="mb-0">
-                        <i class="bi bi-display me-2"></i>
+                        <i class="bi bi-list-ul me-2"></i>
                         Directorio de clientes y proveedores
                     </h5>
                 </div>

@@ -126,7 +126,7 @@
 
                 
                         <h4 class="mb-0 encabezado-tablas">
-                            Usuarios
+                            <i class="bi bi-people me-2"></i>Usuarios
                         </h4>
 
                         <div class="table-responsive">
@@ -230,7 +230,12 @@
                         <div class="card shadow-sm">
                             <div class="card-header encabezado-usuario">
                                 <h5 class="mb-0">
-                                    <asp:Label ID="lblTituloFormulario" runat="server"
+                                    <i id="icoTituloFormulario"
+                                        runat="server"
+                                        class="bi bi-person-plus-fill me-2"></i>
+
+                                    <asp:Label ID="lblTituloFormulario"
+                                        runat="server"
                                         Text="Registrar usuario" />
                                 </h5>
                             </div>

@@ -123,6 +123,15 @@ namespace NorthwindTradersV10WebForms.Administracion
         protected global::NorthwindTradersV10WebForms.Controles.Paginacion paginacionInferior;
 
         /// <summary>
+        /// Control icoTituloFormulario.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl icoTituloFormulario;
+
+        /// <summary>
         /// Control lblTituloFormulario.
         /// </summary>
         /// <remarks>

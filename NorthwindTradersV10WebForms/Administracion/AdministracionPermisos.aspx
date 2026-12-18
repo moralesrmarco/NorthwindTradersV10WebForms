@@ -104,7 +104,7 @@
                 <div class="col-md-6">
 
                     <h4 class="mb-0 encabezado-tablas">
-                        Usuarios
+                        <i class="bi bi-people me-2"></i>Usuarios
                     </h4>
 
 
@@ -191,7 +191,7 @@
 
                         <div class="card-header encabezado-usuario">
                             <h4 class="mb-0">
-                                Permisos
+                                <i class="bi bi-key me-2"></i>Permisos
                             </h4>
                         </div>
 
