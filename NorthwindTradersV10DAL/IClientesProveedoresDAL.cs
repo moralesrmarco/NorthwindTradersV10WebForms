@@ -25,5 +25,8 @@ namespace NorthwindTradersV10DAL
         List<ClienteProveedorDto> ObtenerClientesProveedoresPorCiudadRpt(
             string tipo,
             string ciudadPais);
+        List<ClienteProveedorDto> ObtenerClientesProveedoresPorPaisRpt(
+           string tipo,
+           string pais);
     }
 }

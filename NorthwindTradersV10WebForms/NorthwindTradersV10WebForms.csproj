@@ -144,6 +144,7 @@
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx" />
     <Content Include="ClientesProveedores\RptDirectorioClientesProveedores.aspx" />
     <Content Include="ClientesProveedores\RptDirectorioClientesProveedoresPorCiudad.aspx" />
+    <Content Include="ClientesProveedores\RptDirectorioClientesProveedoresPorPais.aspx" />
     <Content Include="Clientes\Consultar.aspx" />
     <Content Include="Clientes\Editar.aspx" />
     <Content Include="Clientes\Eliminar.aspx" />
@@ -343,6 +344,13 @@
     </Compile>
     <Compile Include="ClientesProveedores\RptDirectorioClientesProveedoresPorCiudad.aspx.designer.cs">
       <DependentUpon>RptDirectorioClientesProveedoresPorCiudad.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedoresPorPais.aspx.cs">
+      <DependentUpon>RptDirectorioClientesProveedoresPorPais.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedoresPorPais.aspx.designer.cs">
+      <DependentUpon>RptDirectorioClientesProveedoresPorPais.aspx</DependentUpon>
     </Compile>
     <Compile Include="Clientes\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>

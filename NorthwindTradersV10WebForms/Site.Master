@@ -224,7 +224,7 @@
 
                                             <li>
                                                 <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
+                                                    href="<%= ResolveUrl("~/ClientesProveedores/RptDirectorioClientesProveedoresPorPais.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Directorio de clientes y proveedores por país
                                                 </a>
@@ -324,7 +324,7 @@
 
                                             <li>
                                                 <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/Empleados/RptEmpleadosConFoto2.aspx") %>">
+                                                    href="<%= ResolveUrl("~/ClientesProveedores/RptDirectorioClientesProveedoresPorPais.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Directorio de clientes y proveedores por país
                                                 </a>

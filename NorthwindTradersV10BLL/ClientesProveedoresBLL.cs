@@ -123,6 +123,9 @@ namespace NorthwindTradersV10BLL
         {
             return _clientesProveedoresDAL.ObtenerClientesProveedoresPorCiudadRpt(tipo, ciudadPais);
         }
-
+        public List<ClienteProveedorDto> ObtenerClientesProveedoresPorPaisRpt(string tipo, string pais)
+        {
+            return _clientesProveedoresDAL.ObtenerClientesProveedoresPorPaisRpt(tipo, pais);
+        }
     }
 }
