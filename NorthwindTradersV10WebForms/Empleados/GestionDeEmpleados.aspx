@@ -168,6 +168,7 @@
                 <uc:Paginacion ID="paginacionSuperior" runat="server" />
 
                 <h4 class="mb-0 encabezado-tablas">
+                    <i class="bi bi-person-lines-fill me-2"></i>
                     Empleados
                 </h4>
 

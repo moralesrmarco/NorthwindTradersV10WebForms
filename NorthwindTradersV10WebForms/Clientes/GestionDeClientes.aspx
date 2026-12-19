@@ -307,6 +307,7 @@
                 <uc:Paginacion ID="paginacionSuperior" runat="server" />
 
                 <h4 class="mb-0 encabezado-tablas">
+                    <i class="bi bi-person-vcard me-2"></i>
                     Clientes
                 </h4>
 
@@ -335,7 +336,7 @@
 
                             <asp:BoundField
                                 DataField="CompanyName"
-                                HeaderText="Compañía"
+                                HeaderText="Nombre de compañía"
                                 ItemStyle-VerticalAlign="Middle" />
 
                             <asp:BoundField
