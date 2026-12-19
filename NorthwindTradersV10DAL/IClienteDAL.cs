@@ -1,5 +1,6 @@
 ﻿using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10DAL
 {
@@ -14,5 +15,6 @@ namespace NorthwindTradersV10DAL
         int Insertar(Cliente cliente);
         int Actualizar(Cliente cliente);
         int Eliminar(Cliente cliente);
+        List<Cliente> ObtenerClientesRpt();
     }
 }

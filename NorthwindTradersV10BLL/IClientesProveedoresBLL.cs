@@ -21,5 +21,7 @@ namespace NorthwindTradersV10BLL
             string pais,
             int pageIndex,
             int pageSize);
+        List<ClienteProveedorDto> ObtenerClientesProveedoresRpt(string tipo);
+        List<ClienteProveedorDto> ObtenerClientesProveedoresPorCiudadRpt(string tipo, string ciudadPais);
     }
 }

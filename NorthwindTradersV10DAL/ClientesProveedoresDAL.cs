@@ -339,5 +339,152 @@ namespace NorthwindTradersV10DAL
 
             return resultado;
         }
+        public List<ClienteProveedorDto> ObtenerClientesProveedoresRpt(string tipo)
+        {
+            List<ClienteProveedorDto> clientesProveedores = new List<ClienteProveedorDto>();
+
+            using (SqlConnection conn = _connectionFactory.CreateConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand("SpClientesProveedores", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Tipo", tipo);
+
+                    conn.Open();
+
+                    using (SqlDataReader rdr = cmd.ExecuteReader())
+                    {
+                        while (rdr.Read())
+                        {
+                            ClienteProveedorDto clienteProveedor = new ClienteProveedorDto
+                            {
+                                CompanyName = rdr.IsDBNull(rdr.GetOrdinal("CompanyName"))
+                                    ? string.Empty : rdr["CompanyName"].ToString(),
+
+                                Contact = rdr.IsDBNull(rdr.GetOrdinal("Contact"))
+                                    ? string.Empty : rdr["Contact"].ToString(),
+
+                                Relation = rdr.IsDBNull(rdr.GetOrdinal("Relation"))
+                                    ? string.Empty : rdr["Relation"].ToString(),
+
+                                Address = rdr.IsDBNull(rdr.GetOrdinal("Address"))
+                                    ? string.Empty : rdr["Address"].ToString(),
+
+                                City = rdr.IsDBNull(rdr.GetOrdinal("City"))
+                                    ? string.Empty : rdr["City"].ToString(),
+
+                                Region = rdr.IsDBNull(rdr.GetOrdinal("Region"))
+                                    ? string.Empty : rdr["Region"].ToString(),
+
+                                PostalCode = rdr.IsDBNull(rdr.GetOrdinal("PostalCode"))
+                                    ? string.Empty : rdr["PostalCode"].ToString(),
+
+                                Country = rdr.IsDBNull(rdr.GetOrdinal("Country"))
+                                    ? string.Empty : rdr["Country"].ToString(),
+
+                                Phone = rdr.IsDBNull(rdr.GetOrdinal("Phone"))
+                                    ? string.Empty : rdr["Phone"].ToString(),
+
+                                Fax = rdr.IsDBNull(rdr.GetOrdinal("Fax"))
+                                    ? string.Empty : rdr["Fax"].ToString()
+                            };
+
+                            clientesProveedores.Add(clienteProveedor);
+                        }
+                    }
+                }
+            }
+
+            return clientesProveedores;
+        }
+        public List<ClienteProveedorDto> ObtenerClientesProveedoresPorCiudadRpt(
+            string tipo,
+            string ciudadPais)
+        {
+            List<ClienteProveedorDto> clientesProveedores =
+                new List<ClienteProveedorDto>();
+
+            using (SqlConnection conn = _connectionFactory.CreateConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(
+                    "SpClientesProveedoresPorCiudad", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@Tipo", tipo);
+
+                    cmd.Parameters.Add(
+                        "@CiudadPais",
+                        SqlDbType.VarChar,
+                        35).Value = (object)ciudadPais ?? DBNull.Value;
+
+                    conn.Open();
+
+                    using (SqlDataReader rdr = cmd.ExecuteReader())
+                    {
+                        while (rdr.Read())
+                        {
+                            ClienteProveedorDto clienteProveedor =
+                                new ClienteProveedorDto
+                                {
+                                    CompanyName = rdr.IsDBNull(
+                                        rdr.GetOrdinal("CompanyName"))
+                                        ? string.Empty
+                                        : rdr["CompanyName"].ToString(),
+
+                                    Contact = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Contact"))
+                                        ? string.Empty
+                                        : rdr["Contact"].ToString(),
+
+                                    Relation = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Relation"))
+                                        ? string.Empty
+                                        : rdr["Relation"].ToString(),
+
+                                    Address = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Address"))
+                                        ? string.Empty
+                                        : rdr["Address"].ToString(),
+
+                                    City = rdr.IsDBNull(
+                                        rdr.GetOrdinal("City"))
+                                        ? string.Empty
+                                        : rdr["City"].ToString(),
+
+                                    Region = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Region"))
+                                        ? string.Empty
+                                        : rdr["Region"].ToString(),
+
+                                    PostalCode = rdr.IsDBNull(
+                                        rdr.GetOrdinal("PostalCode"))
+                                        ? string.Empty
+                                        : rdr["PostalCode"].ToString(),
+
+                                    Country = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Country"))
+                                        ? string.Empty
+                                        : rdr["Country"].ToString(),
+
+                                    Phone = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Phone"))
+                                        ? string.Empty
+                                        : rdr["Phone"].ToString(),
+
+                                    Fax = rdr.IsDBNull(
+                                        rdr.GetOrdinal("Fax"))
+                                        ? string.Empty
+                                        : rdr["Fax"].ToString()
+                                };
+
+                            clientesProveedores.Add(clienteProveedor);
+                        }
+                    }
+                }
+            }
+
+            return clientesProveedores;
+        }
     }
 }

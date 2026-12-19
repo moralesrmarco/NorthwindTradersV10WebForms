@@ -142,11 +142,14 @@
     <Content Include="ClientesProveedores\DirectorioClientesProveedores.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx" />
+    <Content Include="ClientesProveedores\RptDirectorioClientesProveedores.aspx" />
+    <Content Include="ClientesProveedores\RptDirectorioClientesProveedoresPorCiudad.aspx" />
     <Content Include="Clientes\Consultar.aspx" />
     <Content Include="Clientes\Editar.aspx" />
     <Content Include="Clientes\Eliminar.aspx" />
     <Content Include="Clientes\GestionDeClientes.aspx" />
     <Content Include="Clientes\Insertar.aspx" />
+    <Content Include="Clientes\RptDirectorioClientes.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -327,6 +330,20 @@
     <Compile Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx.designer.cs">
       <DependentUpon>DirectorioClientesProveedoresPorPais.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedores.aspx.cs">
+      <DependentUpon>RptDirectorioClientesProveedores.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedores.aspx.designer.cs">
+      <DependentUpon>RptDirectorioClientesProveedores.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedoresPorCiudad.aspx.cs">
+      <DependentUpon>RptDirectorioClientesProveedoresPorCiudad.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ClientesProveedores\RptDirectorioClientesProveedoresPorCiudad.aspx.designer.cs">
+      <DependentUpon>RptDirectorioClientesProveedoresPorCiudad.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Clientes\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -361,6 +378,13 @@
     </Compile>
     <Compile Include="Clientes\Insertar.aspx.designer.cs">
       <DependentUpon>Insertar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\RptDirectorioClientes.aspx.cs">
+      <DependentUpon>RptDirectorioClientes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\RptDirectorioClientes.aspx.designer.cs">
+      <DependentUpon>RptDirectorioClientes.aspx</DependentUpon>
     </Compile>
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
@@ -556,6 +580,12 @@
     <Content Include="Reportes\**\*.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorio.rdlc" />
+    <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxCiudad.rdlc" />
+    <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxPais.rdlc" />
+    <EmbeddedResource Include="Reportes\Clientes\RptClientes.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

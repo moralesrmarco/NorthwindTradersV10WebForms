@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Web.Security;
 using System.Web.UI;
 using Unity;
@@ -10,7 +11,12 @@ namespace NorthwindTradersV10WebForms.Helpers
         private bool _esRespuestaArchivo;
 
         // Cada reporte debe indicar el permiso que necesita.
-        protected abstract int PermisoRequerido { get; }
+        protected virtual int PermisoRequerido => 0;
+
+        protected virtual int[] PermisosPermitidos =>
+            PermisoRequerido > 0
+                ? new[] { PermisoRequerido }
+                : Array.Empty<int>();
 
         // Cada reporte implementará su propia generación.
         protected abstract void GenerarReporte();
@@ -32,6 +38,61 @@ namespace NorthwindTradersV10WebForms.Helpers
                 GenerarReporte();
         }
 
+        //private bool ValidarAcceso()
+        //{
+        //    // Comprobar autenticación.
+        //    if (Context.User == null ||
+        //        Context.User.Identity == null ||
+        //        !Context.User.Identity.IsAuthenticated)
+        //    {
+        //        FormsAuthentication.RedirectToLoginPage();
+        //        return false;
+        //    }
+
+        //    // Recuperar la identidad de Forms Authentication.
+        //    FormsIdentity identidad =
+        //        Context.User.Identity as FormsIdentity;
+
+        //    if (identidad == null || identidad.Ticket == null)
+        //    {
+        //        FormsAuthentication.RedirectToLoginPage();
+        //        return false;
+        //    }
+
+        //    // Recuperar los permisos del ticket.
+        //    string userData = identidad.Ticket.UserData;
+
+        //    if (string.IsNullOrWhiteSpace(userData))
+        //    {
+        //        DenegarAcceso();
+        //        return false;
+        //    }
+
+        //    string[] datos = userData.Split('|');
+
+        //    if (datos.Length < 3 ||
+        //        string.IsNullOrWhiteSpace(datos[2]))
+        //    {
+        //        DenegarAcceso();
+        //        return false;
+        //    }
+
+        //    // Comprobar el permiso requerido.
+        //    string[] permisos = datos[2].Split(',');
+
+        //    foreach (string permiso in permisos)
+        //    {
+        //        if (int.TryParse(permiso, out int permisoId) &&
+        //            permisoId == PermisoRequerido)
+        //        {
+        //            return true;
+        //        }
+        //    }
+
+        //    DenegarAcceso();
+        //    return false;
+        //}
+
         private bool ValidarAcceso()
         {
             // Comprobar autenticación.
@@ -43,48 +104,24 @@ namespace NorthwindTradersV10WebForms.Helpers
                 return false;
             }
 
-            // Recuperar la identidad de Forms Authentication.
-            FormsIdentity identidad =
-                Context.User.Identity as FormsIdentity;
+            // Obtener la página maestra.
+            SiteMaster master = Master as SiteMaster;
 
-            if (identidad == null || identidad.Ticket == null)
-            {
-                FormsAuthentication.RedirectToLoginPage();
-                return false;
-            }
+            // Obtener los permisos permitidos.
+            int[] permisos = PermisosPermitidos;
 
-            // Recuperar los permisos del ticket.
-            string userData = identidad.Ticket.UserData;
-
-            if (string.IsNullOrWhiteSpace(userData))
+            // Comprobar que la página tenga permisos definidos
+            // y que el usuario tenga al menos uno.
+            if (master == null ||
+                permisos == null ||
+                permisos.Length == 0 ||
+                !permisos.Any(master.TienePermiso))
             {
                 DenegarAcceso();
                 return false;
             }
 
-            string[] datos = userData.Split('|');
-
-            if (datos.Length < 3 ||
-                string.IsNullOrWhiteSpace(datos[2]))
-            {
-                DenegarAcceso();
-                return false;
-            }
-
-            // Comprobar el permiso requerido.
-            string[] permisos = datos[2].Split(',');
-
-            foreach (string permiso in permisos)
-            {
-                if (int.TryParse(permiso, out int permisoId) &&
-                    permisoId == PermisoRequerido)
-                {
-                    return true;
-                }
-            }
-
-            DenegarAcceso();
-            return false;
+            return true;
         }
 
         private void DenegarAcceso()

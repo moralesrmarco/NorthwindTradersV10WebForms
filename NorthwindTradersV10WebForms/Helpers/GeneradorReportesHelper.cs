@@ -10,7 +10,8 @@ namespace NorthwindTradersV10WebForms.Helpers
             string rutaReporte,
             string nombreDataSet,
             object datos,
-            string formato)
+            string formato,
+            ReportParameter[] parametros = null)
         {
             // Validar la ruta del reporte.
             if (string.IsNullOrWhiteSpace(rutaReporte))
@@ -75,6 +76,12 @@ namespace NorthwindTradersV10WebForms.Helpers
 
                 reporte.DataSources.Add(
                     new ReportDataSource(nombreDataSet, datos));
+
+                // Establecer parámetros cuando se proporcionen.
+                if (parametros != null && parametros.Length > 0)
+                {
+                    reporte.SetParameters(parametros);
+                }
 
                 return reporte.Render(formato);
             }

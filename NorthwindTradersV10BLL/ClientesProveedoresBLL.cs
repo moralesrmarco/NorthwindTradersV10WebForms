@@ -3,6 +3,7 @@ using NorthwindTradersV10DAL;
 using NorthwindTradersV10Entities.DTOs;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -114,5 +115,14 @@ namespace NorthwindTradersV10BLL
                 pageIndex,
                 pageSize);
         }
+        public List<ClienteProveedorDto> ObtenerClientesProveedoresRpt(string tipo)
+        {
+            return _clientesProveedoresDAL.ObtenerClientesProveedoresRpt(tipo);
+        }
+        public List<ClienteProveedorDto> ObtenerClientesProveedoresPorCiudadRpt(string tipo, string ciudadPais)
+        {
+            return _clientesProveedoresDAL.ObtenerClientesProveedoresPorCiudadRpt(tipo, ciudadPais);
+        }
+
     }
 }

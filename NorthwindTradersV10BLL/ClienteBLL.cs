@@ -3,9 +3,10 @@ using NorthwindTradersV10DAL;
 using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -186,6 +187,11 @@ namespace NorthwindTradersV10BLL
                 return "El fax no puede exceder de 24 caracteres.";
 
             return string.Empty;
+        }
+        public List<Cliente> ObtenerClientesRpt()
+        {
+            List<Cliente> clientes = _clienteDAL.ObtenerClientesRpt();
+            return clientes;
         }
     }
 }

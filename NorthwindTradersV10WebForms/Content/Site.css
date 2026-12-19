@@ -222,3 +222,71 @@ label.label-sin-estilo {
     font-weight: bold;
     border-color: rgb(15, 15, 75) !important;
 }
+
+/* Controles del directorio en una sola línea */
+.filtros-directorio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+    /* Mantener cada checkbox junto a su etiqueta */
+    .filtros-directorio .opcion-filtro {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+    }
+
+    /* Mantener el botón alineado */
+    .filtros-directorio .btn {
+        margin: 0;
+    }
+
+    .filtros-directorio h6 {
+        width: auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* Separación entre el checkbox y su etiqueta */
+    .filtros-directorio .checkbox-directorio input[type="checkbox"] {
+        margin-right: 5px;
+    }
+
+/* Filtros del directorio por ciudad */
+.filtros-ciudad {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+    .filtros-ciudad h6 {
+        width: auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .filtros-ciudad .opcion-filtro {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+    }
+
+    .filtros-ciudad .checkbox-directorio {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+        .filtros-ciudad .checkbox-directorio input[type="checkbox"] {
+            position: static;
+            float: none;
+            margin: 0 10px 0 0;
+        }
+
+    .filtros-ciudad .opcion-filtro label {
+        margin: 0;
+    }
