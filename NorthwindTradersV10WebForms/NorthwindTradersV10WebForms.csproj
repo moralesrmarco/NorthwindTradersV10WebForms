@@ -577,9 +577,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Reportes\Clientes\RptClientes.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="Reportes\Empleados\RptEmpleado.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -594,7 +591,6 @@
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorio.rdlc" />
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxCiudad.rdlc" />
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxPais.rdlc" />
-    <EmbeddedResource Include="Reportes\Clientes\RptClientes.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
