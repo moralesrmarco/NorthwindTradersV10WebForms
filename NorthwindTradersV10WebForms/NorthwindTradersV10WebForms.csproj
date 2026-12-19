@@ -591,6 +591,7 @@
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorio.rdlc" />
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxCiudad.rdlc" />
     <EmbeddedResource Include="Reportes\ClientesProveedores\RptClientesyProveedoresDirectorioxPais.rdlc" />
+    <EmbeddedResource Include="Reportes\Clientes\RptClientes.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
