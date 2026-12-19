@@ -227,7 +227,7 @@ namespace NorthwindTradersV10WebForms.ClientesProveedores
                 "~/ClientesProveedores/RptDirectorioClientesProveedoresPorPais.aspx");
 
             // Visor PDF.
-            visorReporte.Attributes["src"] =
+            visorReporte.Attributes["data-report-src"] =
                 urlBase + parametros + "&formato=PDF";
 
             // Exportación Excel.

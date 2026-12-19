@@ -1,8 +1,7 @@
-﻿using System;
-using NorthwindTradersV10BLL;
+﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10Entities;
-using NorthwindTradersV10Entities.DTOs;
 using NorthwindTradersV10WebForms.Helpers;
+using System;
 
 namespace NorthwindTradersV10WebForms.ClientesProveedores
 {
@@ -108,7 +107,7 @@ namespace NorthwindTradersV10WebForms.ClientesProveedores
             // Configurar visor PDF.
             string urlPdf = urlBase + "PDF";
 
-            visorReporte.Attributes["src"] = urlPdf;
+            visorReporte.Attributes["data-report-src"] = urlPdf;
 
             // Mostrar resultados.
             pnlResultados.Visible = true;

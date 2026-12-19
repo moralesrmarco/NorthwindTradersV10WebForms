@@ -211,7 +211,7 @@ namespace NorthwindTradersV10WebForms.ClientesProveedores
             string urlBase = ResolveUrl(
                 "~/ClientesProveedores/RptDirectorioClientesProveedoresPorCiudad.aspx");
 
-            visorReporte.Attributes["src"] =
+            visorReporte.Attributes["data-report-src"] =
                 urlBase + parametros + "&formato=PDF";
 
             lnkExcel.NavigateUrl =
