@@ -14,5 +14,7 @@ namespace NorthwindTradersV10BLL
         List<ComboItemDto> ObtenerProveedoresPaisesCbo();
         Proveedor ObtenerProveedorPorId(int id);
         ResultadoOperacion Eliminar(Proveedor proveedor);
+        ResultadoOperacion Insertar(Proveedor proveedor);
+        ResultadoOperacion Actualizar(Proveedor proveedor);
     }
 }

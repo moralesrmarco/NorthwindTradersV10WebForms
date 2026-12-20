@@ -192,8 +192,10 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Proveedores\Consultar.aspx" />
+    <Content Include="Proveedores\Editar.aspx" />
     <Content Include="Proveedores\Eliminar.aspx" />
     <Content Include="Proveedores\GestionDeProveedores.aspx" />
+    <Content Include="Proveedores\Insertar.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -539,6 +541,13 @@
     <Compile Include="Proveedores\Consultar.aspx.designer.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Proveedores\Editar.aspx.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Proveedores\Editar.aspx.designer.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Proveedores\Eliminar.aspx.cs">
       <DependentUpon>Eliminar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -552,6 +561,13 @@
     </Compile>
     <Compile Include="Proveedores\GestionDeProveedores.aspx.designer.cs">
       <DependentUpon>GestionDeProveedores.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Proveedores\Insertar.aspx.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Proveedores\Insertar.aspx.designer.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>

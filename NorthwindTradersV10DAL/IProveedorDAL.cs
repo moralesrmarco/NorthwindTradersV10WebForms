@@ -11,5 +11,7 @@ namespace NorthwindTradersV10DAL
             ProveedoresBuscarDto filtro);
         Proveedor ObtenerProveedorPorId(int id);
         int Eliminar(Proveedor proveedor);
+        int Insertar(Proveedor proveedor);
+        int Actualizar(Proveedor proveedor);
     }
 }

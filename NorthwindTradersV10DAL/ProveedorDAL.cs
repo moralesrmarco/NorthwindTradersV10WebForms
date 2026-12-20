@@ -186,5 +186,127 @@ namespace NorthwindTradersV10DAL
 
             return numRegs;
         }
+
+        public int Insertar(Proveedor proveedor)
+        {
+            int numRegs = 0;
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProveedorInsertar", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@SupplierId", SqlDbType.Int).Value =
+                    proveedor.SupplierID;
+
+                cmd.Parameters.Add("@CompanyName", SqlDbType.NVarChar, 40).Value =
+                    proveedor.CompanyName;
+
+                cmd.Parameters.Add("@ContactName", SqlDbType.NVarChar, 30).Value =
+                    proveedor.ContactName;
+
+                cmd.Parameters.Add("@ContactTitle", SqlDbType.NVarChar, 30).Value =
+                    proveedor.ContactTitle;
+
+                cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 60).Value =
+                    proveedor.Address;
+
+                cmd.Parameters.Add("@City", SqlDbType.NVarChar, 15).Value =
+                    proveedor.City;
+
+                cmd.Parameters.Add("@Region", SqlDbType.NVarChar, 15).Value =
+                    string.IsNullOrWhiteSpace(proveedor.Region)
+                        ? (object)DBNull.Value
+                        : proveedor.Region;
+
+                cmd.Parameters.Add("@PostalCode", SqlDbType.NVarChar, 10).Value =
+                    string.IsNullOrWhiteSpace(proveedor.PostalCode)
+                        ? (object)DBNull.Value
+                        : proveedor.PostalCode;
+
+                cmd.Parameters.Add("@Country", SqlDbType.NVarChar, 15).Value =
+                    proveedor.Country;
+
+                cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 24).Value =
+                    proveedor.Phone;
+
+                cmd.Parameters.Add("@Fax", SqlDbType.NVarChar, 24).Value =
+                    string.IsNullOrWhiteSpace(proveedor.Fax)
+                        ? (object)DBNull.Value
+                        : proveedor.Fax;
+
+                con.Open();
+
+                numRegs = cmd.ExecuteNonQuery();
+            }
+
+            return numRegs;
+        }
+
+        public int Actualizar(Proveedor proveedor)
+        {
+            int numRegs = 0;
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProveedorActualizar", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@SupplierId", SqlDbType.Int).Value =
+                    proveedor.SupplierID;
+
+                cmd.Parameters.Add("@CompanyName", SqlDbType.NVarChar, 40).Value =
+                    proveedor.CompanyName;
+
+                cmd.Parameters.Add("@ContactName", SqlDbType.NVarChar, 30).Value =
+                    proveedor.ContactName;
+
+                cmd.Parameters.Add("@ContactTitle", SqlDbType.NVarChar, 30).Value =
+                    proveedor.ContactTitle;
+
+                cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 60).Value =
+                    proveedor.Address;
+
+                cmd.Parameters.Add("@City", SqlDbType.NVarChar, 15).Value =
+                    proveedor.City;
+
+                cmd.Parameters.Add("@Region", SqlDbType.NVarChar, 15).Value =
+                    string.IsNullOrWhiteSpace(proveedor.Region)
+                        ? (object)DBNull.Value
+                        : proveedor.Region;
+
+                cmd.Parameters.Add("@PostalCode", SqlDbType.NVarChar, 10).Value =
+                    string.IsNullOrWhiteSpace(proveedor.PostalCode)
+                        ? (object)DBNull.Value
+                        : proveedor.PostalCode;
+
+                cmd.Parameters.Add("@Country", SqlDbType.NVarChar, 15).Value =
+                    proveedor.Country;
+
+                cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 24).Value =
+                    proveedor.Phone;
+
+                cmd.Parameters.Add("@Fax", SqlDbType.NVarChar, 24).Value =
+                    string.IsNullOrWhiteSpace(proveedor.Fax)
+                        ? (object)DBNull.Value
+                        : proveedor.Fax;
+
+                cmd.Parameters.Add("@RowVersion", SqlDbType.Binary, 8).Value =
+                    (object)proveedor.RowVersion ?? DBNull.Value;
+
+                SqlParameter returnParameter =
+                    cmd.Parameters.Add("@ReturnVal", SqlDbType.Int);
+
+                returnParameter.Direction = ParameterDirection.ReturnValue;
+
+                con.Open();
+
+                cmd.ExecuteNonQuery();
+
+                numRegs = Convert.ToInt32(returnParameter.Value);
+            }
+
+            return numRegs;
+        }
     }
 }
