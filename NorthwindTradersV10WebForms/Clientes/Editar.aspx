@@ -5,6 +5,10 @@
     CodeBehind="Editar.aspx.cs"
     Inherits="NorthwindTradersV10WebForms.Clientes.Editar" %>
 
+<%@ Register Src="~/Controles/ControlPais.ascx"
+    TagPrefix="uc"
+    TagName="ControlPais" %>
+
 <asp:Content ID="Content1"
     ContentPlaceHolderID="MainContent"
     runat="server">
@@ -262,42 +266,9 @@
 
                     <div class="row">
 
-                        <div class="col-md-4 mb-3">
-                            <asp:Label ID="lblCountry"
-                                runat="server"
-                                AssociatedControlID="txtCountry"
-                                CssClass="form-label small">
-                                País
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtCountry"
-                                runat="server"
-                                MaxLength="15"
-                                list="listaPaises"
-                                CssClass="form-control form-control-sm" 
-                                placeholder="Seleccione o escriba un país" />
-
-                            <datalist id="listaPaises">
-                                <asp:Literal ID="litPaises"
-                                    runat="server" />
-                            </datalist>
-                            <asp:RequiredFieldValidator
-                                runat="server"
-                                ControlToValidate="txtCountry"
-                                ErrorMessage="Seleccione o escriba un país"
-                                ValidationGroup="vgCliente"
-                                Display="Dynamic"
-                                CssClass="text-danger" />
-
-                            <asp:RegularExpressionValidator
-                                runat="server"
-                                ControlToValidate="txtCountry"
-                                ValidationExpression="^[\s\S]{0,15}$"
-                                ErrorMessage="El país no puede exceder de 15 caracteres"
-                                ValidationGroup="vgCliente"
-                                Display="Dynamic"
-                                CssClass="text-danger" />
-                        </div>
+                        <uc:ControlPais ID="ctrlPais"
+                            runat="server"
+                            GrupoValidacion="vgCliente" />
 
                         <div class="col-md-4 mb-3">
                             <asp:Label ID="lblPhone"

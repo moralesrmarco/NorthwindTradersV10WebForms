@@ -186,31 +186,13 @@ namespace NorthwindTradersV10WebForms.Clientes
         protected global::System.Web.UI.WebControls.TextBox txtPostalCode;
 
         /// <summary>
-        /// Control lblCountry.
+        /// Control ctrlPais.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCountry;
-
-        /// <summary>
-        /// Control txtCountry.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCountry;
-
-        /// <summary>
-        /// Control litPaises.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litPaises;
+        protected global::NorthwindTradersV10WebForms.Controles.ControlPais ctrlPais;
 
         /// <summary>
         /// Control lblPhone.
