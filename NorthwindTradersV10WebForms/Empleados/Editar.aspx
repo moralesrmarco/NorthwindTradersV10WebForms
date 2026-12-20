@@ -1,4 +1,9 @@
 ﻿<%@ Page Title="Editar empleado" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Editar.aspx.cs" Inherits="NorthwindTradersV10WebForms.Empleados.Editar" %>
+
+<%@ Register Src="~/Controles/ControlPais.ascx"
+    TagPrefix="uc"
+    TagName="ControlPais" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
     <asp:UpdatePanel ID="upEditarEmpleado" runat="server"
@@ -203,33 +208,10 @@
                                 Display="Dynamic"
                                 CssClass="text-danger" />
                         </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="txtPais" class="form-label small">País</label>
-                            <asp:TextBox ID="txtPais" runat="server"
-                                CssClass="form-control form-control-sm"
-                                list="listaPaises"
-                                autocomplete="off" 
-                                placeholder="Seleccione o escriba un país" 
-                                MaxLength="15" />
 
-                            <datalist id="listaPaises">
-                                <asp:Literal ID="litPaises" runat="server" />
-                            </datalist>
-                            <asp:RequiredFieldValidator runat="server"
-                                ControlToValidate="txtPais"
-                                ErrorMessage="Seleccione o escriba un país"
-                                ValidationGroup="vgEmpleado"
-                                Display="Dynamic"
-                                CssClass="text-danger" />
-
-                            <asp:RegularExpressionValidator runat="server"
-                                ControlToValidate="txtPais"
-                                ValidationExpression="^[\s\S]{0,15}$"
-                                ErrorMessage="El país no puede exceder de 15 caracteres"
-                                ValidationGroup="vgEmpleado"
-                                Display="Dynamic"
-                                CssClass="text-danger" />
-                        </div>
+                        <uc:ControlPais ID="ctrlPais"
+                            runat="server"
+                            GrupoValidacion="vgEmpleado" />
 
                         <div class="col-md-4 mb-3">
                             <label class="form-label small">Teléfono</label>

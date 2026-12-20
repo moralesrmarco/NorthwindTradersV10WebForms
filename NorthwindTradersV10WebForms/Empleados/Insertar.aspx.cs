@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10WebForms.Helpers;
 using System;
+using System.Linq;
 using System.IO;
 using System.Web.UI;
 using Unity;
@@ -42,16 +43,8 @@ namespace NorthwindTradersV10WebForms.Empleados
         private void CargarPaises()
         {
             var paises = _empleadoBLL.ObtenerEmpleadosPaisesCbo();
-            var opciones = new System.Text.StringBuilder();
 
-            foreach (var pais in paises)
-            {
-                opciones.Append("<option value=\"");
-                opciones.Append(Server.HtmlEncode(pais.Value));
-                opciones.Append("\"></option>");
-            }
-
-            litPaises.Text = opciones.ToString();
+            ctrlPais.CargarPaises(paises.Select(p => p.Value));
         }
 
         protected void btnInsertar_Click(object sender, EventArgs e)
@@ -120,7 +113,7 @@ namespace NorthwindTradersV10WebForms.Empleados
                 City = txtCiudad.Text.Trim(),
                 Region = txtRegion.Text.Trim(),
                 PostalCode = txtCodigoPostal.Text.Trim(),
-                Country = txtPais.Text.Trim(),
+                Country = ctrlPais.Texto.Trim(),
                 HomePhone = txtTelefono.Text.Trim(),
                 Extension = txtExtension.Text.Trim(),
                 BirthDate = fechaNacimiento,
