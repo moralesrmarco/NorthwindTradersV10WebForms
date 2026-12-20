@@ -170,6 +170,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\login.css" />
     <Content Include="Content\Site.css" />
+    <Content Include="Controles\ControlPais.ascx" />
     <Content Include="Controles\Paginacion.ascx" />
     <Content Include="Default.aspx" />
     <Content Include="Empleados\Consultar.aspx" />
@@ -231,6 +232,7 @@
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\cambiar-contrasena.js" />
     <Content Include="Scripts\control-busqueda.js" />
+    <Content Include="Scripts\control-paises.js" />
     <Content Include="Scripts\control-sesion.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -405,6 +407,13 @@
     </Compile>
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\ControlPais.ascx.cs">
+      <DependentUpon>ControlPais.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controles\ControlPais.ascx.designer.cs">
+      <DependentUpon>ControlPais.ascx</DependentUpon>
     </Compile>
     <Compile Include="Controles\Paginacion.ascx.cs">
       <DependentUpon>Paginacion.ascx</DependentUpon>

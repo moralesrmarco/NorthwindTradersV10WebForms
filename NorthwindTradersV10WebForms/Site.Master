@@ -701,6 +701,7 @@
     <script src="<%= ResolveUrl("~/Scripts/menu-dropdown.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/cambiar-contrasena.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-sesion.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/control-paises.js") %>"></script>
     <script>
         (function() {
 

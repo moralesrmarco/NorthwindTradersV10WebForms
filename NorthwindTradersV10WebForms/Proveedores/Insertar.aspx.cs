@@ -3,7 +3,7 @@ using NorthwindTradersV10Common;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10WebForms.Helpers;
 using System;
-using System.Text;
+using System.Linq;
 using System.Web;
 using System.Web.UI;
 using Unity;
@@ -52,19 +52,7 @@ namespace NorthwindTradersV10WebForms.Proveedores
         {
             var paises = _proveedorBLL.ObtenerProveedoresPaisesCbo();
 
-            StringBuilder opciones = new StringBuilder();
-
-            foreach (var pais in paises)
-            {
-                if (!string.IsNullOrWhiteSpace(pais.Value))
-                {
-                    opciones.Append("<option value=\"")
-                        .Append(HttpUtility.HtmlAttributeEncode(pais.Value))
-                        .Append("\"></option>");
-                }
-            }
-
-            litPaises.Text = opciones.ToString();
+            ctrlPais.CargarPaises(paises.Select(p => p.Value));
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
@@ -120,7 +108,7 @@ namespace NorthwindTradersV10WebForms.Proveedores
                 City = txtCity.Text.Trim(),
                 Region = txtRegion.Text.Trim(),
                 PostalCode = txtPostalCode.Text.Trim(),
-                Country = txtCountry.Text.Trim(),
+                Country = ctrlPais.Texto.Trim(),
                 Phone = txtPhone.Text.Trim(),
                 Fax = txtFax.Text.Trim()
             };
