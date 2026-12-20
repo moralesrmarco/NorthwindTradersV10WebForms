@@ -1,4 +1,6 @@
-﻿using NorthwindTradersV10Entities.DTOs;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
@@ -10,5 +12,7 @@ namespace NorthwindTradersV10BLL
             int pageSize,
             ProveedoresBuscarDto filtro);
         List<ComboItemDto> ObtenerProveedoresPaisesCbo();
+        Proveedor ObtenerProveedorPorId(int id);
+        ResultadoOperacion Eliminar(Proveedor proveedor);
     }
 }

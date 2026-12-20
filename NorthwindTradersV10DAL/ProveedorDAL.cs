@@ -96,6 +96,95 @@ namespace NorthwindTradersV10DAL
 
             return resultado;
         }
+        public Proveedor ObtenerProveedorPorId(int id)
+        {
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProveedorObtenerPorId", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
 
+                con.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return MapearProveedor(reader);
+                    }
+                }
+            }
+
+            return null;
+        }
+        private Proveedor MapearProveedor(SqlDataReader reader)
+        {
+            return new Proveedor
+            {
+                SupplierID = reader.GetInt32(reader.GetOrdinal("SupplierID")),
+
+                CompanyName = reader.IsDBNull(reader.GetOrdinal("CompanyName"))
+                    ? null : reader["CompanyName"].ToString(),
+
+                ContactName = reader.IsDBNull(reader.GetOrdinal("ContactName"))
+                    ? null : reader["ContactName"].ToString(),
+
+                ContactTitle = reader.IsDBNull(reader.GetOrdinal("ContactTitle"))
+                    ? null : reader["ContactTitle"].ToString(),
+
+                Address = reader.IsDBNull(reader.GetOrdinal("Address"))
+                    ? null : reader["Address"].ToString(),
+
+                City = reader.IsDBNull(reader.GetOrdinal("City"))
+                    ? null : reader["City"].ToString(),
+
+                Region = reader.IsDBNull(reader.GetOrdinal("Region"))
+                    ? null : reader["Region"].ToString(),
+
+                PostalCode = reader.IsDBNull(reader.GetOrdinal("PostalCode"))
+                    ? null : reader["PostalCode"].ToString(),
+
+                Country = reader.IsDBNull(reader.GetOrdinal("Country"))
+                    ? null : reader["Country"].ToString(),
+
+                Phone = reader.IsDBNull(reader.GetOrdinal("Phone"))
+                    ? null : reader["Phone"].ToString(),
+
+                Fax = reader.IsDBNull(reader.GetOrdinal("Fax"))
+                    ? null : reader["Fax"].ToString(),
+
+                RowVersion = reader.IsDBNull(reader.GetOrdinal("RowVersion"))
+                    ? null : (byte[])reader["RowVersion"]
+            };
+        }
+        public int Eliminar(Proveedor proveedor)
+        {
+            int numRegs = 0;
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProveedorEliminar", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value =
+                    proveedor.SupplierID;
+
+                cmd.Parameters.Add("@RowVersion", SqlDbType.Timestamp).Value =
+                    (object)proveedor.RowVersion ?? DBNull.Value;
+
+                SqlParameter returnParameter =
+                    cmd.Parameters.Add("@ReturnVal", SqlDbType.Int);
+
+                returnParameter.Direction = ParameterDirection.ReturnValue;
+
+                con.Open();
+
+                cmd.ExecuteNonQuery();
+
+                numRegs = Convert.ToInt32(returnParameter.Value);
+            }
+
+            return numRegs;
+        }
     }
 }

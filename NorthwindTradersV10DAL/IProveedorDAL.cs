@@ -1,4 +1,5 @@
-﻿using NorthwindTradersV10Entities.DTOs;
+﻿using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 
 namespace NorthwindTradersV10DAL
 {
@@ -8,5 +9,7 @@ namespace NorthwindTradersV10DAL
             int pageIndex,
             int pageSize,
             ProveedoresBuscarDto filtro);
+        Proveedor ObtenerProveedorPorId(int id);
+        int Eliminar(Proveedor proveedor);
     }
 }
