@@ -7,6 +7,13 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
+<asp:UpdatePanel ID="upEliminarProveedor"
+    runat="server"
+    UpdateMode="Conditional"
+    ChildrenAsTriggers="true">
+
+    <ContentTemplate>
+
     <div class="card shadow-sm">
 
         <div class="card-header encabezado-card">
@@ -124,8 +131,6 @@
 
                 </div>
 
-                <asp:HiddenField ID="hfRowVersion" runat="server" />
-
             </asp:Panel>
 
             <div class="mt-3">
@@ -153,5 +158,8 @@
 
         </div>
     </div>
+
+    </ContentTemplate>
+</asp:UpdatePanel>
 
 </asp:Content>

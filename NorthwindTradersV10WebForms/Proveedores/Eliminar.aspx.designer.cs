@@ -15,6 +15,15 @@ namespace NorthwindTradersV10WebForms.Proveedores
     {
 
         /// <summary>
+        /// Control upEliminarProveedor.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel upEliminarProveedor;
+
+        /// <summary>
         /// Control pnlProveedor.
         /// </summary>
         /// <remarks>
@@ -157,15 +166,6 @@ namespace NorthwindTradersV10WebForms.Proveedores
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFax;
-
-        /// <summary>
-        /// Control hfRowVersion.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfRowVersion;
 
         /// <summary>
         /// Control btnEliminar.
