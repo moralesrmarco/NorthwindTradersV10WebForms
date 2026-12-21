@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -307,6 +308,74 @@ namespace NorthwindTradersV10DAL
             }
 
             return numRegs;
+        }
+        public List<Proveedor> ObtenerProveedoresRpt()
+        {
+            var proveedores = new List<Proveedor>();
+
+            using (var con = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpProveedorObtener", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@top100", SqlDbType.Bit).Value = true;
+
+                con.Open();
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var proveedor = new Proveedor
+                        {
+                            SupplierID = Convert.ToInt32(reader["SupplierID"]),
+
+                            CompanyName = reader["CompanyName"] != DBNull.Value
+                                ? reader["CompanyName"].ToString()
+                                : string.Empty,
+
+                            ContactName = reader["ContactName"] != DBNull.Value
+                                ? reader["ContactName"].ToString()
+                                : string.Empty,
+
+                            ContactTitle = reader["ContactTitle"] != DBNull.Value
+                                ? reader["ContactTitle"].ToString()
+                                : string.Empty,
+
+                            Address = reader["Address"] != DBNull.Value
+                                ? reader["Address"].ToString()
+                                : string.Empty,
+
+                            City = reader["City"] != DBNull.Value
+                                ? reader["City"].ToString()
+                                : string.Empty,
+
+                            Region = reader["Region"] != DBNull.Value
+                                ? reader["Region"].ToString()
+                                : string.Empty,
+
+                            PostalCode = reader["PostalCode"] != DBNull.Value
+                                ? reader["PostalCode"].ToString()
+                                : string.Empty,
+
+                            Country = reader["Country"] != DBNull.Value
+                                ? reader["Country"].ToString()
+                                : string.Empty,
+
+                            Phone = reader["Phone"] != DBNull.Value
+                                ? reader["Phone"].ToString()
+                                : string.Empty,
+
+                            Fax = reader["Fax"] != DBNull.Value
+                                ? reader["Fax"].ToString()
+                                : string.Empty
+                        };
+
+                        proveedores.Add(proveedor);
+                    }
+                }
+            }
+
+            return proveedores;
         }
     }
 }

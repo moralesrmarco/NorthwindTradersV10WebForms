@@ -290,6 +290,15 @@
                                                     Directorio de clientes y proveedores por país
                                                 </a>
                                             </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/ProveedoresProductos/BuscarProveedoresProductos.aspx") %>">
+                                                    <i class="bi bi-box-seam me-2"></i>
+                                                    Consulta de productos por proveedor
+                                                </a>
+                                            </li>
+
                                         </ul>
                                     </li>
 
@@ -300,9 +309,9 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item"
-                                                   href="<%= ResolveUrl("~/Empleados/RptEmpleados.aspx") %>">
+                                                   href="<%= ResolveUrl("~/Proveedores/RptDirectorioProveedores.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Directorio de clientes
+                                                    Directorio de proveedores
                                                 </a>
                                             </li>
 
@@ -714,12 +723,6 @@
             pageRequestManager.add_beginRequest(function() {
                 overlay.style.display = "flex";
             });
-
-            // Ocultar overlay cuando termina la petición AJAX.
-            // pageRequestManager.add_endRequest(function() {
-            //     overlay.style.display = "none";
-            // });
-
 
             // Manejar la finalización de las solicitudes AJAX.
             pageRequestManager.add_endRequest(function (sender, args) {

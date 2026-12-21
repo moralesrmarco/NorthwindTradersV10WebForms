@@ -16,5 +16,6 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Eliminar(Proveedor proveedor);
         ResultadoOperacion Insertar(Proveedor proveedor);
         ResultadoOperacion Actualizar(Proveedor proveedor);
+        List<Proveedor> ObtenerProveedoresRpt();
     }
 }

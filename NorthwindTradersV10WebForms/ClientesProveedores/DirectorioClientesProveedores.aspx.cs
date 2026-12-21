@@ -1,5 +1,4 @@
-﻿
-using NorthwindTradersV10BLL;
+﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using NorthwindTradersV10WebForms.Controles;

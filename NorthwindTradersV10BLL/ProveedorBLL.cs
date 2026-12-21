@@ -78,6 +78,10 @@ namespace NorthwindTradersV10BLL
                 resultado.Mensaje = StringsCommons.Nfmmd;
             return resultado;
         }
+        public List<Proveedor> ObtenerProveedoresRpt()
+        {
+            return _proveedorDAL.ObtenerProveedoresRpt();
+        }
 
     }
 }
