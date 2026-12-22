@@ -139,6 +139,11 @@
     <Content Include="Account\AccessDenied.aspx" />
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
+    <Content Include="Categorias\Consultar.aspx" />
+    <Content Include="Categorias\Editar.aspx" />
+    <Content Include="Categorias\Eliminar.aspx" />
+    <Content Include="Categorias\GestionDeCategorias.aspx" />
+    <Content Include="Categorias\Insertar.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedores.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx" />
@@ -194,6 +199,8 @@
     <Content Include="Global.asax" />
     <Content Include="ProveedoresProductos\BuscarProveedoresProductos.aspx" />
     <Content Include="ProveedoresProductos\ProductosPorProveedor.aspx" />
+    <Content Include="ProveedoresProductos\RptProductosPorProveedor.aspx" />
+    <Content Include="ProveedoresProductos\RptProductosPorProveedorConDetalleProveedor.aspx" />
     <Content Include="Proveedores\Consultar.aspx" />
     <Content Include="Proveedores\Editar.aspx" />
     <Content Include="Proveedores\Eliminar.aspx" />
@@ -319,6 +326,41 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="CambiarPassword.ashx.cs">
       <DependentUpon>CambiarPassword.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Categorias\Consultar.aspx.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\Consultar.aspx.designer.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Categorias\Editar.aspx.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\Editar.aspx.designer.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Categorias\Eliminar.aspx.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\Eliminar.aspx.designer.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Categorias\GestionDeCategorias.aspx.cs">
+      <DependentUpon>GestionDeCategorias.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\GestionDeCategorias.aspx.designer.cs">
+      <DependentUpon>GestionDeCategorias.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Categorias\Insertar.aspx.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\Insertar.aspx.designer.cs">
+      <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
     <Compile Include="ClientesProveedores\DirectorioClientesProveedores.aspx.cs">
       <DependentUpon>DirectorioClientesProveedores.aspx</DependentUpon>
@@ -560,6 +602,20 @@
     <Compile Include="ProveedoresProductos\ProductosPorProveedor.aspx.designer.cs">
       <DependentUpon>ProductosPorProveedor.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ProveedoresProductos\RptProductosPorProveedor.aspx.cs">
+      <DependentUpon>RptProductosPorProveedor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProveedoresProductos\RptProductosPorProveedor.aspx.designer.cs">
+      <DependentUpon>RptProductosPorProveedor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProveedoresProductos\RptProductosPorProveedorConDetalleProveedor.aspx.cs">
+      <DependentUpon>RptProductosPorProveedorConDetalleProveedor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProveedoresProductos\RptProductosPorProveedorConDetalleProveedor.aspx.designer.cs">
+      <DependentUpon>RptProductosPorProveedorConDetalleProveedor.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Proveedores\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -657,14 +713,15 @@
       <Name>NorthwindTradersV10Entities</Name>
     </ProjectReference>
   </ItemGroup>
-
-
   <ItemGroup>
     <Content Include="Reportes\**\*.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-
+  <ItemGroup>
+    <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProdPorProvConDetProv.rdlc" />
+    <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProductosPorProveedor.rdlc" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

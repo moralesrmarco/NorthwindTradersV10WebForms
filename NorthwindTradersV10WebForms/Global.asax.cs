@@ -50,6 +50,9 @@ namespace NorthwindTradersV10WebForms
             container.RegisterType<IProveedoresProductosDAL, ProveedoresProductosDAL>();
             container.RegisterType<IProveedoresProductosBLL, ProveedoresProductosBLL>();
 
+            container.RegisterType<ICategoriaDAL, CategoriaDAL>();
+            container.RegisterType<ICategoriaBLL, CategoriaBLL>();
+
             container.RegisterType<ComboDataHelper>();
 
             Application["UnityContainer"] = container;

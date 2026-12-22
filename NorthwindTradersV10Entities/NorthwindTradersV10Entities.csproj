@@ -41,7 +41,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Categoria.cs" />
     <Compile Include="Cliente.cs" />
+    <Compile Include="DTOs\CategoriaPaginadoDto.cs" />
+    <Compile Include="DTOs\CategoriasBuscarDto.cs" />
     <Compile Include="DTOs\ClientePaginadoDto.cs" />
     <Compile Include="DTOs\ClienteProveedorDto.cs" />
     <Compile Include="DTOs\ClientesBuscarDto.cs" />
@@ -49,6 +52,7 @@
     <Compile Include="DTOs\ComboItemDto.cs" />
     <Compile Include="DTOs\EmpleadoPaginadoDto.cs" />
     <Compile Include="DTOs\EmpleadoRptDto.cs" />
+    <Compile Include="DTOs\ProductosPorProveedorConDetProvDto.cs" />
     <Compile Include="DTOs\ProductosPorProveedorDto.cs" />
     <Compile Include="DTOs\ProveedoresBuscarDto.cs" />
     <Compile Include="DTOs\ProveedorPaginadoDto.cs" />

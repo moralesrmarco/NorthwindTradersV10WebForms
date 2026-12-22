@@ -178,5 +178,18 @@ namespace NorthwindTradersV10WebForms.Helpers
                 }
             }
         }
+        public static string ObtenerImagenCategoria(byte[] imagen)
+        {
+            if (imagen == null || imagen.Length == 0)
+                return "~/images/Categorias.png";
+
+            string tipoImagen = ObtenerTipoImagen(imagen);
+
+            if (tipoImagen == null)
+                return "~/images/Categorias.png";
+
+            return "data:" + tipoImagen + ";base64," +
+                   Convert.ToBase64String(imagen);
+        }
     }
 }

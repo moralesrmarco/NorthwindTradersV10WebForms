@@ -1,6 +1,7 @@
 ﻿using NorthwindTradersV10DAL;
 using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -15,5 +16,14 @@ namespace NorthwindTradersV10BLL
         {
             return _proveedoresProductosDAL.ObtenerProductosPorProveedorId(supplierID);
         }
+        public List<ProductosPorProveedorDto> ObtenerProductosPorProveedorRpt()
+        {
+            return _proveedoresProductosDAL.ObtenerProductosPorProveedorRpt();
+        }
+        public List<ProductosPorProveedorConDetProvDto> ObtenerProductosPorProveedorConDetalleDelProveedorRpt()
+        {
+            return _proveedoresProductosDAL.ObtenerProductosPorProveedorConDetalleDelProveedorRpt();
+        }
+
     }
 }

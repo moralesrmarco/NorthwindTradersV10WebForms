@@ -6,5 +6,7 @@ namespace NorthwindTradersV10DAL
     public interface IProveedoresProductosDAL
     {
         List<ProductosPorProveedorDto> ObtenerProductosPorProveedorId(int supplierID);
+        List<ProductosPorProveedorDto> ObtenerProductosPorProveedorRpt();
+        List<ProductosPorProveedorConDetProvDto> ObtenerProductosPorProveedorConDetalleDelProveedorRpt();
     }
 }
