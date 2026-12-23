@@ -43,11 +43,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CategoriaDAL.cs" />
+    <Compile Include="CategoriasProductosDAL.cs" />
     <Compile Include="ClienteDAL.cs" />
     <Compile Include="ClientesProveedoresDAL.cs" />
     <Compile Include="EmpleadoDAL.cs" />
     <Compile Include="Helpers\ComboDataHelper.cs" />
     <Compile Include="ICategoriaDAL.cs" />
+    <Compile Include="ICategoriasProductosDAL.cs" />
     <Compile Include="IClienteDAL.cs" />
     <Compile Include="IClientesProveedoresDAL.cs" />
     <Compile Include="IEmpleadoDAL.cs" />

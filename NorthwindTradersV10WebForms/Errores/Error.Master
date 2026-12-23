@@ -18,8 +18,21 @@
     <form runat="server">
         <nav class="navbar navbar-expand-xxl navbar-light bg-white border-bottom shadow-sm mb-3">
             <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">
-                    Northwind Traders V10 Web Forms
+                <a class="navbar-brand d-flex align-items-center me-1"
+                   style="gap:4px;"
+                   runat="server"
+                   href="~/">
+
+                    <img src="~/images/LogoNorthwind.png"
+                         runat="server"
+                         alt="Northwind"
+                         style="height:40px; width:auto;" />
+
+                    <img src="~/images/NorthwindTradersV10.png"
+                         runat="server"
+                         alt="Northwind Traders V10 Web Forms"
+                         style="height:40px; width:auto;" />
+
                 </a>
             </div>
         </nav>

@@ -139,6 +139,8 @@
     <Content Include="Account\AccessDenied.aspx" />
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
+    <Content Include="CategoriasProductos\BuscarCategoriasProductos.aspx" />
+    <Content Include="CategoriasProductos\ProductosPorCategoria.aspx" />
     <Content Include="Categorias\Consultar.aspx" />
     <Content Include="Categorias\Editar.aspx" />
     <Content Include="Categorias\Eliminar.aspx" />
@@ -327,6 +329,20 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="CambiarPassword.ashx.cs">
       <DependentUpon>CambiarPassword.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="CategoriasProductos\BuscarCategoriasProductos.aspx.cs">
+      <DependentUpon>BuscarCategoriasProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategoriasProductos\BuscarCategoriasProductos.aspx.designer.cs">
+      <DependentUpon>BuscarCategoriasProductos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CategoriasProductos\ProductosPorCategoria.aspx.cs">
+      <DependentUpon>ProductosPorCategoria.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategoriasProductos\ProductosPorCategoria.aspx.designer.cs">
+      <DependentUpon>ProductosPorCategoria.aspx</DependentUpon>
     </Compile>
     <Compile Include="Categorias\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>

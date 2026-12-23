@@ -44,10 +44,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CategoriaBLL.cs" />
+    <Compile Include="CategoriasProductosBLL.cs" />
     <Compile Include="ClienteBLL.cs" />
     <Compile Include="ClientesProveedoresBLL.cs" />
     <Compile Include="EmpleadoBLL.cs" />
     <Compile Include="ICategoriaBLL.cs" />
+    <Compile Include="ICategoriasProductosBLL.cs" />
     <Compile Include="IClienteBLL.cs" />
     <Compile Include="IClientesProveedoresBLL.cs" />
     <Compile Include="IEmpleadoBLL.cs" />

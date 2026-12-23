@@ -84,7 +84,7 @@
                     <img src="~/images/NorthwindTradersV10.png"
                          runat="server"
                          alt="Northwind Traders V10 Web Forms"
-                         style="height:30px; width:auto;" />
+                         style="height:35px; width:auto;" />
 
                 </a>
                 <button class="navbar-toggler"
@@ -410,33 +410,17 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item"
-                                                   href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedores.aspx") %>">
-                                                    <i class="bi bi-list-ul me-2"></i>
-                                                    Directorio de clientes y proveedores
+                                                   href="<%= ResolveUrl("~/CategoriasProductos/BuscarCategoriasProductos.aspx") %>">
+                                                    <i class="bi bi-boxes me-2"></i>
+                                                    Consulta de productos por categoría
                                                 </a>
                                             </li>
 
                                             <li>
                                                 <a class="dropdown-item" 
                                                     href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedoresPorCiudad.aspx") %>">
-                                                    <i class="bi bi-geo-alt-fill me-2"></i>
-                                                    Directorio de clientes y proveedores por ciudad
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedoresPorPais.aspx") %>">
-                                                    <i class="bi bi-globe-americas me-2"></i>
-                                                    Directorio de clientes y proveedores por país
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ProveedoresProductos/BuscarProveedoresProductos.aspx") %>">
-                                                    <i class="bi bi-box-seam me-2"></i>
-                                                    Consulta de productos por proveedor
+                                                    <i class="bi bi-list-ul me-2"></i>
+                                                    Listado de categorías con productos
                                                 </a>
                                             </li>
 
@@ -452,7 +436,7 @@
                                                 <a class="dropdown-item"
                                                    href="<%= ResolveUrl("~/Proveedores/RptDirectorioProveedores.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Directorio de proveedores
+                                                    Reporte de categorías
                                                 </a>
                                             </li>
 
@@ -460,39 +444,7 @@
                                                 <a class="dropdown-item" 
                                                     href="<%= ResolveUrl("~/ClientesProveedores/RptDirectorioClientesProveedores.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Directorio de clientes y proveedores
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ClientesProveedores/RptDirectorioClientesProveedoresPorCiudad.aspx") %>">
-                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Directorio de clientes y proveedores por ciudad
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ClientesProveedores/RptDirectorioClientesProveedoresPorPais.aspx") %>">
-                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Directorio de clientes y proveedores por país
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ProveedoresProductos/RptProductosPorProveedor.aspx") %>">
-                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Productos por proveedor
-                                                </a>
-                                            </li>
-
-                                            <li>
-                                                <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ProveedoresProductos/RptProductosPorProveedorConDetalleProveedor.aspx") %>">
-                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Productos por proveedor con detalle del proveedor
+                                                    Reporte de categorías con productos
                                                 </a>
                                             </li>
 

@@ -290,3 +290,8 @@ label.label-sin-estilo {
     .filtros-ciudad .opcion-filtro label {
         margin: 0;
     }
+
+#navbarPrincipal .nav-link {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+}
