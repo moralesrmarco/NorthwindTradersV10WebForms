@@ -45,6 +45,7 @@
     <Compile Include="Cliente.cs" />
     <Compile Include="DTOs\CategoriaPaginadoDto.cs" />
     <Compile Include="DTOs\CategoriasBuscarDto.cs" />
+    <Compile Include="DTOs\CategoriasConProductosDto.cs" />
     <Compile Include="DTOs\ClientePaginadoDto.cs" />
     <Compile Include="DTOs\ClienteProveedorDto.cs" />
     <Compile Include="DTOs\ClientesBuscarDto.cs" />

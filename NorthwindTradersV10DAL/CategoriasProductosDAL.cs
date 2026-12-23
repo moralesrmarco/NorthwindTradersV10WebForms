@@ -1,5 +1,6 @@
 ﻿using NorthwindTradersV10DAL.Infrastructure;
 using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -76,6 +77,71 @@ namespace NorthwindTradersV10DAL
             }
 
             return productos;
+        }
+        public List<CategoriasConProductosDto> ObtenerCategoriasConProductosRpt()
+        {
+            var categoriasConProductos = new List<CategoriasConProductosDto>();
+
+            using (var conn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand(
+                "SELECT * FROM VwCategoriasConProductos ORDER BY CategoryName, ProductName",
+                conn))
+            {
+                cmd.CommandType = CommandType.Text;
+
+                conn.Open();
+
+                using (var dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        categoriasConProductos.Add(new CategoriasConProductosDto
+                        {
+                            CategoryName = dr["CategoryName"] != DBNull.Value
+                                ? dr["CategoryName"].ToString()
+                                : null,
+
+                            CompanyName = dr["CompanyName"] != DBNull.Value
+                                ? dr["CompanyName"].ToString()
+                                : null,
+
+                            ProductID = dr["ProductID"] != DBNull.Value
+                                ? Convert.ToInt32(dr["ProductID"])
+                                : (int?)null,
+
+                            ProductName = dr["ProductName"] != DBNull.Value
+                                ? dr["ProductName"].ToString()
+                                : null,
+
+                            QuantityPerUnit = dr["QuantityPerUnit"] != DBNull.Value
+                                ? dr["QuantityPerUnit"].ToString()
+                                : null,
+
+                            UnitPrice = dr["UnitPrice"] != DBNull.Value
+                                ? Convert.ToDecimal(dr["UnitPrice"])
+                                : (decimal?)null,
+
+                            UnitsInStock = dr["UnitsInStock"] != DBNull.Value
+                                ? Convert.ToInt16(dr["UnitsInStock"])
+                                : (short?)null,
+
+                            UnitsOnOrder = dr["UnitsOnOrder"] != DBNull.Value
+                                ? Convert.ToInt16(dr["UnitsOnOrder"])
+                                : (short?)null,
+
+                            ReorderLevel = dr["ReorderLevel"] != DBNull.Value
+                                ? Convert.ToInt16(dr["ReorderLevel"])
+                                : (short?)null,
+
+                            Discontinued = dr["Discontinued"] != DBNull.Value
+                                ? Convert.ToBoolean(dr["Discontinued"])
+                                : false
+                        });
+                    }
+                }
+            }
+
+            return categoriasConProductos;
         }
     }
 }

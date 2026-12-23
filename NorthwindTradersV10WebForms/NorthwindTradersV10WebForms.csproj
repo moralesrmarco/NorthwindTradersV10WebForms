@@ -140,6 +140,7 @@
     <Content Include="Administracion\AdministracionPermisos.aspx" />
     <Content Include="Administracion\AdministracionUsuarios.aspx" />
     <Content Include="CategoriasProductos\BuscarCategoriasProductos.aspx" />
+    <Content Include="CategoriasProductos\ListadoCategoriasConProductos.aspx" />
     <Content Include="CategoriasProductos\ProductosPorCategoria.aspx" />
     <Content Include="Categorias\Consultar.aspx" />
     <Content Include="Categorias\Editar.aspx" />
@@ -336,6 +337,13 @@
     </Compile>
     <Compile Include="CategoriasProductos\BuscarCategoriasProductos.aspx.designer.cs">
       <DependentUpon>BuscarCategoriasProductos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CategoriasProductos\ListadoCategoriasConProductos.aspx.cs">
+      <DependentUpon>ListadoCategoriasConProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategoriasProductos\ListadoCategoriasConProductos.aspx.designer.cs">
+      <DependentUpon>ListadoCategoriasConProductos.aspx</DependentUpon>
     </Compile>
     <Compile Include="CategoriasProductos\ProductosPorCategoria.aspx.cs">
       <DependentUpon>ProductosPorCategoria.aspx</DependentUpon>

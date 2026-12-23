@@ -418,7 +418,7 @@
 
                                             <li>
                                                 <a class="dropdown-item" 
-                                                    href="<%= ResolveUrl("~/ClientesProveedores/DirectorioClientesProveedoresPorCiudad.aspx") %>">
+                                                    href="<%= ResolveUrl("~/CategoriasProductos/ListadoCategoriasConProductos.aspx") %>">
                                                     <i class="bi bi-list-ul me-2"></i>
                                                     Listado de categorías con productos
                                                 </a>
