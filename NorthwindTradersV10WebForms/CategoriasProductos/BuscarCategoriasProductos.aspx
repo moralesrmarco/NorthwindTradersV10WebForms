@@ -212,7 +212,7 @@
                                         <asp:Image
                                             ID="imgCategoria"
                                             runat="server"
-                                            ImageUrl='<%# NorthwindTradersV10WebForms.Helpers.ImagenHelper.ObtenerImagenCategoria((byte[])Eval("Picture")) %>'
+                                            ImageUrl='<%# NorthwindTradersV10Common.ImagenHelper.ObtenerImagenCategoria((byte[])Eval("Picture")) %>'
                                             CssClass="rounded"
                                             AlternateText="Imagen de la categoría"
                                             Style="max-width:60px; max-height:60px; width:auto; height:auto;" />

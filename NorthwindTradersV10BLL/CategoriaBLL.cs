@@ -2,6 +2,7 @@
 using NorthwindTradersV10DAL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
 {
@@ -68,6 +69,20 @@ namespace NorthwindTradersV10BLL
             else
                 resultado.Mensaje = StringsCommons.Nfmmd;
             return resultado;
+        }
+        public List<Categoria> ObtenerCategoriasRpt()
+        {
+            var categorias = _categoriaDAL.ObtenerCategoriasRpt();
+
+            foreach (var categoria in categorias)
+            {
+                categoria.Picture =
+                    ImagenHelper.ConvertirImagenParaReporte(
+                        categoria.Picture,
+                        categoria.CategoryID);
+            }
+
+            return categorias;
         }
     }
 }

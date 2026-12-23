@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -194,6 +195,46 @@ namespace NorthwindTradersV10DAL
                 numRegs = (int)returnParameter.Value;
             }
             return numRegs;
+        }
+        public List<Categoria> ObtenerCategoriasRpt()
+        {
+            var categorias = new List<Categoria>();
+
+            using (var conn = _connectionFactory.CreateConnection())
+            using (var cmd = new SqlCommand("SpCategoriaObtener", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@top100", SqlDbType.Bit).Value = true;
+
+                conn.Open();
+
+                using (var dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        categorias.Add(new Categoria
+                        {
+                            CategoryID = dr["CategoryID"] != DBNull.Value
+                                ? Convert.ToInt32(dr["CategoryID"])
+                                : 0,
+
+                            CategoryName = dr["CategoryName"] != DBNull.Value
+                                ? dr["CategoryName"].ToString()
+                                : null,
+
+                            Description = dr["Description"] != DBNull.Value
+                                ? dr["Description"].ToString()
+                                : null,
+
+                            Picture = dr["Picture"] != DBNull.Value
+                                ? (byte[])dr["Picture"]
+                                : null
+                        });
+                    }
+                }
+            }
+
+            return categorias;
         }
     }
 }

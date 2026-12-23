@@ -38,61 +38,6 @@ namespace NorthwindTradersV10WebForms.Helpers
                 GenerarReporte();
         }
 
-        //private bool ValidarAcceso()
-        //{
-        //    // Comprobar autenticación.
-        //    if (Context.User == null ||
-        //        Context.User.Identity == null ||
-        //        !Context.User.Identity.IsAuthenticated)
-        //    {
-        //        FormsAuthentication.RedirectToLoginPage();
-        //        return false;
-        //    }
-
-        //    // Recuperar la identidad de Forms Authentication.
-        //    FormsIdentity identidad =
-        //        Context.User.Identity as FormsIdentity;
-
-        //    if (identidad == null || identidad.Ticket == null)
-        //    {
-        //        FormsAuthentication.RedirectToLoginPage();
-        //        return false;
-        //    }
-
-        //    // Recuperar los permisos del ticket.
-        //    string userData = identidad.Ticket.UserData;
-
-        //    if (string.IsNullOrWhiteSpace(userData))
-        //    {
-        //        DenegarAcceso();
-        //        return false;
-        //    }
-
-        //    string[] datos = userData.Split('|');
-
-        //    if (datos.Length < 3 ||
-        //        string.IsNullOrWhiteSpace(datos[2]))
-        //    {
-        //        DenegarAcceso();
-        //        return false;
-        //    }
-
-        //    // Comprobar el permiso requerido.
-        //    string[] permisos = datos[2].Split(',');
-
-        //    foreach (string permiso in permisos)
-        //    {
-        //        if (int.TryParse(permiso, out int permisoId) &&
-        //            permisoId == PermisoRequerido)
-        //        {
-        //            return true;
-        //        }
-        //    }
-
-        //    DenegarAcceso();
-        //    return false;
-        //}
-
         private bool ValidarAcceso()
         {
             // Comprobar autenticación.

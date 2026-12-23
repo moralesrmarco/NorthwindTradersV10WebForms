@@ -1,6 +1,7 @@
 ﻿using NorthwindTradersV10Common;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
 {
@@ -14,5 +15,6 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Eliminar(Categoria categoria);
         ResultadoOperacion Insertar(Categoria categoria);
         ResultadoOperacion Actualizar(Categoria categoria);
+        List<Categoria> ObtenerCategoriasRpt();
     }
 }

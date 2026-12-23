@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 
-namespace NorthwindTradersV10WebForms.Helpers
+namespace NorthwindTradersV10Common
 {
     public static class ImagenHelper
     {
@@ -190,6 +190,51 @@ namespace NorthwindTradersV10WebForms.Helpers
 
             return "data:" + tipoImagen + ";base64," +
                    Convert.ToBase64String(imagen);
+        }
+        public static byte[] ConvertirImagenParaReporte(
+            byte[] imagen,
+            int categoriaId)
+        {
+            if (imagen == null || imagen.Length == 0)
+                return imagen;
+
+            // Retirar el encabezado OLE de los BMP originales
+            // de Northwind cuando corresponda.
+            if (categoriaId >= 1 && categoriaId <= 8)
+                imagen = QuitarEncabezadoBmp(imagen);
+
+            // Identificar el formato después de retirar el encabezado.
+            string tipoImagen = ObtenerTipoImagen(imagen);
+
+            // Convertir WebP a PNG.
+            if (tipoImagen == "image/webp")
+                imagen = ConvertirWebpAPng(imagen);
+
+            return imagen;
+        }
+        private static byte[] QuitarEncabezadoBmp(byte[] imagen)
+        {
+            const int encabezadoBmp = 78;
+
+            if (imagen == null ||
+                imagen.Length <= encabezadoBmp + 1)
+                return imagen;
+
+            if (imagen[encabezadoBmp] != 0x42 ||
+                imagen[encabezadoBmp + 1] != 0x4D)
+                return imagen;
+
+            byte[] resultado =
+                new byte[imagen.Length - encabezadoBmp];
+
+            Buffer.BlockCopy(
+                imagen,
+                encabezadoBmp,
+                resultado,
+                0,
+                resultado.Length);
+
+            return resultado;
         }
     }
 }

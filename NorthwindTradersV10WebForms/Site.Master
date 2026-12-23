@@ -434,7 +434,7 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item"
-                                                   href="<%= ResolveUrl("~/Proveedores/RptDirectorioProveedores.aspx") %>">
+                                                   href="<%= ResolveUrl("~/Categorias/RptCategorias.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Reporte de categorías
                                                 </a>

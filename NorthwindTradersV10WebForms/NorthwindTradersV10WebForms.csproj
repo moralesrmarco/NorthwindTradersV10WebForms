@@ -44,12 +44,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Magick.NET-Q8-AnyCPU, Version=15.1.0.0, Culture=neutral, PublicKeyToken=2004825badfa91ec, processorArchitecture=MSIL">
-      <HintPath>..\packages\Magick.NET-Q8-AnyCPU.15.1.2\lib\netstandard20\Magick.NET-Q8-AnyCPU.dll</HintPath>
-    </Reference>
-    <Reference Include="Magick.NET.Core, Version=15.1.0.0, Culture=neutral, PublicKeyToken=2004825badfa91ec, processorArchitecture=MSIL">
-      <HintPath>..\packages\Magick.NET.Core.15.1.2\lib\netstandard20\Magick.NET.Core.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
@@ -147,6 +141,7 @@
     <Content Include="Categorias\Eliminar.aspx" />
     <Content Include="Categorias\GestionDeCategorias.aspx" />
     <Content Include="Categorias\Insertar.aspx" />
+    <Content Include="Categorias\RptCategorias.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedores.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorCiudad.aspx" />
     <Content Include="ClientesProveedores\DirectorioClientesProveedoresPorPais.aspx" />
@@ -387,6 +382,13 @@
     <Compile Include="Categorias\Insertar.aspx.designer.cs">
       <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Categorias\RptCategorias.aspx.cs">
+      <DependentUpon>RptCategorias.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categorias\RptCategorias.aspx.designer.cs">
+      <DependentUpon>RptCategorias.aspx</DependentUpon>
+    </Compile>
     <Compile Include="ClientesProveedores\DirectorioClientesProveedores.aspx.cs">
       <DependentUpon>DirectorioClientesProveedores.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -579,7 +581,6 @@
     <Compile Include="Helpers\ConfiguracionPaginacion.cs" />
     <Compile Include="Helpers\EstadoBusquedaHelper.cs" />
     <Compile Include="Helpers\GeneradorReportesHelper.cs" />
-    <Compile Include="Helpers\ImagenHelper.cs" />
     <Compile Include="Helpers\ManejadorErrores.cs" />
     <Compile Include="Helpers\NavegacionHelper.cs" />
     <Compile Include="Helpers\PaginaBase.cs">
@@ -744,6 +745,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reportes\Categorias\RptCategorias.rdlc" />
     <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProdPorProvConDetProv.rdlc" />
     <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProductosPorProveedor.rdlc" />
   </ItemGroup>
@@ -784,7 +786,5 @@
       <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
-    <Error Condition="!Exists('..\packages\Magick.NET-Q8-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q8-AnyCPU.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Magick.NET-Q8-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q8-AnyCPU.targets'))" />
   </Target>
-  <Import Project="..\packages\Magick.NET-Q8-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q8-AnyCPU.targets" Condition="Exists('..\packages\Magick.NET-Q8-AnyCPU.15.1.2\build\netstandard20\Magick.NET-Q8-AnyCPU.targets')" />
 </Project>
