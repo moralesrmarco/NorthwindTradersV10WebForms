@@ -194,6 +194,7 @@
     <Content Include="images\LogoNorthwindGde.png" />
     <Content Include="images\NorthwindTradersAccesoDenegado.png" />
     <Content Include="images\NorthwindTradersBienvenido.png" />
+    <Content Include="images\NorthwindTradersV10.png" />
     <Content Include="Inicio.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />

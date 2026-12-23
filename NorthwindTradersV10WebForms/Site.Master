@@ -71,8 +71,21 @@
 
         <nav class="navbar navbar-expand-xxl navbar-light bg-white border-bottom shadow-sm mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" runat="server" href="~/">
-                    Northwind Traders V10 Web Forms
+                <a class="navbar-brand d-flex align-items-center me-1"
+                   style="gap:2px;"
+                   runat="server"
+                   href="~/">
+
+                    <img src="~/images/LogoNorthwind.png"
+                         runat="server"
+                         alt="Northwind"
+                         style="height:30px; width:auto;" />
+
+                    <img src="~/images/NorthwindTradersV10.png"
+                         runat="server"
+                         alt="Northwind Traders V10 Web Forms"
+                         style="height:30px; width:auto;" />
+
                 </a>
                 <button class="navbar-toggler"
                         type="button"
@@ -498,13 +511,20 @@
                         <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Productos))
                                { %>
-                                <a class="nav-link text-dark" href="#">
+                                <a class="nav-link dropdown-toggle text-dark"
+                                    href="#"
+                                    id="productosDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <i class="bi bi-boxes"></i>
                                     Productos
                                 </a>
                             <% }
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
+                                    <i class="bi bi-boxes"></i>
                                     Productos
                                 </span>
                             <% } %>
@@ -512,13 +532,20 @@
                         <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Ventas))
                                { %>
-                                <a class="nav-link text-dark" href="#">
+                                <a class="nav-link dropdown-toggle text-dark"
+                                    href="#"
+                                    id="ventasDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <i class="bi bi-cart4"></i>
                                     Ventas
                                 </a>
                             <% }
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
+                                    <i class="bi bi-cart4"></i>
                                     Ventas
                                 </span>
                             <% } %>
@@ -527,13 +554,22 @@
                         <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.Graficas))
                                { %>
-                                <a class="nav-link text-dark" href="#">
+
+                                <a class="nav-link dropdown-toggle text-dark"
+                                    href="#"
+                                    id="graficasDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <i class="bi bi-bar-chart-line"></i>
                                     Gráficas
                                 </a>
+                                
                             <% }
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
+                                    <i class="bi bi-bar-chart-line"></i>
                                     Gráficas
                                 </span>
                             <% } %>
@@ -542,13 +578,22 @@
                         <li class="nav-item dropdown">
                             <% if (TienePermiso(Permisos.TableroAltaDireccion) || TienePermiso(Permisos.TableroVendedores))
                                { %>
-                                <a class="nav-link text-dark" href="#">
+
+                                <a class="nav-link dropdown-toggle text-dark"
+                                    href="#"
+                                    id="tablerosDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <i class="bi bi-graph-up"></i>
                                     Tableros
                                 </a>
+
                             <% }
                                else
                                { %>
                                 <span class="nav-link text-dark menu-deshabilitado">
+                                    <i class="bi bi-graph-up"></i>
                                     Tableros
                                 </span>
                             <% } %>
