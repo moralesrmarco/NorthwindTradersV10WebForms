@@ -136,6 +136,7 @@
     <Content Include="CategoriasProductos\BuscarCategoriasProductos.aspx" />
     <Content Include="CategoriasProductos\ListadoCategoriasConProductos.aspx" />
     <Content Include="CategoriasProductos\ProductosPorCategoria.aspx" />
+    <Content Include="CategoriasProductos\RptCategoriasConProductos.aspx" />
     <Content Include="Categorias\Consultar.aspx" />
     <Content Include="Categorias\Editar.aspx" />
     <Content Include="Categorias\Eliminar.aspx" />
@@ -346,6 +347,13 @@
     </Compile>
     <Compile Include="CategoriasProductos\ProductosPorCategoria.aspx.designer.cs">
       <DependentUpon>ProductosPorCategoria.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CategoriasProductos\RptCategoriasConProductos.aspx.cs">
+      <DependentUpon>RptCategoriasConProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategoriasProductos\RptCategoriasConProductos.aspx.designer.cs">
+      <DependentUpon>RptCategoriasConProductos.aspx</DependentUpon>
     </Compile>
     <Compile Include="Categorias\Consultar.aspx.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
@@ -745,6 +753,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reportes\CategoriasProductos\RptCategoriasConProductos.rdlc" />
     <EmbeddedResource Include="Reportes\Categorias\RptCategorias.rdlc" />
     <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProdPorProvConDetProv.rdlc" />
     <EmbeddedResource Include="Reportes\ProveedoresProductos\RptProductosPorProveedor.rdlc" />
