@@ -16,5 +16,7 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Insertar(Categoria categoria);
         ResultadoOperacion Actualizar(Categoria categoria);
         List<Categoria> ObtenerCategoriasRpt();
+        List<ComboItemDto> ObtenerCategoriasCbo();
+        List<ComboItemDto> ObtenerCategoriasSinSeleccioneCbo();
     }
 }

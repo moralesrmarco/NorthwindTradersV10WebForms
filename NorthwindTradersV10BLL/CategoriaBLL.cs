@@ -1,5 +1,6 @@
 ﻿using NorthwindTradersV10Common;
 using NorthwindTradersV10DAL;
+using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
@@ -9,9 +10,11 @@ namespace NorthwindTradersV10BLL
     public class CategoriaBLL : ICategoriaBLL
     {
         private readonly ICategoriaDAL _categoriaDAL;
-        public CategoriaBLL(ICategoriaDAL categoriaDAL)
+        private readonly ComboDataHelper _comboDataHelper;
+        public CategoriaBLL(ICategoriaDAL categoriaDAL, ComboDataHelper comboDataHelper)
         {
             _categoriaDAL = categoriaDAL;
+            _comboDataHelper = comboDataHelper;
         }
         public CategoriaPaginadoDto ObtenerCategoriasPaginadosConBusqueda(
             int pageIndex,
@@ -83,6 +86,16 @@ namespace NorthwindTradersV10BLL
             }
 
             return categorias;
+        }
+        public List<ComboItemDto> ObtenerCategoriasCbo()
+        {
+            return _comboDataHelper.LlenarCbo("SpCategoriaObtenerCbo");
+        }
+        public List<ComboItemDto> ObtenerCategoriasSinSeleccioneCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpCategoriaObtenerCbo",
+                false);
         }
     }
 }

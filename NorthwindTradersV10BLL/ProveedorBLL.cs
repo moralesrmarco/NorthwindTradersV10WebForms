@@ -4,7 +4,6 @@ using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
-using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -82,6 +81,15 @@ namespace NorthwindTradersV10BLL
         {
             return _proveedorDAL.ObtenerProveedoresRpt();
         }
-
+        public List<ComboItemDto> ObtenerProveedoresCbo()
+        {
+            return _comboDataHelper.LlenarCbo("SpProveedorObtenerCbo");
+        }
+        public List<ComboItemDto> ObtenerProveedoresSinSeleccioneCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpProveedorObtenerCbo",
+                false);
+        }
     }
 }

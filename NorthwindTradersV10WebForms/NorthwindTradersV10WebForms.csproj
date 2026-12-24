@@ -197,6 +197,7 @@
     <Content Include="Inicio.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
+    <Content Include="Productos\GestionDeProductos.aspx" />
     <Content Include="ProveedoresProductos\BuscarProveedoresProductos.aspx" />
     <Content Include="ProveedoresProductos\ProductosPorProveedor.aspx" />
     <Content Include="ProveedoresProductos\RptProductosPorProveedor.aspx" />
@@ -241,6 +242,7 @@
     <Content Include="Errores\Error.Master" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\cambiar-contrasena.js" />
+    <Content Include="Scripts\control-busqueda-productos.js" />
     <Content Include="Scripts\control-busqueda.js" />
     <Content Include="Scripts\control-paises.js" />
     <Content Include="Scripts\control-sesion.js" />
@@ -621,6 +623,13 @@
       <DependentUpon>MantenerSesion.ashx</DependentUpon>
     </Compile>
     <Compile Include="Models\CambiarPasswordInput.cs" />
+    <Compile Include="Productos\GestionDeProductos.aspx.cs">
+      <DependentUpon>GestionDeProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\GestionDeProductos.aspx.designer.cs">
+      <DependentUpon>GestionDeProductos.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ProveedoresProductos\BuscarProveedoresProductos.aspx.cs">
       <DependentUpon>BuscarProveedoresProductos.aspx</DependentUpon>

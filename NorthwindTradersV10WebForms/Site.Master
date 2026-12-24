@@ -472,6 +472,64 @@
                                     <i class="bi bi-boxes"></i>
                                     Productos
                                 </a>
+
+                                <ul class="dropdown-menu" aria-labelledby="productosDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="<%= ResolveUrl("~/Productos/GestionDeProductos.aspx") %>">
+                                            <i class="bi bi-boxes"></i> Gestión de productos
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">
+                                            <i class="bi bi-display me-2"></i> Consultas
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/CategoriasProductos/BuscarCategoriasProductos.aspx") %>">
+                                                    <i class="bi bi-boxes me-2"></i>
+                                                    Consulta de productos por categoría
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/CategoriasProductos/ListadoCategoriasConProductos.aspx") %>">
+                                                    <i class="bi bi-list-ul me-2"></i>
+                                                    Listado de categorías con productos
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="#">
+                                            <i class="bi bi-printer me-2"></i> Reportes
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/Categorias/RptCategorias.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de categorías
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a class="dropdown-item" 
+                                                    href="<%= ResolveUrl("~/CategoriasProductos/RptCategoriasConProductos.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Reporte de categorías con productos
+                                                </a>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                </ul>
+
                             <% }
                                else
                                { %>

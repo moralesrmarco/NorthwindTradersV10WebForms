@@ -17,5 +17,7 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Insertar(Proveedor proveedor);
         ResultadoOperacion Actualizar(Proveedor proveedor);
         List<Proveedor> ObtenerProveedoresRpt();
+        List<ComboItemDto> ObtenerProveedoresCbo();
+        List<ComboItemDto> ObtenerProveedoresSinSeleccioneCbo();
     }
 }

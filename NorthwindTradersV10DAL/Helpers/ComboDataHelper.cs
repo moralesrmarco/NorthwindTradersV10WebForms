@@ -14,25 +14,42 @@ namespace NorthwindTradersV10DAL.Helpers
         {
             _connectionFactory = connectionFactory;
         }
-        public List<ComboItemDto> LlenarCbo(string storedProcedure, params SqlParameter[] parameters)
+
+        public List<ComboItemDto> LlenarCbo(
+            string storedProcedure,
+            params SqlParameter[] parameters)
+        {
+            return LlenarCbo(storedProcedure, true, parameters);
+        }
+        public List<ComboItemDto> LlenarCbo(
+            string storedProcedure,
+            bool agregarSeleccione,
+            params SqlParameter[] parameters)
         {
             var items = new List<ComboItemDto>();
             var dtTemp = new DataTable();
+
             using (var cn = _connectionFactory.CreateConnection())
             using (var cmd = new SqlCommand(storedProcedure, cn))
             using (var da = new SqlDataAdapter(cmd))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
+
                 if (parameters != null && parameters.Length > 0)
                     cmd.Parameters.AddRange(parameters);
+
                 da.Fill(dtTemp);
             }
-            // Insertar fila "Seleccione" al inicio
-            items.Add(new ComboItemDto
+
+            if (agregarSeleccione)
             {
-                Value = String.Empty,
-                Text = "»--- Seleccione ---«"
-            });
+                items.Add(new ComboItemDto
+                {
+                    Value = String.Empty,
+                    Text = "»--- Seleccione ---«"
+                });
+            }
+
             if (storedProcedure == "SpEmpleadoObtenerEmpleadosCbo")
             {
                 items.Add(new ComboItemDto
@@ -42,7 +59,6 @@ namespace NorthwindTradersV10DAL.Helpers
                 });
             }
 
-            // Tomamos la primera y segunda columna sin importar el nombre
             foreach (DataRow row in dtTemp.Rows)
             {
                 items.Add(new ComboItemDto
@@ -51,6 +67,7 @@ namespace NorthwindTradersV10DAL.Helpers
                     Text = row[1]?.ToString() ?? string.Empty
                 });
             }
+
             return items;
         }
     }
