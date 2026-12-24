@@ -31,7 +31,7 @@
 
                     <table class="table table-striped">
 
-                        <thead class="encabezado-tabla">
+                        <thead class="encabezado-tablas2">
                             <tr>
                                 <th>Categoría</th>
                                 <th class="text-center">Producto</th>

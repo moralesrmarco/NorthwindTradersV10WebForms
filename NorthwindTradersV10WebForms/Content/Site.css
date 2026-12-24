@@ -161,6 +161,11 @@ label {
     align-items: center;
 }
 
+.encabezado-tablas2 {
+    background-color: #3BB8DB;
+    color: white;
+}
+
 label.label-sin-estilo {
     background-color: transparent;
     padding: 0;
