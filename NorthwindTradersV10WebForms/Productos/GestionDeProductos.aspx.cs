@@ -143,12 +143,6 @@ namespace NorthwindTradersV10WebForms.Productos
             divMensajeBusqueda.Visible = false;
         }
 
-        private void MostrarMensajeBusqueda(string mensaje)
-        {
-            litMensajeBusqueda.Text = Server.HtmlEncode(mensaje);
-            divMensajeBusqueda.Visible = true;
-        }
-
         protected void gvProductos_RowCommand(
             object sender,
             GridViewCommandEventArgs e)
