@@ -1,4 +1,6 @@
-﻿using NorthwindTradersV10Entities.DTOs;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10Entities;
+using NorthwindTradersV10Entities.DTOs;
 
 namespace NorthwindTradersV10BLL
 {
@@ -8,5 +10,7 @@ namespace NorthwindTradersV10BLL
             int pageIndex,
             int pageSize,
             ProductosBuscarDto filtro);
+        Producto ObtenerProductoPorId(int id);
+        ResultadoOperacion Eliminar(Producto producto);
     }
 }

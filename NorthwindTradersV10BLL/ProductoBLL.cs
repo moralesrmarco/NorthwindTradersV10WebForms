@@ -1,7 +1,8 @@
-﻿using NorthwindTradersV10DAL;
+﻿using NorthwindTradersV10Common;
+using NorthwindTradersV10DAL;
 using NorthwindTradersV10DAL.Helpers;
+using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
-using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -22,6 +23,26 @@ namespace NorthwindTradersV10BLL
                 pageSize,
                 filtro);
         }
-
+        public Producto ObtenerProductoPorId(int id)
+        {
+            return _productoDAL.ObtenerProductoPorId(id);
+        }
+        public ResultadoOperacion Eliminar(Producto producto)
+        {
+            var resultado = new ResultadoOperacion();
+            int numRegs = _productoDAL.Eliminar(producto);
+            resultado.Codigo = numRegs;
+            if (numRegs > 0)
+                resultado.Exito = true;
+            else if (numRegs == -1)
+                resultado.Mensaje = StringsCommons.Nfefe;
+            else if (numRegs == -2)
+                resultado.Mensaje = StringsCommons.Nfefm;
+            else if (numRegs == -3)
+                resultado.Mensaje = StringsCommons.Nferr;
+            else
+                resultado.Mensaje = StringsCommons.Nfemd;
+            return resultado;
+        }
     }
 }

@@ -197,6 +197,8 @@
     <Content Include="Inicio.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
+    <Content Include="Productos\Consultar.aspx" />
+    <Content Include="Productos\Eliminar.aspx" />
     <Content Include="Productos\GestionDeProductos.aspx" />
     <Content Include="ProveedoresProductos\BuscarProveedoresProductos.aspx" />
     <Content Include="ProveedoresProductos\ProductosPorProveedor.aspx" />
@@ -623,6 +625,20 @@
       <DependentUpon>MantenerSesion.ashx</DependentUpon>
     </Compile>
     <Compile Include="Models\CambiarPasswordInput.cs" />
+    <Compile Include="Productos\Consultar.aspx.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\Consultar.aspx.designer.cs">
+      <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Eliminar.aspx.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\Eliminar.aspx.designer.cs">
+      <DependentUpon>Eliminar.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Productos\GestionDeProductos.aspx.cs">
       <DependentUpon>GestionDeProductos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
