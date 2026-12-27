@@ -3,6 +3,7 @@ using NorthwindTradersV10DAL;
 using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -44,5 +45,17 @@ namespace NorthwindTradersV10BLL
                 resultado.Mensaje = StringsCommons.Nfemd;
             return resultado;
         }
+        public ResultadoOperacion Insertar(Producto producto)
+        {
+            var resultado = new ResultadoOperacion();
+            int numRegs = _productoDAL.Insertar(producto);
+            resultado.Codigo = numRegs;
+            if (numRegs > 0)
+                resultado.Exito = true;
+            else
+                resultado.Mensaje = StringsCommons.Nfrs;
+            return resultado;
+        }
+
     }
 }

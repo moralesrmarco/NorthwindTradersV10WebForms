@@ -165,7 +165,7 @@
                 <%-- Encabezado del listado --%>
 
                 <h4 class="mb-0 encabezado-tablas">
-                    <i class="bi bi-box-seam me-2"></i>
+                    <i class="bi bi-boxes me-2"></i>
                     Productos
                 </h4>
 
