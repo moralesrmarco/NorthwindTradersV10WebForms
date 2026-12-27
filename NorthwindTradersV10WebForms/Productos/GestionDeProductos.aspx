@@ -116,7 +116,7 @@
                                     <asp:DropDownList ID="ddlCategoria" runat="server"
                                         CssClass="form-select form-select-sm"
                                         AppendDataBoundItems="true">
-                                        <asp:ListItem Text="Todas" Value="" />
+                                        <asp:ListItem Text="»--- Todas ---«" Value="" />
                                     </asp:DropDownList>
                                 </div>
 
@@ -128,7 +128,7 @@
                                     <asp:DropDownList ID="ddlProveedor" runat="server"
                                         CssClass="form-select form-select-sm"
                                         AppendDataBoundItems="true">
-                                        <asp:ListItem Text="Todos" Value="" />
+                                        <asp:ListItem Text="»--- Todos ---«" Value="" />
                                     </asp:DropDownList>
                                 </div>
 
