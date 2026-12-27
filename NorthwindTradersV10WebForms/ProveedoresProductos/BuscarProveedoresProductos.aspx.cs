@@ -49,7 +49,7 @@ namespace NorthwindTradersV10WebForms.ProveedoresProductos
         private void CargarPaises()
         {
             ddlCountry.DataSource =
-                _proveedorBLL.ObtenerProveedoresPaisesCbo();
+                _proveedorBLL.ObtenerProveedoresPaisesConTodosCbo();
 
             ddlCountry.DataTextField = "Text";
             ddlCountry.DataValueField = "Value";
