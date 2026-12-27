@@ -29,7 +29,13 @@
                 <div id="divMensajeBusqueda" runat="server"
                     class="alert alert-danger alert-dismissible fade show"
                     visible="false">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     <asp:Literal ID="litMensajeBusqueda" runat="server" />
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Cerrar">
+                    </button>
                 </div>
 
                 <%-- Tarjeta de búsqueda --%>
@@ -50,14 +56,23 @@
                         </button>
                     </div>
 
+                    <!-- Mensaje inicial -->
+                    <div id="panelMensajeBusqueda" class="card-body">
+
+                        <div class="alert alert-info mb-0">
+
+                            <i class="bi bi-info-circle me-2"></i>
+
+                            Seleccione buscar productos para proporcionar
+                            los criterios de búsqueda.
+
+                        </div>
+
+                    </div>
+
                     <div id="panelBusqueda" class="collapse">
 
                         <div class="card-body">
-
-                            <div id="panelMensajeBusqueda" class="alert alert-info">
-                                <i class="bi bi-info-circle me-2"></i>
-                                Utilice uno o varios filtros para localizar productos.
-                            </div>
 
                             <div class="row g-3">
 
@@ -201,17 +216,20 @@
                                 HeaderText="Precio"
                                 DataFormatString="{0:C2}"
                                 HtmlEncode="false"
-                                ItemStyle-HorizontalAlign="Right" />
+                                ItemStyle-HorizontalAlign="Right" 
+                                ItemStyle-VerticalAlign="Middle" />
 
                             <%-- Existencias --%>
                             <asp:BoundField DataField="UnitsInStock"
                                 HeaderText="Existencias"
                                 DataFormatString="{0:N0}"
-                                ItemStyle-HorizontalAlign="Center" />
+                                ItemStyle-HorizontalAlign="Center" 
+                                ItemStyle-VerticalAlign="Middle" />
 
                             <%-- Estado --%>
                             <asp:TemplateField HeaderText="Estado"
-                                ItemStyle-HorizontalAlign="Center">
+                                ItemStyle-HorizontalAlign="Center"
+                                ItemStyle-VerticalAlign="Middle">
                                 <ItemTemplate>
 
                                     <span class='<%# Convert.ToBoolean(Eval("Discontinued"))
@@ -233,10 +251,10 @@
 
                                 <ItemTemplate>
 
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="d-flex justify-content-center gap-2 flex-nowrap">
 
                                         <asp:LinkButton ID="btnConsultar" runat="server"
-                                            CssClass="btn btn-success btn-sm"
+                                            CssClass="btn btn-success btn-sm me-1 text-nowrap"
                                             CommandName="Consultar"
                                             CommandArgument='<%# Eval("ProductID") %>'
                                             CausesValidation="false"
@@ -248,7 +266,7 @@
                                         </asp:LinkButton>
 
                                         <asp:LinkButton ID="btnEditar" runat="server"
-                                            CssClass="btn btn-warning btn-sm"
+                                            CssClass="btn btn-warning btn-sm me-1 text-nowrap"
                                             CommandName="Editar"
                                             CommandArgument='<%# Eval("ProductID") %>'
                                             CausesValidation="false"
@@ -260,7 +278,7 @@
                                         </asp:LinkButton>
 
                                         <asp:LinkButton ID="btnEliminar" runat="server"
-                                            CssClass="btn btn-danger btn-sm"
+                                            CssClass="btn btn-danger btn-sm me-1 text-nowrap"
                                             CommandName="Eliminar"
                                             CommandArgument='<%# Eval("ProductID") %>'
                                             CausesValidation="false"

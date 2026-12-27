@@ -6,8 +6,9 @@ using Unity;
 
 namespace NorthwindTradersV10WebForms.Productos
 {
-    public partial class Insertar : System.Web.UI.Page
+    public partial class Insertar : PaginaBase
     {
+        protected override int PermisoRequerido => Permisos.Productos;
         private IProductoBLL _productoBLL;
         private ICategoriaBLL _categoriaBLL;
         private IProveedorBLL _proveedorBLL;
@@ -84,10 +85,15 @@ namespace NorthwindTradersV10WebForms.Productos
                 MostrarError("Ingrese un número valido en el precio, del 0.01 en adelante");
                 return;
             }
+            if (precio != decimal.Round(precio, 2))
+            {
+                MostrarError("El precio debe tener como máximo dos decimales");
+                return;
+            }
             short unidadesEnStock;
             if (!short.TryParse(txtUnitsInStock.Text, out unidadesEnStock) || unidadesEnStock <= 0)
             {
-                MostrarError("Ingrese un número valido en las unidades en stock, del 1 al 32,767");
+                MostrarError("Ingrese un número entero valido en las unidades en stock, del 1 al 32,767");
                 return;
             }
             if (!string.IsNullOrWhiteSpace(txtUnitsOnOrder.Text))
@@ -95,7 +101,7 @@ namespace NorthwindTradersV10WebForms.Productos
                 short unidadesEnOrden;
                 if (!short.TryParse(txtUnitsOnOrder.Text, out unidadesEnOrden) || unidadesEnOrden < 0)
                 {
-                    MostrarError("Ingrese un número valido en las unidades en orden, del 0 al 32,767");
+                    MostrarError("Ingrese un número entero valido en las unidades en orden, del 0 al 32,767");
                     return;
                 }
             }
@@ -104,7 +110,7 @@ namespace NorthwindTradersV10WebForms.Productos
                 short nivelDeReorden;
                 if (!short.TryParse(txtReorderLevel.Text, out nivelDeReorden) || nivelDeReorden < 0)
                 {
-                    MostrarError("Ingrese un número valido en el nivel de reorden,  del 0 al 32,767");
+                    MostrarError("Ingrese un número entero valido en el nivel de reorden,  del 0 al 32,767");
                     return;
                 }
             }

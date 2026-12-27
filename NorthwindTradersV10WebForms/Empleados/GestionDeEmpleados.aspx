@@ -227,11 +227,11 @@
 
                             <asp:TemplateField HeaderText="Acciones" HeaderStyle-CssClass="text-center">
                                 <ItemTemplate>
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="d-flex justify-content-center gap-2 flex-nowrap">
                                         <asp:LinkButton
                                             ID="btnConsultar"
                                             runat="server"
-                                            CssClass="btn btn-sm btn-success me-1"
+                                            CssClass="btn btn-sm btn-success me-1 text-nowrap"
                                             CausesValidation="false"
                                             CommandName="Consultar"
                                             CommandArgument='<%# Eval("EmployeeID") %>'
@@ -243,7 +243,7 @@
                                         <asp:LinkButton
                                             ID="btnEditar"
                                             runat="server"
-                                            CssClass="btn btn-sm btn-warning me-1"
+                                            CssClass="btn btn-sm btn-warning me-1 text-nowrap"
                                             CausesValidation="false"
                                             CommandName="Editar"
                                             CommandArgument='<%# Eval("EmployeeID") %>'
@@ -255,7 +255,7 @@
                                         <asp:LinkButton
                                             ID="btnEliminar"
                                             runat="server"
-                                            CssClass="btn btn-sm btn-danger me-1"
+                                            CssClass="btn btn-sm btn-danger me-1 text-nowrap"
                                             CausesValidation="false"
                                             CommandName="Eliminar"
                                             CommandArgument='<%# Eval("EmployeeID") %>'

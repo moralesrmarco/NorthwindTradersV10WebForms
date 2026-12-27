@@ -13,5 +13,6 @@ namespace NorthwindTradersV10BLL
         Producto ObtenerProductoPorId(int id);
         ResultadoOperacion Eliminar(Producto producto);
         ResultadoOperacion Insertar(Producto producto);
+        ResultadoOperacion Actualizar(Producto producto);
     }
 }

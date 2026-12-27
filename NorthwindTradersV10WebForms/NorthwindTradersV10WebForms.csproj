@@ -198,6 +198,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Productos\Consultar.aspx" />
+    <Content Include="Productos\Editar.aspx" />
     <Content Include="Productos\Eliminar.aspx" />
     <Content Include="Productos\GestionDeProductos.aspx" />
     <Content Include="Productos\Insertar.aspx" />
@@ -632,6 +633,13 @@
     </Compile>
     <Compile Include="Productos\Consultar.aspx.designer.cs">
       <DependentUpon>Consultar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\Editar.aspx.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\Editar.aspx.designer.cs">
+      <DependentUpon>Editar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Productos\Eliminar.aspx.cs">
       <DependentUpon>Eliminar.aspx</DependentUpon>

@@ -24,7 +24,7 @@
                     </asp:Panel>
                     <div class="row mb-3">
                         <div class="col-md-12">
-                            <label class="form-label small">Producto</label>
+                            <label class="form-label small" AssociatedControlID="txtProductName">Producto</label>
                             <asp:TextBox ID="txtProductName" runat="server"
                                 CssClass="form-control form-control-sm" MaxLength="40" />                    
                             <asp:RequiredFieldValidator
@@ -46,7 +46,7 @@
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label small">Categoría</label>
+                            <label class="form-label small" AssociatedControlID="ddlCategoria">Categoría</label>
                             <asp:DropDownList ID="ddlCategoria" runat="server"
                                 CssClass="form-select form-select-sm" />
                             <asp:RequiredFieldValidator runat="server"
@@ -57,7 +57,7 @@
                                 CssClass="text-danger" />
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small">Proveedor</label>
+                            <label class="form-label small" AssociatedControlID="ddlProveedor">Proveedor</label>
                             <asp:DropDownList ID="ddlProveedor" runat="server"
                                 CssClass="form-select form-select-sm" />
                             <asp:RequiredFieldValidator runat="server"
@@ -70,7 +70,7 @@
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label small">Cantidad por unidad</label>
+                            <label class="form-label small" AssociatedControlID="txtQuantityPerUnit">Cantidad por unidad</label>
                             <asp:TextBox ID="txtQuantityPerUnit" runat="server"
                                 CssClass="form-control form-control-sm" MaxLength="20"/>
                             <asp:RegularExpressionValidator
@@ -83,7 +83,7 @@
                                 CssClass="text-danger"></asp:RegularExpressionValidator>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small">Precio ($)</label>
+                            <label class="form-label small" AssociatedControlID="txtUnitPrice">Precio ($)</label>
                             <asp:TextBox ID="txtUnitPrice" runat="server"
                                 CssClass="form-control form-control-sm" TextMode="Number" />
                             <asp:RequiredFieldValidator runat="server"
@@ -92,36 +92,43 @@
                                 ValidationGroup="vgProducto"
                                 Display="Dynamic"
                                 CssClass="text-danger" />
+                            <asp:RegularExpressionValidator
+                                    runat="server"
+                                    ControlToValidate="txtUnitPrice"
+                                    ValidationExpression="^\d+(\.\d{1,2})?$"
+                                    ErrorMessage="El precio debe tener como máximo dos decimales"
+                                    ValidationGroup="vgProducto"
+                                    Display="Dynamic"
+                                    CssClass="text-danger" />
                             <asp:RangeValidator runat="server" ControlToValidate="txtUnitPrice" ErrorMessage="Ingrese un número valido del 0.01 en adelante" MinimumValue="0.01" MaximumValue="922337203685477.5807" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic" Type="Double"></asp:RangeValidator>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label small">Unidades en stock</label>
+                            <label class="form-label small" AssociatedControlID="txtUnitsInStock">Unidades en stock</label>
                             <asp:TextBox ID="txtUnitsInStock" runat="server"
                                 CssClass="form-control form-control-sm" TextMode="Number" />
                                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtUnitsInStock" ErrorMessage="Proporcione las unidades en inventario" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic"></asp:RequiredFieldValidator>
-                                <asp:RangeValidator runat="server" ControlToValidate="txtUnitsInStock" ErrorMessage="Ingrese un número valido del 1 al 32,767" MinimumValue="1" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic"></asp:RangeValidator>
+                                <asp:RangeValidator runat="server" ControlToValidate="txtUnitsInStock" ErrorMessage="Ingrese un número entero valido, del 1 al 32,767" MinimumValue="1" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic" Type="Integer"></asp:RangeValidator>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small">Unidades en orden</label>
+                            <label class="form-label small" AssociatedControlID="txtUnitsOnOrder">Unidades en orden</label>
                             <asp:TextBox ID="txtUnitsOnOrder" runat="server"
                                 CssClass="form-control form-control-sm" TextMode="Number"/>
-                                <asp:RangeValidator runat="server" ControlToValidate="txtUnitsOnOrder" ErrorMessage="Ingrese un número valido del 1 al 32,767" MinimumValue="0" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic"></asp:RangeValidator>
+                                <asp:RangeValidator runat="server" ControlToValidate="txtUnitsOnOrder" ErrorMessage="Ingrese un número entero valido, del 0 al 32,767" MinimumValue="0" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic" Type="Integer"></asp:RangeValidator>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label small">Nivel de reorden</label>
+                            <label class="form-label small" AssociatedControlID="txtReorderLevel">Nivel de reorden</label>
                             <asp:TextBox ID="txtReorderLevel" runat="server"
                                 CssClass="form-control form-control-sm" TextMode="Number" />
-                            <asp:RangeValidator runat="server" ControlToValidate="txtReorderLevel" ErrorMessage="Ingrese un número valido del 1 al 32,767" MinimumValue="0" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic"></asp:RangeValidator>
+                            <asp:RangeValidator runat="server" ControlToValidate="txtReorderLevel" ErrorMessage="Ingrese un número entero valido, del 0 al 32,767" MinimumValue="0" MaximumValue="32767" ValidationGroup="vgProducto" CssClass="text-danger" Display="Dynamic" Type="Integer"></asp:RangeValidator>
                         </div>
                     </div>
-
                     <div class="row mb-0">
                         <div class="col-md-6">
-                            <label class="form-label small">Estatus</label>
+                            <label class="form-label small" AssociatedControlID="chkEstatus">Estatus</label>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -139,14 +146,14 @@
                             CausesValidation="true"
                             OnClick="btnInsertar_Click">
                             <i class="bi bi-save"></i>
-                            <span class="d-none d-md-inline"> Insertar</span>
+                            <span class="d-none d-md-inline ms-1"> Insertar</span>
                         </asp:LinkButton>
 
                         <asp:HyperLink ID="lnkCancelar" runat="server"
                             CssClass="btn btn-cancelar btn-sm me-1"
                             ToolTip="Cancelar">
                             <i class="bi bi-x-circle"></i>
-                            <span class="d-none d-md-inline"> Cancelar</span>
+                            <span class="d-none d-md-inline ms-1"> Cancelar</span>
                         </asp:HyperLink>
                     </div>
                 </div>

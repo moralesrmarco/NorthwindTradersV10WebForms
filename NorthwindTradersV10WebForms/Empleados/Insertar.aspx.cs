@@ -10,8 +10,9 @@ using NorthwindTradersV10Common;
 
 namespace NorthwindTradersV10WebForms.Empleados
 {
-    public partial class Insertar : System.Web.UI.Page
+    public partial class Insertar : PaginaBase
     {
+        protected override int PermisoRequerido => Permisos.Empleados;
         private IEmpleadoBLL _empleadoBLL;
         protected void Page_Init(object sender, EventArgs e)
         {

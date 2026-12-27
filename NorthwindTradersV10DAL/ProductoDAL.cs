@@ -252,5 +252,63 @@ namespace NorthwindTradersV10DAL
 
             return numRegs;
         }
+        public int Actualizar(Producto producto)
+        {
+            int numRegs = 0;
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProductoActualizar", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@ProductID", SqlDbType.Int).Value =
+                    producto.ProductID;
+
+                cmd.Parameters.Add("@ProductName", SqlDbType.NVarChar, 40).Value =
+                    (object)producto.ProductName ?? DBNull.Value;
+
+                cmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value =
+                    (object)producto.Proveedor?.SupplierID ?? DBNull.Value;
+
+                cmd.Parameters.Add("@CategoryID", SqlDbType.Int).Value =
+                    (object)producto.Categoria?.CategoryID ?? DBNull.Value;
+
+                cmd.Parameters.Add("@QuantityPerUnit", SqlDbType.NVarChar, 20).Value =
+                    string.IsNullOrWhiteSpace(producto.QuantityPerUnit)
+                        ? (object)DBNull.Value
+                        : producto.QuantityPerUnit;
+
+                cmd.Parameters.Add("@UnitPrice", SqlDbType.Money).Value =
+                    (object)producto.UnitPrice ?? DBNull.Value;
+
+                cmd.Parameters.Add("@UnitsInStock", SqlDbType.SmallInt).Value =
+                    (object)producto.UnitsInStock ?? DBNull.Value;
+
+                cmd.Parameters.Add("@UnitsOnOrder", SqlDbType.SmallInt).Value =
+                    (object)producto.UnitsOnOrder ?? DBNull.Value;
+
+                cmd.Parameters.Add("@ReorderLevel", SqlDbType.SmallInt).Value =
+                    (object)producto.ReorderLevel ?? DBNull.Value;
+
+                cmd.Parameters.Add("@Discontinued", SqlDbType.Bit).Value =
+                    producto.Discontinued;
+
+                cmd.Parameters.Add("@RowVersion", SqlDbType.Binary, 8).Value =
+                    (object)producto.RowVersion ?? DBNull.Value;
+
+                SqlParameter returnParameter =
+                    cmd.Parameters.Add("@ReturnVal", SqlDbType.Int);
+
+                returnParameter.Direction = ParameterDirection.ReturnValue;
+
+                con.Open();
+
+                cmd.ExecuteNonQuery();
+
+                numRegs = Convert.ToInt32(returnParameter.Value);
+            }
+
+            return numRegs;
+        }
     }
 }
