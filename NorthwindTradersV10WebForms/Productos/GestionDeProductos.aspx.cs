@@ -49,7 +49,7 @@ namespace NorthwindTradersV10WebForms.Productos
         private void CargarCategorias()
         {
             ddlCategoria.DataSource =
-                _categoriaBLL.ObtenerCategoriasSinSeleccioneCbo();
+                _categoriaBLL.ObtenerCategoriasConTodasCbo();
 
             ddlCategoria.DataTextField = "Text";
             ddlCategoria.DataValueField = "Value";
@@ -59,7 +59,7 @@ namespace NorthwindTradersV10WebForms.Productos
         private void CargarProveedores()
         {
             ddlProveedor.DataSource =
-                _proveedorBLL.ObtenerProveedoresSinSeleccioneCbo();
+                _proveedorBLL.ObtenerProveedoresConTodosCbo();
 
             ddlProveedor.DataTextField = "Text";
             ddlProveedor.DataValueField = "Value";

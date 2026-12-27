@@ -47,7 +47,7 @@ namespace NorthwindTradersV10WebForms.Clientes
 
         private void CargarPaises()
         {
-            ddlCountry.DataSource = _clienteBLL.ObtenerClientesPaisesCbo();
+            ddlCountry.DataSource = _clienteBLL.ObtenerClientesPaisesConTodosCbo();
             ddlCountry.DataTextField = "Text";
             ddlCountry.DataValueField = "Value";
             ddlCountry.DataBind();

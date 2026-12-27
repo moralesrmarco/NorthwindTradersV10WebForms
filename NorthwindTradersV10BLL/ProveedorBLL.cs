@@ -91,5 +91,19 @@ namespace NorthwindTradersV10BLL
                 "SpProveedorObtenerCbo",
                 false);
         }
+        public List<ComboItemDto> ObtenerProveedoresConTodosCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpProveedorObtenerCbo",
+                true,
+                "»--- Todos ---«");
+        }
+        public List<ComboItemDto> ObtenerProveedoresPaisesConTodosCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpProveedorObtenerPaisesCbo",
+                true,
+                "»--- Todos ---«");
+        }
     }
 }

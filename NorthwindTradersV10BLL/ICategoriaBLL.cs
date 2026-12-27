@@ -18,5 +18,6 @@ namespace NorthwindTradersV10BLL
         List<Categoria> ObtenerCategoriasRpt();
         List<ComboItemDto> ObtenerCategoriasCbo();
         List<ComboItemDto> ObtenerCategoriasSinSeleccioneCbo();
+        List<ComboItemDto> ObtenerCategoriasConTodasCbo();
     }
 }

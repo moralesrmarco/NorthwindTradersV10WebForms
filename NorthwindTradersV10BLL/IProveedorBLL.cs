@@ -19,5 +19,7 @@ namespace NorthwindTradersV10BLL
         List<Proveedor> ObtenerProveedoresRpt();
         List<ComboItemDto> ObtenerProveedoresCbo();
         List<ComboItemDto> ObtenerProveedoresSinSeleccioneCbo();
+        List<ComboItemDto> ObtenerProveedoresConTodosCbo();
+        List<ComboItemDto> ObtenerProveedoresPaisesConTodosCbo();
     }
 }

@@ -18,5 +18,6 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Actualizar(Cliente cliente);
         ResultadoOperacion Eliminar(Cliente cliente);
         List<Cliente> ObtenerClientesRpt();
+        List<ComboItemDto> ObtenerClientesPaisesConTodosCbo();
     }
 }

@@ -97,5 +97,12 @@ namespace NorthwindTradersV10BLL
                 "SpCategoriaObtenerCbo",
                 false);
         }
+        public List<ComboItemDto> ObtenerCategoriasConTodasCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpCategoriaObtenerCbo",
+                true,
+                "»--- Todas ---«");
+        }
     }
 }

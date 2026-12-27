@@ -191,5 +191,12 @@ namespace NorthwindTradersV10BLL
             List<Cliente> clientes = _clienteDAL.ObtenerClientesRpt();
             return clientes;
         }
+        public List<ComboItemDto> ObtenerClientesPaisesConTodosCbo()
+        {
+            return _comboDataHelper.LlenarCbo(
+                "SpClienteObtenerPaisesCbo",
+                true,
+                "»--- Todos ---«");
+        }
     }
 }

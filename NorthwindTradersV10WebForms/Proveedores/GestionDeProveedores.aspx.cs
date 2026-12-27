@@ -1,5 +1,4 @@
-﻿
-using NorthwindTradersV10BLL;
+﻿using NorthwindTradersV10BLL;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using NorthwindTradersV10WebForms.Controles;
@@ -49,7 +48,7 @@ namespace NorthwindTradersV10WebForms.Proveedores
         private void CargarPaises()
         {
             ddlCountry.DataSource =
-                _proveedorBLL.ObtenerProveedoresPaisesCbo();
+                _proveedorBLL.ObtenerProveedoresPaisesConTodosCbo();
 
             ddlCountry.DataTextField = "Text";
             ddlCountry.DataValueField = "Value";
