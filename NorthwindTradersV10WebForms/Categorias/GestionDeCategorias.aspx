@@ -6,7 +6,14 @@
 
     <div class="container-fluid">
 
-        <h2 class="mb-4">Gestión de categorías</h2>
+        <div class="card mb-4">
+            <div class="card-header pestaña-buscar">
+                <h3>
+                    <i class="bi bi-tags me-2"></i>
+                    Gestión de categorías
+                </h3>
+            </div>
+            <div class="card-body">
 
         <asp:UpdatePanel
             ID="upCategorias"
@@ -362,7 +369,8 @@
         </asp:UpdatePanel>
 
     </div>
-
+    </div>
+    </div>
     <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-busqueda.js") %>"></script>
 

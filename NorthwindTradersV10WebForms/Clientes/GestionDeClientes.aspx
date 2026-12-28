@@ -6,7 +6,15 @@
 
     <div class="container-fluid">
 
-        <h2 class="mb-4">Gestión de clientes</h2>
+        <div class="card mb-4">
+            <div class="card-header pestaña-buscar">
+                <h3>
+                    <i class="bi bi-person-vcard me-2"></i>
+                    Gestión de clientes
+                </h3>
+            </div>
+            <div class="card-body">
+
 
         <asp:UpdatePanel
             ID="upClientes"
@@ -443,7 +451,8 @@
         </asp:UpdatePanel>
 
     </div>
-
+    </div>
+    </div>
     <script src="<%: ResolveUrl("~/Scripts/control-busqueda.js") %>"></script>
 
 </asp:Content>

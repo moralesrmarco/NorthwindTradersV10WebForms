@@ -12,7 +12,15 @@
 
         <div class="container-fluid">
 
-            <h2 class="mb-3">Gestión de permisos</h2>
+        <div class="card mb-4">
+            <div class="card-header pestaña-buscar">
+                <h3>
+                    <i class="bi bi-key-fill me-2"></i>
+                    Gestión de permisos
+                </h3>
+            </div>
+            <div class="card-body">
+
 
             <%-- BÚSQUEDA DE USUARIOS --%>
             <ul class="nav nav-tabs mb-0">
@@ -297,7 +305,8 @@
             </div> <%--div class="row"--%>
 
         </div>
-
+        </div>
+        </div>
     </ContentTemplate>
 
 </asp:UpdatePanel>

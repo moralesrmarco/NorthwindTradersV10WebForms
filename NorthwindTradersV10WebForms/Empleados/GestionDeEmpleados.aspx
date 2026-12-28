@@ -6,7 +6,14 @@
 
     <div class="container-fluid">
 
-        <h2 class="mb-4">Gestión de empleados</h2>
+        <div class="card mb-4">
+            <div class="card-header pestaña-buscar">
+                <h3>
+                    <i class="bi bi-person-lines-fill me-2"></i>
+                    Gestión de empleados
+                </h3>
+            </div>
+            <div class="card-body">
 
         <asp:UpdatePanel
             ID="upEmpleados"
@@ -288,6 +295,9 @@
         </asp:UpdatePanel>
         
     </div>
+    </div>
+    </div>
+
     <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-busqueda.js") %>"></script>
 
