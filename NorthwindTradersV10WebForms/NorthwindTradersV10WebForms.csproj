@@ -202,7 +202,9 @@
     <Content Include="Productos\Eliminar.aspx" />
     <Content Include="Productos\GestionDeProductos.aspx" />
     <Content Include="Productos\Insertar.aspx" />
+    <Content Include="Productos\ListadoAlfabeticoProductos.aspx" />
     <Content Include="Productos\ListadoProductos.aspx" />
+    <Content Include="Productos\ProductosPorEncimaDelPrecioPromedio.aspx" />
     <Content Include="ProveedoresProductos\BuscarProveedoresProductos.aspx" />
     <Content Include="ProveedoresProductos\ProductosPorProveedor.aspx" />
     <Content Include="ProveedoresProductos\RptProductosPorProveedor.aspx" />
@@ -663,12 +665,26 @@
     <Compile Include="Productos\Insertar.aspx.designer.cs">
       <DependentUpon>Insertar.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Productos\ListadoAlfabeticoProductos.aspx.cs">
+      <DependentUpon>ListadoAlfabeticoProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\ListadoAlfabeticoProductos.aspx.designer.cs">
+      <DependentUpon>ListadoAlfabeticoProductos.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Productos\ListadoProductos.aspx.cs">
       <DependentUpon>ListadoProductos.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Productos\ListadoProductos.aspx.designer.cs">
       <DependentUpon>ListadoProductos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\ProductosPorEncimaDelPrecioPromedio.aspx.cs">
+      <DependentUpon>ProductosPorEncimaDelPrecioPromedio.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\ProductosPorEncimaDelPrecioPromedio.aspx.designer.cs">
+      <DependentUpon>ProductosPorEncimaDelPrecioPromedio.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ProveedoresProductos\BuscarProveedoresProductos.aspx.cs">

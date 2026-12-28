@@ -1,15 +1,16 @@
 ﻿using NorthwindTradersV10BLL;
+using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
+using NorthwindTradersV10WebForms.Helpers;
 using System;
 using System.Collections.Generic;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using Unity;
 
 namespace NorthwindTradersV10WebForms.Productos
 {
-    public partial class ListadoProductos : Page
+    public partial class ListadoProductos : PaginaBase
     {
+        protected override int PermisoRequerido => Permisos.Productos;
         private IProductoBLL _productoBLL;
         private ICategoriaBLL _categoriaBLL;
         private IProveedorBLL _proveedorBLL;

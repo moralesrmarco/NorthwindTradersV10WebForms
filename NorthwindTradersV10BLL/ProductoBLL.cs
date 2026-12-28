@@ -4,6 +4,8 @@ using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
+using System.Data;
+using System.Threading;
 
 namespace NorthwindTradersV10BLL
 {
@@ -74,6 +76,10 @@ namespace NorthwindTradersV10BLL
         public List<ProductoDto> ObtenerProductosRpt(ProductosBuscarDto criterios)
         {
             return _productoDAL.ObtenerProductosRpt(criterios);
+        }
+        public DataTable ObtenerProductosPorEncimaDelPrecioPromedio()
+        {
+            return _productoDAL.ObtenerProductosPorEncimaDelPrecioPromedio();
         }
     }
 }

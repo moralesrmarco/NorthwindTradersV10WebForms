@@ -406,5 +406,19 @@ namespace NorthwindTradersV10DAL
 
             return productos;
         }
+        public DataTable ObtenerProductosPorEncimaDelPrecioPromedio()
+        {
+            var dt = new DataTable();
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT * FROM VwProductosPorEncimaDelPrecioPromedio", con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            {
+                da.Fill(dt);
+            }
+
+            return dt;
+        }
     }
 }

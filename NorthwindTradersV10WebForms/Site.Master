@@ -494,7 +494,7 @@
                                             </li>
 
                                             <li>
-                                                <a class="dropdown-item" href="">
+                                                <a class="dropdown-item" href="<%= ResolveUrl("~/Productos/ListadoAlfabeticoProductos.aspx") %>">
                                                     <i class="bi bi-list-ul me-2"></i>
                                                     Consulta alfabética de productos
                                                 </a>
@@ -524,7 +524,7 @@
                                             </li>
 
                                             <li>
-                                                <a class="dropdown-item" href="">
+                                                <a class="dropdown-item" href="<%= ResolveUrl("~/Productos/ProductosPorEncimaDelPrecioPromedio.aspx") %>">
                                                     <i class="bi bi-list-ul me-2"></i>
                                                     Productos por encima del precio promedio
                                                 </a>

@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System.Collections.Generic;
+using System.Data;
 
 namespace NorthwindTradersV10BLL
 {
@@ -16,5 +17,6 @@ namespace NorthwindTradersV10BLL
         ResultadoOperacion Insertar(Producto producto);
         ResultadoOperacion Actualizar(Producto producto);
         List<ProductoDto> ObtenerProductosRpt(ProductosBuscarDto criterios);
+        DataTable ObtenerProductosPorEncimaDelPrecioPromedio();
     }
 }
