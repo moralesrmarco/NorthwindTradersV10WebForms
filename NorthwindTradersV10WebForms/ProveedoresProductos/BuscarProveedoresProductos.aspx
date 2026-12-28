@@ -6,7 +6,14 @@
 
     <div class="container-fluid">
 
-        <h2 class="mb-4">Consulta de productos por proveedor</h2>
+        <div class="card mb-4">
+            <div class="card-header pestaña-buscar">
+                <h3>
+                    <i class="bi bi-boxes me-2"></i>
+                    Consulta de productos por proveedor
+                </h3>
+            </div>
+            <div class="card-body">
 
         <asp:UpdatePanel
             ID="upProveedoresProductos"
@@ -420,7 +427,8 @@
         </asp:UpdatePanel>
 
     </div>
-
+    </div>
+    </div>
     <script src="<%: ResolveUrl("~/Scripts/validacion-rango-ids.js") %>"></script>
     <script src="<%: ResolveUrl("~/Scripts/control-busqueda.js") %>"></script>
 
