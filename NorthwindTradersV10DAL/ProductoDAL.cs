@@ -2,6 +2,7 @@
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -309,6 +310,101 @@ namespace NorthwindTradersV10DAL
             }
 
             return numRegs;
+        }
+        public List<ProductoDto> ObtenerProductosRpt(ProductosBuscarDto criterios)
+        {
+            var productos = new List<ProductoDto>();
+
+            using (SqlConnection con = _connectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand("SpProductoBuscarV4", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.Add("@IdIni", SqlDbType.Int).Value =
+                    (object)criterios.IdIni ?? 0;
+
+                cmd.Parameters.Add("@IdFin", SqlDbType.Int).Value =
+                    (object)criterios.IdFin ?? 0;
+
+                cmd.Parameters.Add("@Producto", SqlDbType.VarChar, 40).Value =
+                    criterios.Producto ?? string.Empty;
+
+                cmd.Parameters.Add("@Categoria", SqlDbType.Int).Value =
+                    (object)criterios.Categoria ?? 0;
+
+                cmd.Parameters.Add("@Proveedor", SqlDbType.Int).Value =
+                    (object)criterios.Proveedor ?? 0;
+
+                cmd.Parameters.Add("@OrdenadoPor", SqlDbType.VarChar, 255).Value =
+                    criterios.OrdenadoPor ?? "ProductName";
+
+                cmd.Parameters.Add("@AscDesc", SqlDbType.VarChar, 4).Value =
+                    criterios.AscDesc ?? "ASC";
+
+                con.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var producto = new ProductoDto
+                        {
+                            ProductID = Convert.ToInt32(reader["ProductID"]),
+
+                            ProductName = reader["ProductName"] != DBNull.Value
+                                ? reader["ProductName"].ToString()
+                                : null,
+
+                            QuantityPerUnit = reader["QuantityPerUnit"] != DBNull.Value
+                                ? reader["QuantityPerUnit"].ToString()
+                                : null,
+
+                            UnitPrice = reader["UnitPrice"] != DBNull.Value
+                                ? (decimal?)Convert.ToDecimal(reader["UnitPrice"])
+                                : null,
+
+                            UnitsInStock = reader["UnitsInStock"] != DBNull.Value
+                                ? (short?)Convert.ToInt16(reader["UnitsInStock"])
+                                : null,
+
+                            UnitsOnOrder = reader["UnitsOnOrder"] != DBNull.Value
+                                ? (short?)Convert.ToInt16(reader["UnitsOnOrder"])
+                                : null,
+
+                            ReorderLevel = reader["ReorderLevel"] != DBNull.Value
+                                ? (short?)Convert.ToInt16(reader["ReorderLevel"])
+                                : null,
+
+                            Discontinued = reader["Discontinued"] != DBNull.Value
+                                && Convert.ToBoolean(reader["Discontinued"]),
+
+                            CategoryID = reader["CategoryID"] != DBNull.Value
+                                ? Convert.ToInt32(reader["CategoryID"])
+                                : 0,
+
+                            CategoryName = reader["CategoryName"] != DBNull.Value
+                                ? reader["CategoryName"].ToString()
+                                : null,
+
+                            Description = reader["Description"] != DBNull.Value
+                                ? reader["Description"].ToString()
+                                : null,
+
+                            SupplierID = reader["SupplierID"] != DBNull.Value
+                                ? Convert.ToInt32(reader["SupplierID"])
+                                : 0,
+
+                            CompanyName = reader["CompanyName"] != DBNull.Value
+                                ? reader["CompanyName"].ToString()
+                                : null
+                        };
+
+                        productos.Add(producto);
+                    }
+                }
+            }
+
+            return productos;
         }
     }
 }

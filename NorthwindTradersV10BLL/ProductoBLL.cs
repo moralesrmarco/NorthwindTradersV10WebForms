@@ -3,7 +3,7 @@ using NorthwindTradersV10DAL;
 using NorthwindTradersV10DAL.Helpers;
 using NorthwindTradersV10Entities;
 using NorthwindTradersV10Entities.DTOs;
-using System.Threading;
+using System.Collections.Generic;
 
 namespace NorthwindTradersV10BLL
 {
@@ -70,6 +70,10 @@ namespace NorthwindTradersV10BLL
             else
                 resultado.Mensaje = StringsCommons.Nfmmd;
             return resultado;
+        }
+        public List<ProductoDto> ObtenerProductosRpt(ProductosBuscarDto criterios)
+        {
+            return _productoDAL.ObtenerProductosRpt(criterios);
         }
     }
 }

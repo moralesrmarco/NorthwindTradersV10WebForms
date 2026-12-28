@@ -202,6 +202,7 @@
     <Content Include="Productos\Eliminar.aspx" />
     <Content Include="Productos\GestionDeProductos.aspx" />
     <Content Include="Productos\Insertar.aspx" />
+    <Content Include="Productos\ListadoProductos.aspx" />
     <Content Include="ProveedoresProductos\BuscarProveedoresProductos.aspx" />
     <Content Include="ProveedoresProductos\ProductosPorProveedor.aspx" />
     <Content Include="ProveedoresProductos\RptProductosPorProveedor.aspx" />
@@ -661,6 +662,13 @@
     </Compile>
     <Compile Include="Productos\Insertar.aspx.designer.cs">
       <DependentUpon>Insertar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Productos\ListadoProductos.aspx.cs">
+      <DependentUpon>ListadoProductos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Productos\ListadoProductos.aspx.designer.cs">
+      <DependentUpon>ListadoProductos.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ProveedoresProductos\BuscarProveedoresProductos.aspx.cs">

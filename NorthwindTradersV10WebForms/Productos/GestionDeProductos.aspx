@@ -8,6 +8,8 @@
 
     <div class="container-fluid">
 
+        <h2 class="mb-4">Gestión de productos</h2>
+
         <asp:UpdatePanel ID="upProductos" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
 
