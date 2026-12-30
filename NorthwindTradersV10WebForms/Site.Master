@@ -540,12 +540,32 @@
                                         <ul class="dropdown-menu">
                                             <li>
                                                 <a class="dropdown-item"
-                                                   href="<%= ResolveUrl("~/Categorias/RptCategorias.aspx") %>">
+                                                   href="<%= ResolveUrl("~/Productos/RptProductos.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                                                    Reporte de categorías
+                                                    Productos
                                                 </a>
                                             </li>
-
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/Productos/RptProductos.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Productos en orden alfabético
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/ProveedoresProductos/RptProductosPorProveedor.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Productos por proveedor
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%= ResolveUrl("~/ProveedoresProductos/RptProductosPorProveedorConDetalleProveedor.aspx") %>">
+                                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                                    Productos por proveedor con detalle del proveedor
+                                                </a>
+                                            </li>
                                             <li>
                                                 <a class="dropdown-item" 
                                                     href="<%= ResolveUrl("~/CategoriasProductos/RptCategoriasConProductos.aspx") %>">

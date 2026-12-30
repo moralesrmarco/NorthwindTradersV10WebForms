@@ -300,3 +300,28 @@ label.label-sin-estilo {
     padding-left: 0.3rem;
     padding-right: 0.3rem;
 }
+
+/* Pestañas del reporte de productos */
+#tabsReporte .nav-link {
+    background-color: #FFFFFF;
+    color: #1C69A8;
+    border: 1px solid #1C69A8;
+    font-size: 0.80rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    /* Pestaña activa */
+    #tabsReporte .nav-link.active {
+        background-color: rgb(25, 25, 112);
+        color: #FFFFFF;
+        border-color: rgb(25, 25, 112);
+    }
+
+    /* Efecto al pasar el mouse por una pestaña inactiva */
+    #tabsReporte .nav-link:not(.active):hover {
+        background-color: #d8d8d8;
+        color: #1C69A8;
+        border-color: #1C69A8;
+    }
