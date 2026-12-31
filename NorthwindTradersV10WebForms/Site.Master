@@ -547,7 +547,7 @@
                                             </li>
                                             <li>
                                                 <a class="dropdown-item"
-                                                   href="<%= ResolveUrl("~/Productos/RptProductos.aspx") %>">
+                                                   href="<%= ResolveUrl("~/Productos/RptProductosAlfabetico.aspx") %>">
                                                     <i class="bi bi-file-earmark-pdf me-2"></i>
                                                     Productos en orden alfabético
                                                 </a>

@@ -11,10 +11,10 @@
 
         <div class="card mb-4">
             <div class="card-header pestaña-buscar">
-                <h3>
+                <h5 class="mb-0">
                     <i class="bi bi-boxes me-2"></i>
                     Productos por encima del precio promedio
-                </h3>
+                </h5>
             </div>
             <div class="card-body">
 

@@ -8,10 +8,10 @@
 
         <div class="card mb-4">
             <div class="card-header pestaña-buscar">
-                <h3>
+                <h5 class="mb-0">
                     <i class="bi bi-person-vcard me-2"></i>
                     Gestión de clientes
-                </h3>
+                </h5>
             </div>
             <div class="card-body">
 
